@@ -1,6 +1,8 @@
 # 舒幼生《力学（物理类）（第二版）》习题详解
 
-**分层学习版 · 2026 年 11 月 3 日 · 全部 349 题**
+**分层学习版 · 全部 349 题**
+
+第五章 56 题于 2026 年 12 月 2 日重构。[在线阅读](https://zxztom.github.io/mechanics-solutions/#5-intro) · [本章 PDF](chapter-05/solutions.pdf) · [本章 Markdown](chapter-05/solutions.md)。其余章节及 11 月存档见下文。
 
 配合舒幼生编著《力学（物理类）（第二版）》学习的独立教学讲义，非教材编者官方解答。
 
