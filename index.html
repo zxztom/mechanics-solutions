@@ -165,6 +165,110 @@ p{line-height:1.85}
   .section-review-index { display: none; }
   .section-review-body .equation { break-inside: avoid; }
 }
+</style><style>
+#reader {
+  container-type: inline-size;
+}
+#reader :is(.inline-math, .inline-math.prose-display, .equation) {
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+  vertical-align: baseline;
+}
+#reader :is(.inline-math .math-row, .equation > .katex-display) {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+#reader :is(.inline-math, .equation) .katex-html,
+#reader .equation > .katex-display > .katex {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#reader :is(.inline-math, .equation) .katex-html > .base {
+  white-space: nowrap;
+}
+#reader .equation .katex {
+  font-size: calc(1.13em * var(--math-fit, 1));
+}
+#reader .inline-math .katex {
+  font-size: calc(1.03em * var(--math-fit, 1));
+}
+#reader .inline-math.prose-display .katex {
+  font-size: calc(1.1em * var(--math-fit, 1));
+}
+#reader .table-wrap {
+  overflow: visible;
+  max-width: 100%;
+}
+#reader table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  overflow: visible;
+}
+#reader :is(th, td) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#reader .formula-reference td:nth-child(2) .inline-math {
+  overflow: visible;
+}
+#reader .table-field,
+#reader .column-series {
+  display: none;
+}
+@container (max-width: 540px) {
+  #reader :is(th, td) {
+    padding: .34em .43em;
+  }
+  #reader .table-wrap:has(> .record-table) {
+    border: 0;
+  }
+  #reader .record-table {
+    position: relative;
+    display: block;
+    font-size: .93em;
+  }
+  #reader .record-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #reader .record-table > tbody,
+  #reader .record-table > tbody > tr,
+  #reader .record-table > tbody > tr > td {
+    display: block;
+  }
+  #reader .record-table > tbody > tr {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: .6em;
+    padding: .35em .56em;
+  }
+  #reader .record-table > tbody > tr > td {
+    background: transparent;
+    border: 0;
+    padding: .28em .15em;
+  }
+  #reader .record-table .table-field {
+    display: block;
+    margin-bottom: .08em;
+    font-size: .82em;
+    font-weight: 650;
+    color: #33666b;
+  }
+  #reader .row-series {
+    display: none;
+  }
+  #reader .column-series {
+    display: table;
+  }
+}
 </style></head>
 <body>
 <header>
@@ -195,6 +299,116 @@ const packed=Uint8Array.from(atob(document.getElementById('book-data').textConte
 const unpacked=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
 const book=JSON.parse(await new Response(unpacked).text());
 const cards=book.cards,byId=new Map(cards.map(c=>[c.id,c])),problemIds=cards.filter(c=>c.kind==='problem').map(c=>c.id),reader=document.getElementById('reader');
+function prepareReadingTables() {
+  for (const text of reader.querySelectorAll('.formula-reference .small')) {
+    if (text.textContent.trim() === '窄屏可横向滑动查看整张表。') text.remove();
+  }
+  for (const table of reader.querySelectorAll('table')) {
+    const first = table.rows[0];
+    if (!first) continue;
+    const heads = [...first.cells];
+    const rows = [...table.rows].slice(1);
+    const wrapper = table.parentElement;
+    if (wrapper.getAttribute('aria-label') === '可横向滚动的复习表格') {
+      for (const attr of ['aria-label', 'role', 'tabindex']) wrapper.removeAttribute(attr);
+    }
+
+    // The two 9-50 data sets are written as variable rows in the book.
+    // Arrange observations in rows when the reading column is narrow.
+    if (table.closest('#card-9-50') && rows.length === 1 && heads.length >= 5) {
+      const columnVersion = document.createElement('table');
+      columnVersion.className = 'column-series';
+      const heading = columnVersion.createTHead().insertRow();
+      const second = rows[0].cells;
+      for (const cell of [heads[0], second[0]]) {
+        const header = document.createElement('th');
+        header.scope = 'col';
+        header.innerHTML = cell.innerHTML;
+        heading.append(header);
+      }
+      const body = columnVersion.createTBody();
+      for (let i = 1; i < heads.length; i++) {
+        const row = body.insertRow();
+        row.insertCell().innerHTML = heads[i].innerHTML;
+        row.insertCell().innerHTML = second[i].innerHTML;
+      }
+      table.classList.add('row-series');
+      table.after(columnVersion);
+      continue;
+    }
+
+    const reference = table.closest('.formula-reference, .study-extension-body');
+    const summary = table.closest('.section-review-body') && heads.length <= 3;
+    if ((!reference && !summary) || !heads.every(cell => cell.tagName === 'TH') ||
+          !rows.every(row => row.cells.length === heads.length)) continue;
+    if (!table.tHead) table.createTHead().append(first);
+    table.classList.add('record-table');
+    table.setAttribute('role', 'table');
+    table.tHead.setAttribute('role', 'rowgroup');
+    for (const body of table.tBodies) body.setAttribute('role', 'rowgroup');
+    first.setAttribute('role', 'row');
+    const labels = heads.map(cell => {
+      cell.scope = 'col';
+      cell.setAttribute('role', 'columnheader');
+      return cell.textContent.trim();
+    });
+    for (const row of rows) {
+      row.setAttribute('role', 'row');
+      for (const [i, cell] of [...row.cells].entries()) {
+        const label = document.createElement('span');
+        label.className = 'table-field';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = labels[i];
+        cell.setAttribute('role', 'cell');
+        cell.prepend(label);
+      }
+    }
+  }
+}
+
+let pendingMathFit = 0;
+let previousReaderWidth = 0;
+
+function fitReadingMath() {
+  cancelAnimationFrame(pendingMathFit);
+  pendingMathFit = 0;
+  const items = [...reader.querySelectorAll('.equation, .inline-math')]
+    .filter(item => item.getClientRects().length);
+  for (const item of items) {
+    if (item.style.getPropertyValue('--math-fit')) item.style.removeProperty('--math-fit');
+  }
+  const adjustments = [];
+  for (const item of items) {
+    const layout = item.querySelector('.katex-html');
+    if (!layout) continue;
+    const style = getComputedStyle(item);
+    const available = item.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    if (available <= 0) continue;
+    // KaTeX permits breaks between its direct base spans. Shrink only when a
+    // single indivisible part still exceeds the column (for example, a matrix).
+    let widest = 0;
+    for (const chunk of layout.children) widest = Math.max(widest, chunk.getBoundingClientRect().width);
+    if (widest > available + 1) adjustments.push([item, (available - 1) / widest]);
+  }
+  for (const [item, ratio] of adjustments) item.style.setProperty('--math-fit', ratio.toFixed(4));
+}
+
+function queueReadingMath() {
+  if (!pendingMathFit) pendingMathFit = requestAnimationFrame(fitReadingMath);
+}
+
+new ResizeObserver(entries => {
+  const width = entries[0].contentRect.width;
+  if (Math.abs(width - previousReaderWidth) < 1) return;
+  previousReaderWidth = width;
+  queueReadingMath();
+}).observe(reader);
+document.fonts.ready.then(queueReadingMath);
+document.fonts.addEventListener('loadingdone', queueReadingMath);
+reader.addEventListener('toggle', event => {
+  if (event.target.open) queueReadingMath();
+}, true);
+
 function formatMath(html){return html.replace(/__EQUATION_(\d+)__/g,(_,i)=>book.equations[Number(i)]).replace(/__INLINE_(\d+)__/g,(_,i)=>book.inline_math[Number(i)]);}
 const $=s=>document.querySelector(s),key='mechanics-complete-reader-v1';
 const cn=['零','一','二','三','四','五','六','七','八','九'];
@@ -252,6 +466,7 @@ function open(id,{restoreY=null,target=null,stages=null}={}){
   else {
     const c=byId.get(id),list=continuous?cards.filter(x=>x.ch===c.ch):[c];
     reader.innerHTML=list.map((x,i)=>(i?'<hr class="chapter-divider">':'')+'<article id="card-'+x.id+'">'+formatMath(x.html)+'</article>').join('')+'<div class="article-end"><button data-step="-1">← 上一题</button><button class="primary" data-step="1">下一题 →</button></div>';
+    prepareReadingTables();
     if(c.kind==='problem')reviewReturn=null;
     if(c.kind==='intro'&&reviewReturn){
       const aside=document.createElement('aside');aside.className='review-return';
@@ -274,9 +489,11 @@ function open(id,{restoreY=null,target=null,stages=null}={}){
       await Promise.all([document.fonts.ready,...[...reader.querySelectorAll('img')].map(im=>im.decode().catch(()=>{}))]);
     }
     if(serial!==renderSerial)return;
+    queueReadingMath();
     if(target&&document.getElementById(target)){
       const destination=document.getElementById(target);let parent=destination;
       while(parent&&parent!==reader){if(parent.matches('details.learning-step,details.study-extension,details.chapter-tools'))parent.open=true;parent=parent.parentElement;}
+      fitReadingMath();
       destination.scrollIntoView({block:'start'});
     }
     else if(restoreY!==null)window.scrollTo(0,restoreY);
@@ -334,15 +551,15 @@ window.addEventListener('hashchange',()=>{const {id,target}=readAddress();if(id=
 $('#brand').onclick=()=>open('home');$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#menu').onclick=()=>sidebar(!$('#sidebar').classList.contains('show'));$('#backdrop').onclick=()=>sidebar(false);
 $('#mode').onclick=()=>{continuous=!continuous;open(current)};
-$('#smaller').onclick=()=>{font=Math.max(16,font-1);document.documentElement.style.setProperty('--font',font+'px');persist()};
-$('#larger').onclick=()=>{font=Math.min(24,font+1);document.documentElement.style.setProperty('--font',font+'px');persist()};
+$('#smaller').onclick=()=>{font=Math.max(16,font-1);document.documentElement.style.setProperty('--font',font+'px');queueReadingMath();persist()};
+$('#larger').onclick=()=>{font=Math.min(24,font+1);document.documentElement.style.setProperty('--font',font+'px');queueReadingMath();persist()};
 $('#search').addEventListener('input',search);$('#clear').onclick=()=>{$('#search').value='';search();$('#search').focus()};
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){const matches=search(),exact=matches.find(id=>norm(id)===norm($('#search').value));if(exact||matches[0])open(exact||matches[0]);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sidebar(true);$('#search').focus();}});
 let scrollTimer;window.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(persist,180)},{passive:true});
 reader.addEventListener('toggle',e=>{if(e.target.matches('details.learning-step,details.study-extension')&&reader.contains(e.target))persist()},true);
 let printLearningState=[];
-window.addEventListener('beforeprint',()=>{printing=true;printLearningState=[...reader.querySelectorAll('details.learning-step,details.study-extension')].map(d=>[d,d.open]);printLearningState.forEach(([d])=>d.open=true)});
+window.addEventListener('beforeprint',()=>{printing=true;printLearningState=[...reader.querySelectorAll('details.learning-step,details.study-extension')].map(d=>[d,d.open]);printLearningState.forEach(([d])=>d.open=true);fitReadingMath()});
 window.addEventListener('afterprint',()=>{printLearningState.forEach(([d,wasOpen])=>d.open=wasOpen);printLearningState=[];printing=false;persist()});
 nav();const address=readAddress();let initial=address.id;if(!byId.has(initial)&&initial!=='home')initial=byId.has(saved.id)?saved.id:'home';
 continuous=Boolean(saved.continuous)&&initial!=='home'&&!address.target;open(initial,{target:address.target,restoreY:initial===saved.id?saved.y||0:null,stages:initial===saved.id?saved.stages:null});
