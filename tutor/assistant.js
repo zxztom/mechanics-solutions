@@ -122,6 +122,7 @@
     const effectiveModel=quota?.models?.[provider] || config.model;
     const available=Boolean(quota?.providers?.[provider]);
     const restricted=provider==='gemini' && quota?.geminiRestricted;
+    const unknownRegion=provider==='gemini' && api===sharedApi && quota?.geminiRegion==='unknown';
     const exhausted=quota?.remaining===0;
     const ready=Boolean(api && available && !offline && !restricted && !exhausted);
     const oldReader=personal && quota && !Object.hasOwn(quota.providers,provider);
@@ -160,10 +161,11 @@
       fallback.href='https://chat.ecnu.edu.cn/html/';
       fallback.textContent='用校园账号发送文字提问';
       fallback.title='使用自己的校园账号在 ChatECNU 新页面发送文字。模型由学校页面决定。';
-    }else if(provider==='gemini' && !restricted && !ready && !busy && !checking){
-      fallback.hidden=false;fallback.classList.remove('mt-primary');
-      fallback.href='https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen';fallback.textContent='打开 AI Studio';
-      fallback.title='在 Google AI Studio 新页面操作';
+    }else if(provider==='gemini' && (!restricted || unknownRegion) && !ready && !busy && !checking){
+      fallback.hidden=false;fallback.classList.toggle('mt-primary',unknownRegion);
+      fallback.href='https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen';
+      fallback.textContent='在 Google AI Studio 打开 Hydrogen';
+      fallback.title='在新标签页打开 Google 官方模型，手动粘贴问题';
     }
     const setup=el('.mt-setup');
     setup.href=oldReader?new URL('guide.html#install',assets):guide.href;
@@ -171,7 +173,7 @@
     setup.hidden=busy || ready || Boolean(config.campus) || Boolean(restricted);
     const useCampus=el('.mt-use-campus');
     useCampus.hidden=busy || ready || Boolean(config.campus);
-    useCampus.classList.toggle('mt-primary',Boolean(restricted));
+    useCampus.classList.toggle('mt-primary',Boolean(restricted && !unknownRegion));
     const send=el('.mt-send');
     send.hidden=!busy && !ready;
     send.disabled=busy||!ready;
@@ -183,8 +185,8 @@
     else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享额度…';
     else if(offline)message=personal?'未连上本机。请保持个人阅读器开启，或直接在本机讲义中提问。':'当前网络连不上站内答疑。';
     else if(restricted){
-      message=quota.geminiRegion==='unknown'?'共享服务无法确认访问地区，暂时无法发送给 Gemini。':'当前访问地区未开放 Gemini 站内答疑。';
-      if(!quota.models && !available)message='共享 Gemini 暂时不可用。';
+      message=unknownRegion?'共享服务无法确认访问地区，站内 Gemini 暂时不可用。可以复制问题与引用，到 AI Studio 粘贴。能否使用由 Google 根据你的地区和账号权限判断。':'当前访问地区未开放 Gemini 站内答疑。';
+      if(!unknownRegion && !quota.models && !available)message='共享 Gemini 暂时不可用。';
       if(quota.configured?.gemini===false)message+=' 站长也尚未设置 Gemini 密钥。';
     }
     else if(oldReader)message='这台电脑的阅读器版本较早。请从个人接口指南下载新版，再连接此模型。';
@@ -407,6 +409,7 @@
   };
   el('.mt-copy').onclick=async()=>{
     const question=field.value.trim();let attached;
+    if(!question && !quote && !image && !viewPdf()){status.textContent='先写下问题，或选中想问的讲义内容，再复制。';field.focus();return;}
     try{attached=await attachBook(payloadInput(question,false));}catch(err){status.textContent=err.message;return;}
     try{await navigator.clipboard.writeText(plainMessage(question,attached));status.textContent='已复制问题和引用文字。';}
     catch{status.textContent='浏览器无法复制，请手动选中文本复制。';}
