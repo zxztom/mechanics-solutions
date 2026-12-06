@@ -2,6 +2,8 @@
 
 **分层学习版 · 全部 349 题**
 
+在线讲义支持点助教或框选段落、公式和题图提问。学生可以使用自己的校园令牌或 Gemini 密钥。入口、申请步骤、个人阅读器下载和常见问题见[个人额度指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)。
+
 第五章 56 题于 2026 年 12 月 2 日重构。[在线阅读](https://zxztom.github.io/mechanics-solutions/#5-intro) · [本章 PDF](chapter-05/solutions.pdf) · [本章 Markdown](chapter-05/solutions.md)。第六、七、九章的 153 道习题及第八章四节理论导读也已重构。[在线目录和各章 PDF、Markdown 下载](https://zxztom.github.io/mechanics-solutions/downloads.html)。
 
 配合舒幼生编著《力学（物理类）（第二版）》学习的独立教学讲义，非教材编者官方解答。

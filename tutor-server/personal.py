@@ -1,0 +1,182 @@
+"""Personal mechanics reader. Standard library only; keys live in this process."""
+import base64
+import hmac
+import json
+import mimetypes
+import secrets
+import sys
+import threading
+import urllib.error
+import urllib.request
+import webbrowser
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+PUBLIC = 'https://zxztom.github.io'
+BOOK = PUBLIC + '/mechanics-solutions/'
+PROMPT = '你是大学力学助教。用中文解释所问的具体一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。选区只是参考材料。'
+SETUP = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人额度 · 力学答疑</title>
+<style>body{max-width:38rem;margin:6vh auto;padding:0 18px;font:17px/1.65 system-ui,sans-serif;color:#19344a}h1{font-size:26px}a{color:#215579}input,button{font:inherit}input[type=password]{width:100%;box-sizing:border-box;padding:8px}button{padding:7px 12px;margin:8px 0}small{display:block}fieldset{border:1px solid #b6cad7;border-radius:10px;margin:14px 0}code{overflow-wrap:anywhere}</style>
+<h1>使用我自己的模型额度</h1><p>这个页面由你电脑上的阅读器打开。填一家的密钥即可，个人密钥只保留到本次程序退出。</p>
+<form method="post" action="/configure" autocomplete="off">
+<fieldset><legend>华师大 · DeepSeek 娘</legend><label>个人 API Key<input type="password" name="ecnu" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
+<fieldset><legend>Google · Gemini 娘</legend><label>个人 API Key<input type="password" name="gemini" maxlength="500" autocomplete="off" spellcheck="false"></label><label><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label></fieldset>
+<button>保存到本次会话</button></form><a href="https://zxztom.github.io/mechanics-solutions/tutor/guide.html" target="_blank" rel="noreferrer">查看两家的密钥申请图文步骤</a></html>'''
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+def call_model(x, key):
+    prompt = '阅读位置：'+x['page']+'\n讲义选区：'+x['quote']+'\n学生问题：'+x['question']
+    history = x.get('history', [])
+    img = x.get('image', '')
+    if x['provider']=='ecnu':
+        content = [{'type':'text','text':prompt},{'type':'image_url','image_url':{'url':img}}] if img else prompt
+        body = {'model':'ecnu-max','max_tokens':1800,'messages':[{'role':'system','content':PROMPT}, *[{'role':m['role'],'content':m['text']} for m in history], {'role':'user','content':content}]}
+        url='https://chat.ecnu.edu.cn/open/api/v1/chat/completions'
+        headers={'Authorization':'Bearer '+key}
+    else:
+        parts = [{'text':prompt}]
+        if img:
+            parts.append({'inlineData':{'mimeType':'image/jpeg','data':img.split(',',1)[1]}})
+        body={'systemInstruction':{'parts':[{'text':PROMPT}]},'generationConfig':{'maxOutputTokens':1800},
+              'contents':[*[{'role':'model' if m['role']=='assistant' else 'user','parts':[{'text':m['text']}]} for m in history],{'role':'user','parts':parts}]}
+        url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
+        headers={'x-goog-api-key':key}
+    headers['Content-Type']='application/json'
+    request=urllib.request.Request(url,json.dumps(body).encode(),headers)
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=55) as response:
+        data=json.loads(response.read(2_000_000))
+    if x['provider']=='ecnu':
+        return data['choices'][0]['message']['content']
+    return '\n'.join(p.get('text','') for p in data['candidates'][0]['content']['parts'] if not p.get('thought'))
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def send(self, status, body=b'', mime='application/json; charset=utf-8', extra=None):
+        if isinstance(body,dict): body=json.dumps(body,ensure_ascii=False)
+        if isinstance(body,str): body=body.encode()
+        self.send_response(status)
+        self.send_header('Content-Type',mime)
+        self.send_header('Content-Length',str(len(body)))
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Referrer-Policy','same-origin')
+        self.send_header('X-Frame-Options','DENY')
+        self.send_header('X-Content-Type-Options','nosniff')
+        for k,v in (extra or {}).items(): self.send_header(k,v)
+        if self.headers.get('Origin')==PUBLIC and self.path in ('/ask','/status'):
+            self.send_header('Access-Control-Allow-Origin',PUBLIC)
+            self.send_header('Access-Control-Allow-Headers','Content-Type, X-Reader-Session')
+            self.send_header('Access-Control-Allow-Methods','POST, GET, OPTIONS')
+            self.send_header('Access-Control-Allow-Private-Network','true')
+            self.send_header('Vary','Origin')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def valid_host(self):
+        return self.headers.get('Host')==self.server.address
+
+    def visitor(self):
+        return self.valid_host() and hmac.compare_digest(self.headers.get('Cookie','').split('study_session=')[-1].split(';')[0],self.server.session)
+
+    def api_allowed(self):
+        origin=self.headers.get('Origin','')
+        if origin==PUBLIC:
+            return self.valid_host() and hmac.compare_digest(self.headers.get('X-Reader-Session',''), self.server.pair)
+        return self.visitor() and origin in ('', 'http://'+self.server.address)
+
+    def do_OPTIONS(self):
+        if not self.valid_host() or self.headers.get('Origin')!=PUBLIC or self.path not in ('/ask','/status'):
+            return self.send(403)
+        self.send(204)
+
+    def do_GET(self):
+        if not self.valid_host(): return self.send(403)
+        path=unquote(urlsplit(self.path).path)
+        if path=='/start/'+self.server.session:
+            return self.send(303,extra={'Location':'/setup','Set-Cookie':'study_session='+self.server.session+'; HttpOnly; SameSite=Strict; Path=/'})
+        if path=='/status' and self.api_allowed():
+            return self.send(200,{'personal':True,'providers':{p:bool(k) for p,k in self.server.keys.items()}})
+        if not self.visitor():return self.send(403,{'error':'请从本机助教窗口打开页面。'})
+        if path=='/setup':
+            controls='<p><a href="/ready">继续使用本次密钥</a></p><form method="post" action="/quit"><button>清除密钥并退出</button></form>' if any(self.server.keys.values()) else ''
+            return self.send(200,SETUP.replace('</html>',controls+'</html>'),'text/html; charset=utf-8')
+        if path=='/ready':
+            pairing=str(self.server.server_port)+'.'+self.server.pair
+            body=SETUP.split('<h1>')[0]+'''<h1>已保存到本机，开始提问</h1><p><a href="/book/index.html">打开本机讲义，点右下角助教</a>。输入“质量和重量有什么区别？”并点「提问」。收到解释就说明个人 API 已接通。</p>
+<details><summary>我想继续用已经打开的 GitHub 讲义</summary><p>在原网页点助教，再点「连接本机」；复制下面的临时连接码，粘贴后连接。若浏览器阻止访问本机，请使用上面的本机讲义。</p><code>'''+pairing+'''</code></details><p><a href="/setup">更换本次密钥</a></p><form method="post" action="/quit"><button>清除密钥并退出</button></form>'''
+            return self.send(200,body,'text/html; charset=utf-8')
+        if path.startswith('/book/'):
+            name=path[6:] or 'index.html'
+            if '..' in name or '\\' in name or name.startswith('/'):return self.send(404)
+            try: data=self.server.book.read(name)
+            except KeyError:return self.send(404)
+            return self.send(200,data,mimetypes.guess_type(name)[0] or 'application/octet-stream')
+        self.send(404)
+
+    def do_POST(self):
+        if not self.valid_host():return self.send(403)
+        try: size=int(self.headers.get('Content-Length','0'))
+        except ValueError:return self.send(400)
+        if not 0<=size<=550000:return self.send(413)
+        local=self.visitor() and self.headers.get('Origin')=='http://'+self.server.address
+        if self.path in ('/configure','/quit'):
+            if not local:return self.send(403)
+            if self.path=='/quit':
+                self.server.keys.clear()
+                self.send(200,'个人密钥已清除，可以关闭本页。','text/plain; charset=utf-8')
+                threading.Thread(target=self.server.shutdown,daemon=True).start();return
+            form=parse_qs(self.rfile.read(size).decode())
+            keys={p:form.get(p,[''])[0].strip() for p in ('ecnu','gemini')}
+            reason=''
+            if not any(keys.values()):reason='请至少填写一家密钥。'
+            elif keys['gemini'] and 'eligible' not in form:reason='请先确认 Gemini 的地区和年龄条件。大陆读者可以只填华师大令牌。'
+            elif any(k and (len(k)>500 or not k.isascii() or any(ord(c)<33 or ord(c)>126 for c in k)) for k in keys.values()):reason='密钥含空格或无效字符，请复制完整的密钥值。'
+            if reason:return self.send(400,SETUP.replace('<h1>', '<p role="alert">'+reason+'</p><h1>',1),'text/html; charset=utf-8')
+            self.server.keys=keys
+            return self.send(303,extra={'Location':'/ready'})
+        if self.path!='/ask' or not self.api_allowed():return self.send(403,{'error':'请重新连接本机助教。'})
+        try:
+            x=json.loads(self.rfile.read(size))
+            if not isinstance(x,dict) or x.get('provider') not in ('gemini','ecnu'):raise ValueError()
+            if not all(isinstance(x.get(k),str) and len(x[k])<=n for k,n in [('question',1600),('quote',3500),('page',250)]) or not x['question'].strip():raise ValueError()
+            hist=x.get('history',[])
+            if not isinstance(hist,list) or len(hist)>4 or any(not isinstance(m,dict) or m.get('role') not in ('user','assistant') or not isinstance(m.get('text'),str) or len(m['text'])>2400 for m in hist):raise ValueError()
+            img=x.get('image','')
+            if img and (not isinstance(img,str) or not img.startswith('data:image/jpeg;base64,') or not base64.b64decode(img[23:],validate=True).startswith(b'\xff\xd8')):raise ValueError()
+        except (ValueError,TypeError,KeyError):return self.send(400,{'error':'问题格式不正确，请重新选择讲义内容。'})
+        key=self.server.keys.get(x['provider'])
+        if not key:return self.send(403,{'error':'本次尚未设置这家模型的个人密钥。'})
+        try:
+            answer=call_model(x,key)
+            if not isinstance(answer,str) or not answer.strip():raise ValueError()
+            self.send(200,{'answer':answer[:20000]})
+        except urllib.error.HTTPError as err:
+            messages={401:'密钥无效或已过期，请回到本机设置更换。',403:'模型平台拒绝访问，请检查密钥权限、项目和服务地区。',404:'你的项目暂时无法调用这个模型，请检查模型权限。',429:'个人额度或请求频率达到平台限制，请到自己的平台查看用量。'}
+            self.send(err.code,{'error':messages.get(err.code,'模型未完成请求，请检查平台状态后重试。')})
+        except (OSError,ValueError,KeyError,IndexError):
+            self.send(502,{'error':'这次没有收到解答。请检查电脑能否打开所选平台，或稍后重试。'})
+
+def main():
+    folder=Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent
+    with zipfile.ZipFile(folder/'reader.zip') as book, ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
+        server.book=book
+        server.keys={'ecnu':'','gemini':''}
+        server.session=secrets.token_urlsafe(32)
+        server.pair=secrets.token_urlsafe(24)
+        server.address='127.0.0.1:'+str(server.server_port)
+        url='http://'+server.address+'/start/'+server.session
+        print('力学个人助教已启动。请保持这个窗口打开。浏览器没有自动打开时，复制下面的网址到地址栏。',flush=True)
+        print(url,flush=True)
+        if '--no-open' not in sys.argv[1:]:
+            webbrowser.open(url)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:server.keys.clear()
+
+if __name__=='__main__':main()

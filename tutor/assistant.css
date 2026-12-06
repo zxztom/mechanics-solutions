@@ -20,6 +20,10 @@
 #mechanics-tutor .mt-tabs button {font-size:14px;flex:1}
 #mechanics-tutor .mt-tabs [aria-pressed=true] {background:var(--blue);color:white;border-color:var(--blue)}
 #mechanics-tutor .mt-scroll {overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 14px}
+#mechanics-tutor .mt-account {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0;font-size:13px}
+#mechanics-tutor .mt-account button {border:0;padding:2px 0;border-radius:0;text-decoration:underline}
+#mechanics-tutor .mt-pair {padding:8px;background:var(--pale);font-size:14px}
+#mechanics-tutor .mt-pair input {max-width:100%;display:block;margin:4px 0;font:inherit}
 #mechanics-tutor .mt-thread>div {white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:15px}
 #mechanics-tutor .mt-user {background:var(--pale);padding:7px 10px;border-radius:10px}
 #mechanics-tutor .mt-assistant .katex-display {max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:normal}

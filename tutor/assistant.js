@@ -2,7 +2,9 @@
   'use strict';
   if (document.getElementById('mechanics-tutor')) return;
   const assets = new URL('.', document.currentScript.src);
-  const api = 'https://mechanics-study-tutor.pdk5f9j4rr.chatgpt.site';
+  const sharedApi = 'https://mechanics-study-tutor.pdk5f9j4rr.chatgpt.site';
+  const localReader=location.hostname==='127.0.0.1' && location.pathname.startsWith('/book/');
+  let api=localReader?location.origin:'', pair='';
   const providers = {
     ecnu:{name:'DeepSeek 娘',service:'华师大 ChatECNU',link:'https://chat.ecnu.edu.cn/'},
     gemini:{name:'Gemini 娘',service:'Google AI Studio',link:'https://aistudio.google.com/prompts/new_chat'}
@@ -14,7 +16,9 @@
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
     '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
     '<div class="mt-tabs" role="group" aria-label="选择助教"><button type="button" data-provider="ecnu">DeepSeek 娘</button><button type="button" data-provider="gemini">Gemini 娘</button></div>'+
-    '<div class="mt-scroll"><div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
+    '<div class="mt-scroll"><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">第一次用？申请个人 API</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
+    '<div class="mt-pair" hidden><label>本机阅读器显示的临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button></div>'+
+    '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
     '<form><div class="mt-tools"><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
     '<textarea rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="哪一步没看懂？"></textarea>'+
     '<p class="mt-status" role="status"></p><div class="mt-foot"><small class="mt-privacy"></small><button class="mt-send" type="submit">提问</button></div>'+
@@ -31,6 +35,15 @@
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
   function refresh() {
     const config=providers[provider];
+    const personal=api && api!==sharedApi;
+    const guide=el('.mt-guide');
+    guide.href=localReader?'/setup':new URL('guide.html#'+provider,assets);
+    guide.textContent=localReader?'管理我的个人密钥':'申请与使用个人 API';
+    el('.mt-connect').hidden=localReader;
+    el('.mt-connect').textContent=pair?'断开本机':'连接本机';
+    el('.mt-shared').hidden=localReader;
+    el('.mt-shared').textContent=api===sharedApi?'返回个人额度':'使用站长额度';
+    el('.mt-shared').disabled=el('.mt-connect').disabled=busy;
     for (const img of [pet.querySelector('img'),el('.mt-head img')]) img.src=new URL(provider+'.png',assets);
     pet.querySelector('span').textContent='问'+config.name;
     pet.setAttribute('aria-label','向'+config.name+'提问');
@@ -43,20 +56,27 @@
     fallback.href=config.link; fallback.textContent=provider==='ecnu'?'用校园账号发送文字提问':'打开 Google AI Studio';
     const waiting=quota && !quota.providers[provider], exhausted=quota && quota.remaining===0;
     el('.mt-fallback').hidden=provider!=='ecnu'&&!(waiting||exhausted||offline);
-    el('.mt-send').disabled=busy||!!waiting||!!exhausted||offline;
+    el('.mt-send').disabled=busy||!api||!!waiting||!!exhausted||offline;
     el('.mt-area').disabled=el('.mt-reset').disabled=busy;
     status.textContent=busy?'正在解答…':offline?'当前网络连不上站内答疑。':waiting?'站长尚未启用这位助教。':exhausted?'今日全站额度已用完，北京时间零点恢复。':quota?'今日全站剩余 '+quota.remaining+' / '+quota.limit+' 次':'';
     if(provider==='gemini' && quota?.geminiRestricted){
       status.textContent='当前访问地区未开放 Gemini 站内答疑，可切换到 DeepSeek 娘。';el('.mt-fallback').hidden=true;
     }else if(provider==='gemini' && (waiting||offline)) status.textContent+=' Google AI Studio 仅面向其支持地区。';
+    if(!busy && !api)status.textContent='使用自己的额度：先看申请指南，再连接本机。';
+    if(!busy && personal){
+      status.textContent=offline?'未连上本机。请打开个人阅读器，或在本机讲义中提问。':waiting?'请在本机设置中填写这家模型的个人密钥。':quota?'使用我的个人额度，由本机直接发送。':'正在连接本机…';
+    }
+    if(!busy && api===sharedApi && quota?.providers[provider] && !exhausted)status.textContent='站长共享额度 · '+quota.remaining+' / '+quota.limit+' 次';
   }
   async function checkStatus(){
+    const target=api;
+    if(!target)return;
     try{
-      const r=await fetch(api+'/status',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+      const r=await fetch(target+'/status',{cache:'no-store',headers:pair?{'X-Reader-Session':pair}:{},signal:AbortSignal.timeout(6000)});
       if(!r.ok) throw new Error();
       const q=await r.json(); if(!q.providers) throw new Error();
-      quota=q; offline=false;refresh();
-    }catch{offline=true;quota=null;refresh();}
+      if(target===api){quota=q; offline=false;refresh();}
+    }catch{if(target===api){offline=true;quota=null;refresh();}}
   }
   function show(){
     if(panel.hidden) returnFocus=document.activeElement;
@@ -129,6 +149,19 @@
   el('.mt-close').onclick=hide;
   for(const btn of root.querySelectorAll('[data-provider]'))btn.onclick=()=>{provider=btn.dataset.provider;drawChat();refresh();};
   el('.mt-remove').onclick=()=>setQuote('');
+  function switchAccount(endpoint,token=''){
+    api=endpoint;pair=token;quota=null;offline=false;chats.ecnu=[];chats.gemini=[];drawChat();el('.mt-pair').hidden=true;refresh();checkStatus();
+  }
+  el('.mt-shared').onclick=()=>switchAccount(api===sharedApi?'':sharedApi);
+  el('.mt-connect').onclick=()=>{
+    if(pair){switchAccount('');return;}
+    el('.mt-pair').hidden=!el('.mt-pair').hidden;if(!el('.mt-pair').hidden)el('.mt-pair input').focus();
+  };
+  el('.mt-pair button').onclick=()=>{
+    const input=el('.mt-pair input'),match=/^(\d{1,5})\.([A-Za-z0-9_-]{32})$/.exec(input.value.trim());
+    if(!match||Number(match[1])>65535||Number(match[1])<1024){status.textContent='请粘贴本机阅读器显示的连接码。模型密钥应填在本机设置页。';input.value='';return;}
+    input.value='';switchAccount('http://127.0.0.1:'+match[1],match[2]);
+  };
   el('.mt-reset').onclick=()=>{chats[provider]=[];setQuote('');field.value='';drawChat();refresh();field.focus();};
   const overlap=(a,b)=>a.width>0&&a.height>0&&a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom;
   function cropped(img,b){
@@ -200,7 +233,7 @@
     busy=true;refresh();
     try{
       const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.text.slice(0,2400)}));
-      const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(70000),
+      const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(70000),
         body:JSON.stringify({provider,question,quote,image,page:quote||image?contextPage:place(),history})});
       const data=await response.json();
       if(!response.ok||!data.answer)throw new Error(data.error||'问答服务暂时不可用。');
