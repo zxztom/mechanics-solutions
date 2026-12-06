@@ -181,7 +181,7 @@
       }
     }catch(err){node.textContent=err.message;}
   }
-  const campusUrl='https://chat.ecnu.edu.cn/html/#/chat';
+  const campusUrl='https://chat.ecnu.edu.cn/html/#/welcome';
   const omitLecture='nav,footer,button,script,style,[hidden],.layered-note,.study-footer,.learning-guide,.source,.knowledge-source,.review-return,.back-reference';
   function currentLecture(){
     if(viewPdf())return null;
