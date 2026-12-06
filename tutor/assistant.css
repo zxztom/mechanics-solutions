@@ -15,16 +15,31 @@
 #mechanics-tutor .mt-pet:hover img {transform:rotate(-5deg) translateY(-3px)}
 #mechanics-tutor .mt-pet span {border:1px solid var(--mt-line);border-radius:20px;padding:4px 10px;background:white;box-shadow:0 2px 8px #183b401f;font-size:13px;font-weight:650;color:var(--mt-ink)}
 #mechanics-tutor button.mt-pick {position:fixed;z-index:5005;padding:6px 12px;border:0;background:var(--mt-accent);color:white;box-shadow:0 4px 14px #183b4033;font-size:14px}
-#mt-panel {position:fixed;z-index:5002;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(640px,calc(100vw - 28px));max-height:min(90vh,930px);max-height:min(90dvh,930px);overflow:hidden;margin:0;padding:0;border:1px solid var(--mt-line);border-radius:17px;background:white;box-shadow:0 10px 42px #183b402b;text-align:left}
-#mt-panel.mt-wide {width:min(1040px,calc(100vw - 28px));height:calc(100dvh - 28px);max-height:calc(100dvh - 28px)}
-#mt-panel.mt-wide .mt-scroll {flex:1}
+#mt-panel {--mt-edge:14px;position:fixed;z-index:5002;scroll-padding:max(var(--mt-edge),env(safe-area-inset-top)) max(var(--mt-edge),env(safe-area-inset-right)) max(var(--mt-edge),env(safe-area-inset-bottom)) max(var(--mt-edge),env(safe-area-inset-left));right:calc(max(var(--mt-edge),env(safe-area-inset-right)) + var(--mt-view-right,0px));bottom:calc(max(var(--mt-edge),env(safe-area-inset-bottom)) + var(--mt-view-bottom,0px));display:flex;flex-direction:column;width:min(var(--mt-sized-width,640px),var(--mt-fit-width,calc(100vw - 28px)));height:var(--mt-sized-height,auto);max-height:min(90vh,930px);max-height:min(90dvh,930px,var(--mt-fit-height,100dvh));overflow:hidden;margin:0;padding:0;border:1px solid var(--mt-line);border-radius:17px;background:white;box-shadow:0 10px 42px #183b402b;text-align:left}
+#mt-panel.mt-sized-height {max-height:var(--mt-fit-height,calc(100dvh - 28px))}
+#mt-panel .mt-panel-body {display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+#mt-panel.mt-sized-height .mt-scroll {flex:1}
+#mt-panel.mt-size-compact .mt-panel-body {display:block;overflow:auto;overscroll-behavior:contain}
+#mt-panel.mt-size-compact .mt-scroll {overflow:visible}
+#mt-panel .mt-grip {position:absolute;z-index:2;touch-action:none;user-select:none;outline:none}
+#mt-panel .mt-grip::after {position:absolute;content:"";background:#8ca9a0;border-radius:6px}
+#mt-panel .mt-grip-top {inset:0 15px auto;height:13px;cursor:ns-resize}
+#mt-panel .mt-grip-top::after {width:36px;height:3px;top:4px;left:50%;transform:translateX(-50%)}
+#mt-panel .mt-grip-left {inset:16px auto 12px 0;width:9px;cursor:ew-resize}
+#mt-panel .mt-grip-left::after {width:3px;height:30px;left:2px;top:50%;transform:translateY(-50%)}
+#mt-panel .mt-grip-corner {top:0;left:0;width:17px;height:17px;cursor:nwse-resize}
+#mt-panel .mt-grip-corner::after {top:4px;left:5px;width:9px;height:9px;border-top:2px solid #8ca9a0;border-left:2px solid #8ca9a0;border-radius:4px 0 0;background:transparent}
+#mt-panel .mt-grip:is(:hover,:focus-visible)::after {background:var(--mt-accent)}
+#mt-panel .mt-grip-corner:hover::after {background:transparent;border-color:var(--mt-accent)}
+#mt-panel .mt-grip:focus-visible {outline:2px solid var(--mt-accent);outline-offset:-2px;border-radius:6px}
+#mt-panel.mt-resizing {user-select:none}
 #mechanics-tutor .mt-head {position:static;display:flex;flex:none;align-items:center;gap:10px;width:auto;height:auto;margin:0;padding:10px 16px;border:0;border-bottom:1px solid var(--mt-line);border-radius:0;background:var(--mt-pale);color:var(--mt-ink);box-shadow:none}
 #mechanics-tutor .mt-head img {height:45px;width:40px;object-fit:contain}
 #mechanics-tutor .mt-head strong,#mechanics-tutor .mt-head small {display:block}
 #mechanics-tutor .mt-head strong {font-size:19px;line-height:1.3}
 #mechanics-tutor .mt-head small,#mechanics-tutor .mt-model-id {font-size:12px;line-height:1.45;color:var(--mt-muted)}
 #mechanics-tutor .mt-help {margin-left:auto;padding:5px 9px;font-size:13px}
-#mechanics-tutor .mt-expand {padding:5px 9px;font-size:13px}
+#mechanics-tutor .mt-size-reset {padding:5px 9px;font-size:13px}
 #mechanics-tutor .mt-close {border:0;padding:0 6px;background:transparent;font-size:25px}
 #mechanics-tutor .mt-scroll {position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px}
 #mechanics-tutor .mt-config {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:5px 12px;padding:14px 0 8px}
@@ -89,6 +104,13 @@
 #mechanics-tutor .mt-image-option small {color:var(--mt-muted);font-size:12px}
 #mechanics-tutor .mt-google-terms {margin:4px 0;font-size:12px;line-height:1.5;color:var(--mt-muted)}
 #mechanics-tutor .mt-google-terms a {text-decoration:underline}
+#mechanics-tutor .mt-campus-route {margin:9px 0 0;padding:6px 0 0;border:0;border-top:1px solid var(--mt-line);border-radius:0;background:transparent}
+#mechanics-tutor .mt-campus-route summary {display:list-item;width:fit-content;padding:4px 0;cursor:pointer;color:var(--mt-accent);font-size:14px;font-weight:650;list-style-position:inside}
+#mechanics-tutor .mt-campus-route summary:focus-visible {outline:3px solid #4a9b89;outline-offset:2px}
+#mechanics-tutor .mt-campus-route p {margin:3px 0 5px;color:var(--mt-muted);font-size:13px;line-height:1.6}
+#mechanics-tutor .mt-campus-auto {display:inline-block;margin-top:4px;padding:4px 0;color:var(--mt-accent);font-size:13px;text-decoration:underline;text-underline-offset:.17em}
+#mechanics-tutor textarea.mt-manual-copy {min-height:64px;max-height:120px;font-size:13px;line-height:1.5;background:var(--mt-pale)}
+#mechanics-tutor .mt-foot .mt-retry {font-weight:600}
 #mechanics-tutor form .mt-context {margin:0 0 6px}
 #mechanics-tutor form .mt-context p {max-height:3.2em}
 #mechanics-tutor form .mt-context img {max-height:48px}
@@ -97,8 +119,7 @@
 #mechanics-tutor .mt-layer {position:fixed;inset:0;z-index:5010;background:#47957b0a;cursor:crosshair;touch-action:none;user-select:none}
 #mechanics-tutor .mt-cancel {position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--mt-accent);color:white}
 #mechanics-tutor .mt-rect {position:absolute;border:2px solid var(--mt-accent);background:#7fc8ae33;pointer-events:none}
-@media(max-width:600px){#mechanics-tutor .mt-pet img{height:53px}#mechanics-tutor .mt-pet span{font-size:12px}#mt-panel{right:6px;bottom:max(6px,env(safe-area-inset-bottom));width:calc(100vw - 12px);max-height:91dvh}#mechanics-tutor .mt-scroll{padding:0 12px}#mechanics-tutor form{padding-inline:12px}}
-@media(max-height:530px){#mt-panel{display:block;overflow:auto;overscroll-behavior:contain;max-height:93dvh}#mechanics-tutor .mt-scroll{overflow:visible}}
-@media(max-width:600px){#mt-panel.mt-wide{inset:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0}#mechanics-tutor .mt-tools{gap:4px;flex-wrap:wrap}#mechanics-tutor .mt-head{gap:7px}#mechanics-tutor .mt-expand{min-height:38px}#mechanics-tutor .mt-message{margin-bottom:12px}}
+@media(max-width:600px),(pointer:coarse) and (max-height:600px){#mt-panel{--mt-edge:6px;width:var(--mt-fit-width,calc(100vw - 12px));max-height:min(91dvh,var(--mt-fit-height,100dvh))}#mt-panel .mt-grip-top{inset:0 4px auto;height:22px}#mt-panel .mt-grip-top::after{top:7px;width:45px;height:4px}#mt-panel :is(.mt-grip-left,.mt-grip-corner){display:none}#mt-panel .mt-head{padding-top:20px}}
+@media(max-width:600px){#mechanics-tutor .mt-pet img{height:53px}#mechanics-tutor .mt-pet span{font-size:12px}#mechanics-tutor .mt-scroll{padding:0 12px}#mechanics-tutor form{padding-inline:12px}#mechanics-tutor .mt-tools{gap:4px;flex-wrap:wrap}#mechanics-tutor .mt-head{gap:7px}#mechanics-tutor .mt-size-reset{min-height:38px}#mechanics-tutor .mt-message{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){#mechanics-tutor .mt-pet img{transition:none}}
 @media print{#mechanics-tutor{display:none!important}}

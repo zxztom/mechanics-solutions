@@ -33,7 +33,7 @@
   const root=document.createElement('div'); root.id='mechanics-tutor';
   root.innerHTML='<button type="button" class="mt-pet" aria-controls="mt-panel" aria-expanded="false"><img alt=""><span></span></button>'+
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
-    '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-expand" aria-pressed="false" aria-label="放大答疑面板">放大</button><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
+    '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-size-reset" hidden>恢复尺寸</button><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
     '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><label for="mt-thinking" class="mt-thinking-label" hidden>思考强度</label><select id="mt-thinking" class="mt-thinking" hidden></select>'+
     '<details class="mt-account-options"><summary>使用自己的接口</summary><p class="mt-account-note"></p><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">下载与设置阅读器</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
@@ -45,7 +45,11 @@
     '<textarea id="mt-question" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="例如：第 243 页附注为什么这样写？"></textarea>'+
     '<div class="mt-book" aria-live="polite"></div><label class="mt-image-option" hidden><input type="checkbox">附上教材图片 <small></small></label>'+
     '<p class="mt-google-terms" hidden>Google 在中国大陆不提供此服务。使用 Google 模型须年满 18 岁并符合其<a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">地区要求</a>和<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">使用条款</a>。</p><p class="mt-status" role="status"></p><div class="mt-foot"><button class="mt-send" type="submit">提问</button><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
-    '<div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div></form>'+
+    '<button type="button" class="mt-retry" hidden>重新连接</button><div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div>'+
+    '<details class="mt-campus-route" hidden><summary>用校园账号提问</summary><p>先复制问题，再打开学校网页，选择「中／高／超高」，粘贴后发送。使用你的校园账号额度。</p>'+
+    '<div class="mt-account"><button type="button" class="mt-campus-copy">复制问题与引用</button><a class="mt-campus-open" href="https://chat.ecnu.edu.cn/html/" target="_blank" rel="noopener noreferrer">打开 ChatECNU 选档</a></div>'+
+    '<a class="mt-campus-auto" href="https://chat.ecnu.edu.cn/html/" target="_blank" rel="noopener noreferrer">按校园当前档位直接发送</a></details>'+
+    '</form>'+
     '</section>'+
     '<div class="mt-layer" hidden><button type="button" class="mt-cancel">拖出选区 · 点此取消</button><div class="mt-rect" hidden></div></div>';
   document.body.append(root);
@@ -62,6 +66,12 @@
   let googleSetup=false;
   const imageChoices=new Map();
   const thinkingChoices=new Map();
+  const levelLabels={off:'关闭',on:'开启',low:'低',medium:'中',high:'高',max:'最高',xhigh:'超高',default:'平台默认'};
+  // ChatECNU names these settings by meaning; the two APIs encode them differently.
+  const campusLevels={'ecnu-max':{off:'关闭',low:'中',high:'高',max:'超高'},'ecnu-plus':{off:'关闭',low:'中',medium:'高',xhigh:'超高'}};
+  function thinkingPreference(model){
+    return scopeKey()+'-'+(providers[provider].campus && campusLevels[model]?'campus':provider+'-'+model)+'-effort';
+  }
   let selectingText=false, quotedAnswer=null, renderer;
   const answerRows=new WeakMap();
   function emptyChats(){return Object.fromEntries(Object.keys(providers).map(id=>[id,[]]));}
@@ -159,9 +169,10 @@
     },260);
   }
   function campusSignature(){return JSON.stringify([field.value.trim(),selectionRevision,place(),provider,chats[provider].length]);}
-  field.addEventListener('input',previewBook);
+  function clearCopyPreview(){el('.mt-manual-copy')?.remove();}
+  field.addEventListener('input',()=>{clearCopyPreview();previewBook();});
   document.addEventListener('textbookpagechange',()=>{if(selectionPdf && selectionPdf!==viewPdf())setQuote('');previewBook();});
-  function updateLessonContext(){if((quote||image) && contextPage!==place())setQuote('');previewBook();}
+  function updateLessonContext(){clearCopyPreview();if((quote||image) && contextPage!==place())setQuote('');previewBook();}
   window.addEventListener('hashchange',updateLessonContext);
   document.addEventListener('mechanicslessonchange',updateLessonContext);
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
@@ -213,11 +224,14 @@
       if(option.textContent!==text)option.textContent=text;
     }
     picker.value=provider;picker.disabled=busy;
-    const think=el('.mt-thinking'),levels=quota?.thinkingLevels?.[provider]||[],labels={off:'关闭',on:'开启',low:'低',medium:'中',high:'高',max:'最高',xhigh:'超高',default:'平台默认'};
+    const think=el('.mt-thinking'),levels=quota?.thinkingLevels?.[provider]||[];
+    const labels=providers[provider].campus && campusLevels[effectiveModel] || levelLabels;
     think.hidden=el('.mt-thinking-label').hidden=levels.length<2;
-    if(Array.from(think.options,o=>o.value).join(',')!==levels.join(','))think.replaceChildren(...levels.map(id=>new Option(labels[id]||id,id)));
-    const selected=thinkingChoices.get(scopeKey()+provider);
-    think.value=levels.includes(selected)?selected:(quota?.thinkingDefaults?.[provider]||levels[0]||'');
+    if(think.options.length!==levels.length || levels.some((id,i)=>think.options[i].value!==id || think.options[i].text!==(labels[id]||id))){
+      think.replaceChildren(...levels.map(id=>new Option(labels[id]||id,id)));
+    }
+    const pref=thinkingPreference(effectiveModel),selectedLabel=thinkingChoices.get(pref) || preference(pref);
+    think.value=levels.find(id=>labels[id]===selectedLabel) || quota?.thinkingDefaults?.[provider] || levels[0] || '';
     think.disabled=busy;
     el('.mt-google-terms').hidden=!isGoogle;
     const imageOption=el('.mt-image-option');
@@ -228,20 +242,17 @@
     imageOption.querySelector('small').textContent=imageInput.checked?'':'仅发送引用文字';
     el('.mt-model-id').textContent=config.service+' · '+(effectiveModel||'请先配置模型')+(effectiveModel===config.model && config.version?' · '+config.version:'');
     const fallback=el('.mt-fallback a');
-    const showCampusLink=config.campus && !busy;
+    const showCampusLink=!busy && (config.campus || !personal && (offline || checking));
     const showStudioLink=canOpenGoogle && !ready && !busy && !checking;
-    fallback.hidden=!showCampusLink && !showStudioLink;
-    fallback.classList.toggle('mt-primary',Boolean(showCampusLink && !ready));
-    if(showCampusLink){
-      fallback.href='https://chat.ecnu.edu.cn/html/';
-      fallback.textContent='用校园账号发送文字提问';
-      fallback.title='在 ChatECNU 新页面用自己的校园账号回答';
-    }else if(showStudioLink){
+    el('.mt-campus-route').hidden=!showCampusLink;
+    fallback.hidden=!showStudioLink;
+    if(showStudioLink){
       fallback.href='https://aistudio.google.com/prompts/new_chat?model='+encodeURIComponent(effectiveModel);
       fallback.textContent='在 Google AI Studio 打开 '+(provider==='geminiflash'?'Flash':'Hydrogen');
       fallback.title='在新标签页打开 Google 官方模型，手动粘贴问题';
     }
-    el('.mt-copy').hidden=busy || ready || checking || (!showCampusLink && !showStudioLink && !offline);
+    el('.mt-copy').hidden=busy || ready || checking || (!showStudioLink && (showCampusLink || !offline));
+    el('.mt-retry').hidden=busy || !offline;
     el('.mt-personal-google').hidden=personal || !showStudioLink;
     const setup=el('.mt-setup');
     setup.hidden=busy || !personal || ready || checking;
@@ -258,7 +269,7 @@
     let message='';
     if(busy)message='正在准备引用并解答…';
     else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享模型…';
-    else if(offline)message=personal?'未连上本机。请保持阅读器开启，再重新打开助教。':'当前网络连不上共享助教。';
+    else if(offline)message=personal?'未连上本机阅读器。请保持阅读器开启后重新连接。':'当前网络连不上站长的共享服务。你可以重试，也可以直接用下面的校园账号入口。';
     else if(!quota?.providers?.[provider]){
       message=personal?'请在本机设置添加接口。':config.campus?'共享模型暂未开通。华师大同学可用校园账号继续。':'站长尚未启用这个共享模型。';
     }else if(exhausted)message='当前共享服务的可用次数已用完。';
@@ -276,7 +287,7 @@
     if(!target)return;
     try{
       const r=await fetch(target+'/status',{cache:'no-store',referrerPolicy:'no-referrer',
-        credentials:target===location.origin?'same-origin':'omit',headers:token?{'X-Reader-Session':token}:{},signal:AbortSignal.timeout(6000)});
+        credentials:target===location.origin?'same-origin':'omit',headers:token?{'X-Reader-Session':token}:{},signal:AbortSignal.timeout(target===sharedApi?12000:6000)});
       if(!r.ok) throw new Error();
       const q=await r.json(); if(!q.providers) throw new Error();
       if(sequence!==statusSequence)return;
@@ -293,8 +304,13 @@
         }
       }
       refresh();
-    }catch{if(sequence===statusSequence){offline=true;quota=null;refresh();}}
+    }catch{if(sequence===statusSequence)connectionFailed();}
   }
+  function connectionFailed(){
+    ++statusSequence;offline=true;quota=null;refresh();
+    if(api===sharedApi)el('.mt-campus-route').open=true;
+  }
+  el('.mt-retry').onclick=()=>{offline=false;quota=null;refresh();checkStatus();};
   function show(){
     if(panel.hidden) returnFocus=document.activeElement;
     selectingText=false;
@@ -310,6 +326,7 @@
     if(!document.hidden && !panel.hidden && !busy && api!==sharedApi)checkStatus();
   });
   function setQuote(text,img='',page=place(),focus=null,answer=null){
+    clearCopyPreview();
     quote=clean(text); image=img; contextPage=page;
     quotedAnswer=answer;
     selectionRevision++;bookFocus=focus;
@@ -371,7 +388,7 @@
         renderedMessages.set(m,row);
         if(m.role==='assistant' && m.model){
           const byline=document.createElement('small');byline.className='mt-answer-model';
-          byline.textContent=providers[provider].service+' · '+m.model;row.append(byline);
+          byline.textContent=providers[provider].service+' · '+m.model+(m.effortLabel?' · 思考'+m.effortLabel:'');row.append(byline);
         }
         const p=document.createElement('div');p.className='mt-'+m.role;
         if(m.role==='assistant'){answerRows.set(p,m);displayAnswer(p,m);}else p.textContent=m.text;
@@ -434,14 +451,21 @@
   };
   pet.onclick=()=>{const s=withSelection();if(s && !busy)setQuote(s.text,'',s.page,s.focus,s.answer);show();};
   el('.mt-to-reader').onclick=()=>{selectingText=true;hide();refresh();pet.focus({preventScroll:true});};
-  el('.mt-expand').onclick=e=>{
-    const expanded=panel.classList.toggle('mt-wide'),button=e.currentTarget;
-    button.setAttribute('aria-pressed',String(expanded));button.setAttribute('aria-label',expanded?'还原答疑面板':'放大答疑面板');
-    button.textContent=expanded?'还原':'放大';
-  };
+  const sizingReady=new MutationObserver(()=>{
+    if(panel.hidden)return;
+    sizingReady.disconnect();
+    const script=document.createElement('script');script.src=new URL('panel-size.js',assets);
+    script.onerror=()=>{script.remove();sizingReady.observe(panel,{attributes:true,attributeFilter:['hidden']});};
+    document.head.append(script);
+  });
+  sizingReady.observe(panel,{attributes:true,attributeFilter:['hidden']});
   el('.mt-close').onclick=hide;
   picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember(scopeKey(),provider);drawChat();refresh();previewBook();};
-  el('.mt-thinking').onchange=e=>thinkingChoices.set(scopeKey()+provider,e.currentTarget.value);
+  el('.mt-thinking').onchange=e=>{
+    const model=quota?.models?.[provider] || providers[provider].model;
+    const key=thinkingPreference(model),label=e.currentTarget.selectedOptions[0].text;
+    thinkingChoices.set(key,label);remember(key,label);
+  };
   el('.mt-image-option input').onchange=e=>{imageChoices.set(provider,e.currentTarget.checked);refresh();};
   el('.mt-use-campus').onclick=()=>{picker.value=sharedIds.find(id=>providers[id].campus && quota?.providers?.[id]) || 'ecnu';picker.onchange();field.focus({preventScroll:true});};
   el('.mt-help').onclick=()=>{
@@ -535,8 +559,7 @@
     if(result.text||result.image)setQuote(result.text,result.image,place(),result.focus);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
   layer.onpointercancel=()=>{if(start)finishBox();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!layer.hidden)finishBox();else if(!panel.hidden)hide();}});
-  el('.mt-fallback a').onclick=async e=>{
-    if(!providers[provider].campus)return;
+  el('.mt-campus-auto').onclick=async e=>{
     if(!field.value.trim()){e.preventDefault();status.textContent='先写下问题，再用校园账号发送。';field.focus();return;}
     const question=field.value.trim(),signature=campusSignature();
     let popup;
@@ -554,24 +577,39 @@
         if(popup && !popup.closed){
           popup.location.replace('https://chat.ecnu.edu.cn/html/#/chat?submit='+encodeURIComponent(preparedLink.message));
           status.textContent='已在 ChatECNU 新页面打开文字问题。';
-        }else status.textContent='文字已就绪，再点一次“用校园账号发送文字提问”即可。';
+        }else status.textContent='文字已就绪。再次点「按校园当前档位直接发送」即可打开学校网页。';
         return;
       }
       e.currentTarget.href='https://chat.ecnu.edu.cn/html/#/chat?submit='+encodeURIComponent(message);
     }catch(err){popup?.close();e.preventDefault();status.textContent=err.message;}
   };
-  el('.mt-copy').onclick=async()=>{
-    const question=field.value.trim();let attached;
+  async function copyQuestion(){
+    const question=field.value.trim(), signature=campusSignature();
     if(!question && !quote && !image && !viewPdf()){status.textContent='先写下问题，或选中想问的讲义内容，再复制。';field.focus();return;}
-    try{attached=await attachBook(payloadInput(question,false));}catch(err){status.textContent=err.message;return;}
-    try{await navigator.clipboard.writeText(plainMessage(question,attached));status.textContent='已复制问题和引用文字。';}
-    catch{status.textContent='浏览器无法复制，请手动选中文本复制。';}
-  };
+    let message,missingPages=false;
+    try{
+      message=preparedLink?.signature===signature ? preparedLink.message : plainMessage(question,await attachBook(payloadInput(question,false)));
+    }catch{
+      // A reader on a slow network can take the visible text to the campus site.
+      missingPages=true;
+      message=[quote||image?contextPage:place(),quote,'（教材附页暂未加载，仅附当前可见的文字。）',question].filter(Boolean).join('\n\n');
+    }
+    if(signature!==campusSignature())return;
+    try{await navigator.clipboard.writeText(message);clearCopyPreview();status.textContent=missingPages?'已复制可见文字，教材附页暂未加载。':'已复制问题和引用文字。';}
+    catch{
+      clearCopyPreview();
+      const box=document.createElement('textarea');box.className='mt-manual-copy';box.readOnly=true;
+      box.setAttribute('aria-label','可手动复制的问题与引用');box.value=message;
+      el('form').append(box);box.focus();box.select();
+      status.textContent='浏览器未允许自动复制。请复制下方已选中的文字。';
+    }
+  }
+  el('.mt-copy').onclick=el('.mt-campus-copy').onclick=copyQuestion;
   field.onkeydown=e=>{
     if(e.key!=='Enter'||!(e.ctrlKey||e.metaKey)||busy)return;
     e.preventDefault();
     if(!el('.mt-send').disabled)el('form').requestSubmit();
-    else if(providers[provider].campus)el('.mt-fallback a').click();
+    else if(!el('.mt-campus-route').hidden){el('.mt-campus-route').open=true;el('.mt-campus-copy').focus();}
   };
   el('form').onsubmit=async e=>{
     e.preventDefault();const question=field.value.trim();if(!question){field.focus();return;}
@@ -585,10 +623,17 @@
       if(place()!==scope || sentRevision!==selectionRevision)throw new Error('阅读位置已改变，请核对引用页码后再发送。');
       const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.role==='assistant'?m.text.slice(-2400):m.text.slice(0,2400)}));
       const thinkingLevel=el('.mt-thinking').hidden?undefined:el('.mt-thinking').value;
+      const effortLabel=thinkingLevel?el('.mt-thinking').selectedOptions[0]?.text:'';
       const googleEligible=api===sharedApi && providers[provider].guide==='gemini'?true:undefined;
-      const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(200000),
-        body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision,thinkingLevel,googleEligible})});
-      const data=await response.json();
+      let data,response;
+      try{
+        response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(200000),
+          body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision,thinkingLevel,googleEligible})});
+        data=await response.json();
+      }catch{
+        connectionFailed();
+        throw new Error(api===sharedApi?'共享线路没有返回答复。问题已保留，可重新连接或用校园账号提问。':'未收到本机阅读器的答复。问题已保留，请检查阅读器后重新连接。');
+      }
       if(response.status===409 && api!==sharedApi){
         await checkStatus();
         throw new Error('个人接口设置已更新。请核对回答模型，再次点「提问」。');
@@ -598,7 +643,7 @@
         throw new Error(data.error||'问答服务暂时不可用。');
       }
       if(settingsRevision!==undefined && quota?.settingsRevision!==settingsRevision)throw new Error('个人接口设置已更新，请核对模型后再提问。');
-      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat(true);busy=false;refresh();previewBook();checkStatus();
+      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,effortLabel,truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';clearCopyPreview();drawChat(true);busy=false;refresh();previewBook();checkStatus();
     }catch(err){busy=false;refresh();el('.mt-copy').hidden=false;status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
   };
   if(pair)show();else refresh();

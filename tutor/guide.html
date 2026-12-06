@@ -9,13 +9,24 @@
 <section class="ui-section ui-panel ui-prose" id="first"><h2>第一次提问</h2>
 <p>打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，点右下角角色，试着问「附注里为什么说 P 点的加速度沿半径向外？」输入框下方会列出这次引用的页码。</p>
 <ul><li><strong>看到「站长共享额度 · 本站不限次数」</strong>，直接点「提问」，在原页看回答和追问。手机也可以，免登录、免安装。模型平台自身的余额、配额和请求频率仍可能影响可用性。</li>
-<li><strong>看到「用校园账号发送文字提问」</strong>，华师大同学可点它，在学校页面登录、查看回答。问题和引用的文字会带过去；图需要在校园对话另附。</li>
+<li><strong>想用华师大账号</strong>，选择校园模型，写好问题，展开「用校园账号提问」。可以到 ChatECNU 先选档再发，也可以按校园当前档位直接发送。<a href="#ecnu">查看具体操作</a></li>
 <li><strong>想用自己的模型额度</strong>，在模型下方展开「使用自己的接口」。DeepSeek 官方、百炼和自定义模型通过个人阅读器添加。已有密钥可以直接跳到<a href="#install">阅读器设置</a>。</li></ul>
-<p>选择模型后，可以在「思考强度」里选该模型支持的档位。简单定义可用低档，较长的推导可以试高档，回答可能会更慢。</p>
-<p>读长推导时可点面板顶部「放大」。直接选中回答或讲义里的一句话，再点「引用选段」就能接着问；手机上可先返回正文选段。回答意外中断时，点「继续讲解」可以让助教从断处接着写。</p>
+<p>使用共享校园模型时，可在「思考强度」选「中」「高」或「超高」，再点「提问」。这次站内请求会带上你选的档位。日常问题可先用「中」，较长的推导可试「高」或「超高」，通常需要等更久。</p>
+<p>想给长推导留出更多空间，电脑上拖面板左边调宽、拖顶部调高，或拖左上角同时调整。手机上用手指拖顶部短横条。要回到初始大小，点「恢复尺寸」。</p>
+<p>选中回答或讲义里的一句话，再点「引用选段」即可接着问。手机上可先返回正文选段。回答意外中断时，点「继续讲解」可以让助教从断处接着写。</p>
 <p>遇到图形或难辨的上下标，切到原书的「原页」，点助教里的「框选讲义」，拖出一个包含公式和符号说明的方框。发送前可以检查或移除引用。</p></section>
 <section class="ui-section ui-panel ui-prose" id="ecnu"><header><img src="ecnu.png" alt=""><h2>华师大 ChatECNU</h2></header>
-<p><strong>只想马上问一道题，手机也可以。</strong> 回到讲义，点右下角助教，在「回答模型」选择「华师大 ChatECNU」的 DeepSeek 或千问。选中文字或点「框选讲义」，写下问题，点「用校园账号发送文字提问」。在学校网页完成统一身份认证后，学校会在新会话发送这段文字。图形需要另外附上。此入口使用你自己的校园账号，免申请 API Key。最终对话模型由校园平台选择。</p>
+<h3>用校园账号在学校网页提问</h3>
+<p>手机和电脑都可以。回到讲义，在助教的「回答模型」中选择华师大 ChatECNU 的 DeepSeek 或千问，写好问题，展开「用校园账号提问」。学校网页使用你自己的校园账号，首次打开可能需要统一身份认证。</p>
+<ul><li><strong>想自己选模型和档位</strong>，先点「复制问题与引用」，再点「打开 ChatECNU 选档」。在学校网页选好模型和思考档位，粘贴刚才复制的内容，点发送。</li>
+<li><strong>沿用学校网页当前设置</strong>，点「按校园当前档位直接发送」。ChatECNU 会新建对话，按校园页面当前的模型和档位发送问题与文字引用。需要原图时，请在校园对话中另附图片。</li></ul>
+<p>讲义里的档位随站内「提问」生效。跳转后，模型和档位由 ChatECNU 自己的控件决定。<a href="https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html">学校带参提问说明</a></p>
+<details><summary>校园网页的三个档位对应哪些 API 参数？</summary>
+<table><thead><tr><th scope="col">档位</th><th scope="col">DeepSeek<br><code>ecnu-max</code></th><th scope="col">千问<br><code>ecnu-plus</code></th></tr></thead><tbody>
+<tr><th scope="row">中</th><td><code>low</code></td><td><code>low</code></td></tr>
+<tr><th scope="row">高</th><td><code>high</code></td><td><code>medium</code></td></tr>
+<tr><th scope="row">超高</th><td><code>max</code></td><td><code>xhigh</code></td></tr>
+</tbody></table><p>表中英文是开启思考模式后传给接口的 <code>reasoning_effort</code>。在讲义和校园网页上选中文档位即可。<a href="https://developer.ecnu.edu.cn/vitepress/llm/thinking.html">华东师大思考模式说明</a></p></details>
 <h3>用自己的校园额度在讲义里看回答</h3>
 <ol><li>打开学校的 <a href="https://aiconsole.ecnu.edu.cn/#/api-key" target="_blank" rel="noreferrer">ChatECNU 开放平台密钥管理页</a>，用自己的学校账号登录。</li>
 <li>点<strong>密钥管理 → 个人 API Key</strong>。已有有效令牌就点「复制个人令牌」，需要新令牌时点「新增令牌」。</li>
@@ -48,7 +59,7 @@
 <details><summary>macOS 或 Linux 怎么打开</summary><p>下载 <a href="personal-reader.zip" download>个人阅读器源码包（ZIP）</a>，解压。需要 Python 3，尚未安装可从 <a href="https://www.python.org/downloads/">Python 官网</a>获取。打开终端，输入 <code>python3</code> 和一个空格，把解压目录里的 <code>personal.py</code> 拖入终端，再按回车。准备好后按上面的第 2 步填写。Windows ARM 或已有 Python 的 Windows 电脑也能用源码包，在解压目录执行 <code>py -3 personal.py</code>。</p></details>
 <p>读完后可在助教面板展开「管理我的接口」并点「打开本机接口设置」，或回到设置完成页，点「清除密钥并退出」。直接关闭程序窗口也会清除本次密钥。各平台的模型密钥都只填在本机设置页，请勿贴进题目、截图或临时连接码一栏。</p></section>
 <section class="ui-section ui-panel ui-prose" id="help"><h2>无法提问时看哪里</h2>
-<details open><summary>没有密钥，或者站内提问还无法使用</summary><p>公开网页会自动检查站长开通了哪些模型。若当前线路未开通、网络连接失败或模型平台限制访问，先看面板上的提示。华师大学生可选校园线路，点「用校园账号发送文字提问」。已有个人密钥的读者也可以<a href="#install">打开个人阅读器</a>。</p></details>
+<details open><summary>没有密钥，或者共享服务连不上</summary><p>先按面板提示重试。华师大同学也可以选择校园模型，展开「用校园账号提问」，到学校网页继续。这条入口独立于本站共享服务，使用时需能打开 ChatECNU。已有个人密钥的读者也可以<a href="#install">打开个人阅读器</a>。</p></details>
 <details><summary>为什么 Google 拒绝了我的提问？</summary><p>Google Gemini API 未向中国大陆开放。网站不会定位读者。Google 返回的访问限制、模型权限或配额提示会显示在助教面板里。在中国大陆，请选择华师大的 DeepSeek 或千问。</p></details>
 <details><summary>保存成功，却没有回答</summary><p>保存只表示电脑收到了你填写的文字。先确认所选角色对应刚填的密钥，再发送一句短问题。401 通常表示密钥无效、复制不全或已过期；403 请检查项目权限和开放地区；429 表示额度或请求频率触及限制。若提示网络失败，在同一台电脑试着打开对应平台。</p></details>
 <details><summary>Google 没有可选项目，或者没有创建权限</summary><p>先到 Projects 查看已有项目和「Import projects」。学校或单位管理的 Google 账号可能限制建项目，请联系该账号的管理员。Google 的密钥要在 AI Studio 或关联的 Google Cloud 项目管理。</p></details>

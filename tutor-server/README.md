@@ -16,4 +16,6 @@
 
 ### 校园账号入口
 
-在助教面板选择华师大 ChatECNU 的 DeepSeek 或千问，点击「用校园账号发送文字提问」，GitHub Pages 会在新标签页打开学校对话。问题、引用的文字和公式通过 URL 片段传递，登录后由学校发送。图片需另行附上。这个入口独立于共享额度后端。[学校接口说明](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)
+站内共享「提问」按读者选择的校园档位调用对应模型。开启思考时，界面的「中」「高」「超高」在 `ecnu-max` 上依次对应 `reasoning_effort` 的 `low`、`high`、`max`，在 `ecnu-plus` 上依次对应 `low`、`medium`、`xhigh`。[华东师大思考模式说明](https://developer.ecnu.edu.cn/vitepress/llm/thinking.html)
+
+「用校园账号提问」独立于共享后端。共享连接失败时读者可以重试，也可以通过这个入口进入 ChatECNU。「复制问题与引用」和「打开 ChatECNU 选档」供读者在学校网页自行选择档位，粘贴文字并发送。「按校园当前档位直接发送」通过学校的 `submit` URL 片段带入文字并自动开启对话。学校网页控制实际模型和档位，原图在校园对话中另附。[学校带参提问接口](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)
