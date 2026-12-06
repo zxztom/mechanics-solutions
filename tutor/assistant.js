@@ -24,7 +24,7 @@
   document.body.append(root);
   const el=s=>root.querySelector(s), panel=el('#mt-panel'), pet=el('.mt-pet'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
   const field=el('textarea'), status=el('.mt-status'), thread=el('.mt-thread'), scroll=el('.mt-scroll');
-  let provider='ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null;
+  let provider='ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null, offline=false;
   const chats={ecnu:[],gemini:[]};
   const reader=()=>document.querySelector('#reader')||document.querySelector('main')||document.body;
   const place=()=>[document.title,document.querySelector('#location')?.textContent,location.hash].filter(Boolean).join(' · ').slice(0,250);
@@ -40,20 +40,23 @@
     }
     el('.mt-privacy').textContent='提问时将问题及引用发给'+config.service;
     const fallback=el('.mt-fallback a');
-    fallback.href=config.link; fallback.textContent='打开'+config.service;
+    fallback.href=config.link; fallback.textContent=provider==='ecnu'?'用校园账号发送文字提问':'打开 Google AI Studio';
     const waiting=quota && !quota.providers[provider], exhausted=quota && quota.remaining===0;
-    el('.mt-fallback').hidden=!(waiting||exhausted);
-    el('.mt-send').disabled=busy||!!waiting||!!exhausted;
+    el('.mt-fallback').hidden=provider!=='ecnu'&&!(waiting||exhausted||offline);
+    el('.mt-send').disabled=busy||!!waiting||!!exhausted||offline;
     el('.mt-area').disabled=el('.mt-reset').disabled=busy;
-    status.textContent=busy?'正在解答…':waiting?'站长尚未启用这位助教。可复制问题到官方对话。':exhausted?'今日全站额度已用完，北京时间零点恢复。':quota?'今日全站剩余 '+quota.remaining+' / '+quota.limit+' 次':'';
+    status.textContent=busy?'正在解答…':offline?'当前网络连不上站内答疑。':waiting?'站长尚未启用这位助教。':exhausted?'今日全站额度已用完，北京时间零点恢复。':quota?'今日全站剩余 '+quota.remaining+' / '+quota.limit+' 次':'';
+    if(provider==='gemini' && quota?.geminiRestricted){
+      status.textContent='当前访问地区未开放 Gemini 站内答疑，可切换到 DeepSeek 娘。';el('.mt-fallback').hidden=true;
+    }else if(provider==='gemini' && (waiting||offline)) status.textContent+=' Google AI Studio 仅面向其支持地区。';
   }
   async function checkStatus(){
     try{
       const r=await fetch(api+'/status',{cache:'no-store',signal:AbortSignal.timeout(6000)});
-      if(!r.ok) return;
-      const q=await r.json(); if(!q.providers) return;
-      quota=q; refresh();
-    }catch{}
+      if(!r.ok) throw new Error();
+      const q=await r.json(); if(!q.providers) throw new Error();
+      quota=q; offline=false;refresh();
+    }catch{offline=true;quota=null;refresh();}
   }
   function show(){
     if(panel.hidden) returnFocus=document.activeElement;
@@ -183,6 +186,12 @@
   layer.onpointercancel=()=>{if(start)finishBox();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!layer.hidden)finishBox();else if(!panel.hidden)hide();}});
   const combined=()=>[contextPage||place(),quote,image?'（另含框选题图）':'',field.value.trim()].filter(Boolean).join('\n\n');
+  el('.mt-fallback a').onclick=e=>{
+    if(provider!=='ecnu')return;
+    if(!field.value.trim()){e.preventDefault();status.textContent='先写下问题，再用校园账号发送。';field.focus();return;}
+    const message=[quote||image?contextPage:place(),quote,image?'（本次只发送文字，题图请在学校对话框内另行附上。）':'',field.value.trim()].filter(Boolean).join('\n\n');
+    e.currentTarget.href='https://chat.ecnu.edu.cn/html/#/chat?submit='+encodeURIComponent(message);
+  };
   el('.mt-copy').onclick=async()=>{try{await navigator.clipboard.writeText(combined());status.textContent=image?'已复制文字，题图可在官方对话里单独附上。':'已复制问题和引用。';}catch{status.textContent='浏览器无法复制，请手动选中文本复制。';}};
   field.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!el('.mt-send').disabled)el('form').requestSubmit();}};
   el('form').onsubmit=async e=>{

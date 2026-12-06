@@ -1,0 +1,4 @@
+CREATE TABLE daily_questions (
+  day TEXT PRIMARY KEY NOT NULL,
+  used INTEGER NOT NULL
+);
