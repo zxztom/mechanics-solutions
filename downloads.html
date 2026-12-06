@@ -4,18 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>讲义下载｜舒幼生《力学（物理类）（第二版）》习题详解</title>
-  <link rel="stylesheet" href="ui/reader.css">
-  <style>
-    .downloads .ui-hero .ui-stops {margin-top:18px}
-    .downloads .ui-details .ui-row:last-child {padding-bottom:18px}
-    .downloads .ui-details .ui-actions {margin-block:8px 16px}
-    .downloads .ui-notes {padding-left:1.3em;margin:0 0 16px}
-    .downloads .ui-notes li+li {margin-top:5px}
-    .downloads [id] {scroll-margin-top:18px}
-  </style>
+  <link rel="stylesheet" href="ui/reader.css?v=reading-2">
 <link rel="icon" type="image/png" sizes="64x64" href="ui/pendulum.png">
 </head>
-<body class="ui-library downloads">
+<body class="ui-library ui-utility downloads">
 <header class="ui-mast">
   <div class="ui-wrap">
     <a class="ui-wordmark" href="index.html#home">舒幼生《力学》学习讲义</a>
@@ -25,25 +17,24 @@
   </div>
 </header>
 <main class="ui-wrap">
-  <section class="ui-hero" aria-labelledby="title">
-    <div>
-      <h1 id="title">讲义下载</h1>
-      <p>配合舒幼生《力学（物理类）（第二版）》学习的 349 道习题详解。</p>
-      <nav class="ui-stops" aria-label="下载分类"><a href="#complete">全书讲义</a><a href="#chapters">分章下载</a><a href="#archive">历史版本</a></nav>
-    </div>
-    <a href="textbook/index.html" aria-label="打开舒幼生《力学》第二版原书"><img class="ui-cover" src="textbook/pages/0001.webp" width="98" height="144" alt="舒幼生《力学》第二版封面"></a>
-  </section>
+  <header class="utility-title"><h1 id="title">讲义下载</h1><p>舒幼生《力学（物理类）（第二版）》配套讲义，收录全书 349 道习题。</p></header>
   <section class="ui-section" id="complete" aria-labelledby="complete-title">
-    <h2 id="complete-title">全书讲义</h2>
-    <div class="ui-cards">
-      <a class="ui-card" href="offline.html" download="力学全书习题解析_离线阅读版.html"><span class="ui-file-type">HTML</span><span><strong>离线阅读版</strong><small>用浏览器打开。讲义公式、字体和配图已内置；在线原书和助教另需联网。</small></span></a>
-      <a class="ui-card" href="%E5%8A%9B%E5%AD%A6%E5%85%A8%E4%B9%A6%E4%B9%A0%E9%A2%98%E8%A7%A3%E6%9E%90_349%E9%A2%98_%E5%AE%8C%E6%95%B4%E6%96%87%E6%9C%AC.md" download><span class="ui-file-type">MD</span><span><strong>完整 Markdown</strong><small>可搜索、摘录和做笔记，含第五至九章 25 节总结。</small></span></a>
+    <h2 id="complete-title">下载全书</h2>
+    <div class="download-options">
+      <a href="offline.html" download="力学全书习题解析_离线阅读版.html"><strong>离线阅读 · HTML</strong><span>用浏览器打开，内置公式和配图。访问原书或助教时需联网。</span></a>
+      <a href="%E5%8A%9B%E5%AD%A6%E5%85%A8%E4%B9%A6%E4%B9%A0%E9%A2%98%E8%A7%A3%E6%9E%90_349%E9%A2%98_%E5%AE%8C%E6%95%B4%E6%96%87%E6%9C%AC.md" download><strong>摘录和笔记 · Markdown</strong><span>可搜索、编辑，包含第五至九章的 25 节总结。</span></a>
+      <a href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/mechanics-complete-teaching.pdf"><strong>打印全书 · PDF</strong><span>2026 年 11 月 2 日存档，1133 页，16.8 MB。第五至九章新版见下方。</span></a>
     </div>
+    <details class="utility-fold"><summary>各版本收录范围</summary><p>在线讲义、离线 HTML 和完整 Markdown 均收录第五至九章的 25 节总结。全书按小问提供两层提示、推导、方法复盘、章末自检和最终答案，适合的题目另有多解比较与错解分析。九章共 63 条知识点和 93 条公式关系，标明符号、条件与教材位置。</p></details>
   </section>
   <section class="ui-section" id="chapters" aria-labelledby="chapters-title">
-    <h2 id="chapters-title">分章下载</h2>
-    <p>第五至九章的更新版在这里。点章名可在线阅读逐节总结。下载含配图 ZIP 后，先解压，再打开里面的 Markdown。</p>
-    <div class="ui-panel ui-chapters">
+    <h2 id="chapters-title">按章下载</h2>
+    <p>第一至四章提供 11 月存档 PDF，第五至九章为后续更新版。点章名可在线阅读；带图的 Markdown 请下载 ZIP，解压后打开。</p>
+    <div class="ui-chapters">
+      <article class="ui-row"><div><h3><a class="ui-row-title" href="index.html#1-intro">第1章 · 质点运动学</a></h3><small>32 道习题 · 135 页 · 11 月存档</small></div><div class="ui-formats"><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-01-kinematics-teaching.pdf" aria-label="第1章 · 质点运动学存档 PDF">PDF · 2.5 MB</a></div></article>
+      <article class="ui-row"><div><h3><a class="ui-row-title" href="index.html#2-intro">第2章 · 牛顿定律与动量定理</a></h3><small>35 道习题 · 125 页 · 11 月存档</small></div><div class="ui-formats"><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-02-newton-momentum-teaching.pdf" aria-label="第2章 · 牛顿定律与动量定理存档 PDF">PDF · 2.2 MB</a></div></article>
+      <article class="ui-row"><div><h3><a class="ui-row-title" href="index.html#3-intro">第3章 · 机械能定理</a></h3><small>38 道习题 · 187 页 · 11 月存档</small></div><div class="ui-formats"><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-03-mechanical-energy-teaching.pdf" aria-label="第3章 · 机械能定理存档 PDF">PDF · 3.1 MB</a></div></article>
+      <article class="ui-row"><div><h3><a class="ui-row-title" href="index.html#4-intro">第4章 · 角动量定理与天体运动</a></h3><small>35 道习题 · 108 页 · 11 月存档</small></div><div class="ui-formats"><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-04-angular-momentum-teaching.pdf" aria-label="第4章 · 角动量定理与天体运动存档 PDF">PDF · 2.1 MB</a></div></article>
       <article class="ui-row">
         <div><h3><a class="ui-row-title" href="index.html#5-intro">第5章 · 质心与刚体</a></h3><small>56 道习题 · 按小问展开提示与推导</small></div>
         <div class="ui-formats"><a class="ui-format" href="chapter-05/solutions.pdf" aria-label="质心与刚体 PDF" download>PDF</a><a class="ui-format" href="chapter-05/solutions.md" aria-label="质心与刚体 Markdown" download>Markdown</a><a class="ui-format" href="chapter-05/markdown-with-figures.zip" aria-label="质心与刚体 Markdown 和配图压缩包" download>含配图 ZIP</a></div>
@@ -65,37 +56,17 @@
         <div class="ui-formats"><a class="ui-format" href="chapter-09/solutions.pdf" aria-label="狭义相对论 PDF" download>PDF</a><a class="ui-format" href="chapter-09/solutions.md" aria-label="狭义相对论 Markdown" download>Markdown</a><a class="ui-format" href="chapter-09/markdown-with-figures.zip" aria-label="狭义相对论 Markdown 和配图压缩包" download>含配图 ZIP</a></div>
       </article>
     </div>
-    <details class="ui-details">
-      <summary>这份讲义包含哪些内容？</summary>
-      <ul class="ui-notes">
-        <li>349 道习题提供两层提示、完整思路与推导、方法复盘、独立自检和可单独展开的最终答案。有多问的题目会将提示对应到各小问及子问。</li>
-        <li>九章共整理 63 条知识点和 93 条公式关系，标明符号、使用条件与教材位置。第八章没有独立章末习题，另编有四节理论导读。</li>
-        <li>第五至九章有 25 节总结，含公式、适用条件、例题和可展开的自检。在线讲义、离线 HTML 和完整 Markdown 均收录。</li>
-        <li>适合多解的题目可在“完整思路与推导”中查看解法比较、辅助核对、典型错解与条件变化。自检参考位于各章末尾，可从题后跳转。</li>
-      </ul>
-    </details>
   </section>
-  <section class="ui-section" id="archive" aria-labelledby="archive-title">
-    <h2 id="archive-title">历史版本</h2>
-    <p>以下文件发布于 2026 年 11 月 2 日。第五至九章此后有更新，可在上方下载新版分章讲义。</p>
-    <div class="ui-cards">
-      <a class="ui-card" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/mechanics-complete-teaching.pdf"><span class="ui-file-type">PDF</span><span><strong>存档全书 PDF</strong><small>1133 页 · 16.8 MB</small></span></a>
-      <a class="ui-card" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/mechanics-web-deploy.zip" download><span class="ui-file-type">ZIP</span><span><strong>存档网页部署包</strong><small>11 月 2 日的网页与部署文件</small></span></a>
-    </div>
-    <details class="ui-details">
-      <summary>查看 11 月 2 日各章 PDF</summary>
-        <div class="ui-row"><div><strong>第1章 · 质点运动学</strong><small>32 道习题 · 135 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-01-kinematics-teaching.pdf" aria-label="第1章 · 质点运动学存档 PDF">PDF · 2.5 MB</a></div>
-        <div class="ui-row"><div><strong>第2章 · 牛顿定律与动量定理</strong><small>35 道习题 · 125 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-02-newton-momentum-teaching.pdf" aria-label="第2章 · 牛顿定律与动量定理存档 PDF">PDF · 2.2 MB</a></div>
-        <div class="ui-row"><div><strong>第3章 · 机械能定理</strong><small>38 道习题 · 187 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-03-mechanical-energy-teaching.pdf" aria-label="第3章 · 机械能定理存档 PDF">PDF · 3.1 MB</a></div>
-        <div class="ui-row"><div><strong>第4章 · 角动量定理与天体运动</strong><small>35 道习题 · 108 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-04-angular-momentum-teaching.pdf" aria-label="第4章 · 角动量定理与天体运动存档 PDF">PDF · 2.1 MB</a></div>
-        <div class="ui-row"><div><strong>第5章 · 质心与刚体</strong><small>56 道习题 · 169 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-05-rigid-bodies-teaching.pdf" aria-label="第5章 · 质心与刚体存档 PDF">PDF · 3.0 MB</a></div>
-        <div class="ui-row"><div><strong>第6章 · 流体</strong><small>31 道习题 · 97 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-06-fluids-teaching.pdf" aria-label="第6章 · 流体存档 PDF">PDF · 1.9 MB</a></div>
-        <div class="ui-row"><div><strong>第7章 · 振动和波</strong><small>69 道习题 · 187 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-07-oscillations-waves-teaching.pdf" aria-label="第7章 · 振动和波存档 PDF">PDF · 3.7 MB</a></div>
-        <div class="ui-row"><div><strong>第9章 · 狭义相对论</strong><small>53 道习题 · 134 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-09-special-relativity-teaching.pdf" aria-label="第9章 · 狭义相对论存档 PDF">PDF · 2.5 MB</a></div>
-    </details>
-    <div class="ui-actions"><a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/tag/teaching-2026-11-02">在 GitHub 查看这次发布的全部文件</a></div>
-  </section>
-  <p class="ui-fine">本讲义独立编写。教材原页可在本站「原书」中查看。</p>
+  <details class="utility-fold archive-fold" id="archive">
+    <summary id="archive-title">历史版本 · 2026 年 11 月 2 日</summary>
+    <p>第一至四章和全书 PDF 已列在上方。下列分章 PDF 保留了当时的第五、六、七、九章。第八章没有独立章末习题，新版收录四节理论导读。</p>
+    <div class="ui-row"><div><strong>第5章 · 质心与刚体</strong><small>56 道习题 · 169 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-05-rigid-bodies-teaching.pdf" aria-label="第5章 · 质心与刚体存档 PDF">PDF · 3.0 MB</a></div>
+    <div class="ui-row"><div><strong>第6章 · 流体</strong><small>31 道习题 · 97 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-06-fluids-teaching.pdf" aria-label="第6章 · 流体存档 PDF">PDF · 1.9 MB</a></div>
+    <div class="ui-row"><div><strong>第7章 · 振动和波</strong><small>69 道习题 · 187 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-07-oscillations-waves-teaching.pdf" aria-label="第7章 · 振动和波存档 PDF">PDF · 3.7 MB</a></div>
+    <div class="ui-row"><div><strong>第9章 · 狭义相对论</strong><small>53 道习题 · 134 页</small></div><a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/chapter-09-special-relativity-teaching.pdf" aria-label="第9章 · 狭义相对论存档 PDF">PDF · 2.5 MB</a></div>
+    <div class="ui-actions"><a href="https://github.com/zxztom/mechanics-solutions/releases/download/teaching-2026-11-02/mechanics-web-deploy.zip" download>下载当时的网页部署包</a><a href="https://github.com/zxztom/mechanics-solutions/releases/tag/teaching-2026-11-02">查看 GitHub 发布记录</a></div>
+  </details>
+  <p class="ui-fine">本讲义独立编写。教材原页可从「读原书」查看。</p>
 </main>
 </body>
 </html>

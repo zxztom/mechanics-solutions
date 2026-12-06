@@ -1,0 +1,160 @@
+#reader .study-card {
+  --card-ink: #233637;
+  --card-muted: #506866;
+  --card-green: #185e52;
+  --card-rule: #d7e2dd;
+  color: var(--card-ink);
+}
+#reader .study-card > h1 {
+  margin: 0 0 .4em;
+  color: #153936;
+  font-size: clamp(1.42rem, 3.85cqi, 2rem);
+  line-height: 1.4;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+#reader .study-card .source {
+  color: var(--card-muted);
+  font-size: .79em;
+  line-height: 1.65;
+}
+#reader .study-problem > .source, #reader .study-problem > .source p {margin: 0}
+#reader .study-problem .statement {
+  margin: 1.1em 0 1.4em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 1em;
+}
+#reader .study-card :is(.statement, .stage-body, .section-review-body, .check-answer) p {
+  margin: .65em 0;
+  line-height: 1.82;
+}
+#reader .study-card :is(.statement, .stage-body, .answer) > :first-child {margin-top: 0}
+#reader .study-card :is(.statement, .stage-body, .answer) > :last-child {margin-bottom: 0}
+#reader .study-card .stage-body {padding: .3em 0 1.35em}
+#reader .study-card .stage-body :is(h2,h3,h4), #reader .study-intro .section-review-body h3 {
+  margin: 1.45em 0 .45em;
+  font-size: 1.04em;
+  line-height: 1.6;
+  color: #204741;
+  text-wrap: pretty;
+}
+#reader .study-card .stage-body > :first-child:is(h2,h3,h4),
+#reader .study-card .stage-body > section > :first-child:is(h2,h3,h4) {margin-top: 0}
+#reader .study-card .stage-body > :is(.solution,.review,.teaching-before,.key-steps) {
+  margin: 1.45em 0 0;
+  padding: 0;
+  border: 0;
+}
+#reader .study-card .stage-body > :first-child:is(.solution,.review,.teaching-before,.key-steps) {margin-top: 0}
+#reader .study-card .equation {margin: .85em 0; padding: .3em 0}
+#reader .study-card .stage-body .answer {
+  margin: .12em 0 0;
+  padding: .7em 1em;
+  background: #f1f7f3;
+  border: 0;
+  border-inline-start: 3px solid #699981;
+  border-radius: 0;
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--card-rule);
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: .65em;
+  padding: .6em .15em;
+  list-style: none;
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--card-ink);
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary::before,
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary::-webkit-details-marker {display: none}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary::marker {content: ''}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 650;
+  line-height: 1.6;
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary::after {
+  content: '';
+  flex: none;
+  width: .47em;
+  height: .47em;
+  margin: 0 .5em .23em auto;
+  border-right: 1.7px solid #54776a;
+  border-bottom: 1.7px solid #54776a;
+  transform: rotate(45deg);
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer)[open] > summary::after {
+  transform: rotate(225deg);
+  margin-bottom: -.2em;
+}
+#reader .study-card :is(.learning-step,.independent-check,.check-answer)[open] > summary,
+#reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary:hover {color: var(--card-green)}
+#reader .study-card details summary:focus-visible {
+  outline: 2px solid #337d68;
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+#reader .study-card .study-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3em 1em;
+  margin: 0;
+  padding: .7em 0 0;
+  border-top: 1px solid var(--card-rule);
+}
+#reader .study-footer .chapter-review {margin: 0}
+#reader .study-card a {
+  color: var(--card-green);
+  text-decoration-color: #93b8a9;
+  text-underline-offset: .2em;
+}
+#reader .study-card a:hover {color: #064d3b; text-decoration-color: currentColor}
+#reader .study-card a.study-action, #reader .study-card [data-reset-learning] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: .32em .72em;
+  border: 1px solid var(--card-rule);
+  background: #f8faf8;
+  border-radius: 6px;
+  color: #315d4f;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 550;
+  line-height: 1.55;
+}
+#reader .study-card a.study-action:hover, #reader .study-card [data-reset-learning]:hover {background: #ecf4ee}
+#reader .study-card:not(:has(.learning-step[open],.independent-check[open])) [data-reset-learning] {display: none}
+#reader .study-reference .check-number {color: var(--card-muted); font-variant-numeric: tabular-nums; min-width: 3.3em}
+#reader .study-reference .check-answer[open] {padding-bottom: .8em}
+#reader .study-intro .knowledge-source {margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--card-rule)}
+#reader .study-intro .knowledge-toc {margin: 1.2em 0; padding: .7em 1em; border-color: var(--card-rule)}
+#reader .study-intro .section-review-index {margin: 1.25em 0}
+#reader .study-intro :is(.layered-note,.ch5-study) + .section-review-index {margin-top: 1.3em}
+@container (max-width: 540px) {
+  #reader .study-card > h1 {font-size: 1.42rem}
+  #reader .study-card .stage-body .answer {padding: .55em .72em}
+  #reader .study-card a.study-action, #reader .study-card [data-reset-learning] {min-height: 44px}
+}
+@media print {
+  #reader .study-card {color: black}
+  #reader .study-problem > h1::before {content: attr(data-exercise) "　"}
+  #reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary {display: block !important; break-after: avoid; min-height: 0}
+  #reader .study-card :is(.learning-step,.independent-check,.check-answer) > summary::after,
+  #reader .study-card .study-footer, #reader .study-card a.study-action {display: none}
+}

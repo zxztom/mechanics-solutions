@@ -37,15 +37,15 @@
   const root=document.createElement('div'); root.id='mechanics-tutor';
   root.innerHTML='<div class="mt-view-switch" role="group" aria-label="学习视图" hidden><button class="mt-show-reader" type="button" aria-pressed="true">讲解</button><button class="mt-show-tutor" type="button" aria-controls="mt-panel" aria-pressed="false">AI 助教</button></div>'+
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
-    '<aside id="mt-panel" aria-label="力学答疑" tabindex="-1" hidden><div class="mt-panel-body"><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-reset" hidden>新对话</button><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button></header>'+
-    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><label for="mt-thinking" class="mt-thinking-label" hidden>思考强度</label><select id="mt-thinking" class="mt-thinking" hidden></select>'+
+    '<aside id="mt-panel" aria-label="力学答疑" tabindex="-1" hidden><div class="mt-panel-body"><header class="mt-head"><img alt=""><strong>力学答疑</strong><button type="button" class="mt-reset" hidden>新对话</button><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button></header>'+
+    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><label for="mt-thinking" class="mt-thinking-label" hidden>思考强度</label><select id="mt-thinking" class="mt-thinking" hidden></select>'+
     '<details class="mt-account-options"><summary>使用自己的接口</summary><p class="mt-account-note"></p><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">下载与设置阅读器</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
     '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，打开「＋ 引用」并选「框选讲义」把图一起带上。</dd>'+
     '<dt>追问讲解中的一步</dt><dd>选中讲义里的文字，点「问助教」。也可选中助教的回答，再点「引用选段」。手机可在页顶切换「讲解」与「AI 助教」，保留问题和对话。</dd><dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a class="mt-full-guide">完整使用指南</a> <a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
-    '<p class="mt-empty-tip">选中讲解里的文字，点「问助教」，就能带着原文提问。</p><div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
-    '<form><div class="mt-composer"><textarea id="mt-question" enterkeyhint="send" aria-describedby="mt-shortcuts" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="想问哪一步？例如：第 243 页附注为什么这样写？"></textarea>'+
+    '<p class="mt-empty-tip">选中正文，点「问助教」即可引用。</p><div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
+    '<form><div class="mt-composer"><textarea id="mt-question" enterkeyhint="send" aria-describedby="mt-shortcuts" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="写下问题，也可以指定教材页码…"></textarea>'+
     '<div class="mt-composer-bar"><details class="mt-attach"><summary><span aria-hidden="true">＋</span> 引用</summary><div class="mt-tools"><button type="button" class="mt-to-reader">去正文选段</button><button type="button" class="mt-area">框选讲义</button></div></details>'+
     '<span class="mt-shortcuts" id="mt-shortcuts">Enter 发送 · Shift / Ctrl + Enter 换行</span>'+
     '<div class="mt-composer-actions">'+
@@ -251,7 +251,6 @@
     const portrait=el('.mt-head img');portrait.hidden=!config.avatar;
     if(config.avatar && !panel.hidden)portrait.src=new URL(config.avatar+'.png',assets);
     else if(!config.avatar)portrait.removeAttribute('src');
-    el('.mt-head small').textContent=config.name;
     el('.mt-empty-tip').hidden=busy || chats[provider].length>0;
     const ids=modelIds(quota);
     if(ids.join(',')!==Array.from(picker.options,o=>o.value).join(','))picker.replaceChildren(...ids.map(id=>new Option('',id)));
@@ -313,7 +312,7 @@
     el('.mt-area').disabled=el('.mt-reset').disabled=el('.mt-remove').disabled=busy;
     field.readOnly=busy;
     let message='';
-    if(busy)message='正在准备引用并解答…';
+    if(busy)message='正在解答…';
     else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享模型…';
     else if(offline)message=personal?'未连上本机阅读器。请保持阅读器开启后重新连接。':'当前网络连不上共享助教。可以重试，或点「复制并去校园页」。';
     else if(!quota?.providers?.[provider]){

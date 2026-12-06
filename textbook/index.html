@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>舒幼生《力学（物理类）（第二版）》原书</title>
-  <link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="../ui/reader.css"><link rel="icon" type="image/png" sizes="64x64" href="../ui/pendulum.png">
-<link data-mt-style rel="stylesheet" href="../tutor/assistant.css?v=split-1">
-<link rel="stylesheet" href="../tutor/reading-layout.css?v=split-1">
+<link rel="stylesheet" href="../ui/reader.css?v=reading-2"><link rel="icon" type="image/png" sizes="64x64" href="../ui/pendulum.png">
+<link data-mt-style rel="stylesheet" href="../tutor/assistant.css?v=reading-2">
+<link rel="stylesheet" href="../tutor/reading-layout.css?v=reading-2">
+  <link rel="stylesheet" href="reader.css?v=book-reading-2">
 </head>
 <body>
   <main class="book">
     <header class="book-header">
+      <div class="book-title">
+        <h1>力学（物理类）<span>第二版</span></h1>
+        <p class="byline">舒幼生 编著</p>
+      </div>
       <nav class="backlinks" aria-label="相关内容">
-        <a id="return-to-lesson" href="../index.html">习题讲义</a><a href="?pdf=7" data-jump="7">查看原书目录</a>
+        <a id="return-to-lesson" href="../index.html">习题讲义</a><a href="?pdf=7" data-jump="7">原书目录</a>
       </nav>
-      <h1>力学（物理类）<span>第二版</span></h1>
-      <p class="byline">舒幼生 编著</p><nav class="reader-shortcuts page-shortcuts" aria-label="学习工具"><a href="../downloads.html">下载资料</a><a href="https://zxztom.github.io/mechanics-solutions/feedback/index.html">我要提意见</a></nav>
     </header>
     <div class="book-controls">
       <form id="jump" novalidate>
@@ -29,24 +31,15 @@
       </nav>
     </div>
     <p id="jump-error" class="error" role="alert" hidden></p>
+    <article id="reader" aria-label="教材正文" aria-busy="true">
     <div class="page-bar">
       <h2 id="location" aria-live="polite">正在打开原书</h2>
       <div class="views" role="group" aria-label="阅读方式">
-        <button type="button" id="view-scan" aria-pressed="true">原页</button><button type="button" id="view-text" aria-pressed="false">文字</button>
+        <button type="button" id="view-scan" aria-controls="sheet" aria-pressed="true">扫描原页</button><button type="button" id="view-text" aria-controls="transcript" aria-pressed="false">可选文字</button>
       </div>
     </div>
-    <details class="book-help">
-      <summary>怎么按书上的页码提问？</summary>
-      <ul>
-        <li><strong>找书页</strong>　输入纸书上印的页码。前言和目录可以切换到「扫描页」查看。</li>
-        <li><strong>问某一步</strong>　在本页选中一句话，点浮出的「问助教」。也可以在右侧助教栏直接问「这页附注是什么意思？」手机上点顶部「AI 助教」即可。</li>
-        <li><strong>问跨页题</strong>　写出题号或选中题干，助教会查找前页题头和后页续文。若一页有好几题，框出你要问的那题。发送前可以点输入框下方的页码检查材料。</li>
-        <li><strong>问公式或图</strong>　切换到「原页」，打开助教，点「框选讲义」拖出矩形。这样可以把上下标、分数线和图一起带上。</li>
-      </ul>
-    </details>
     <div id="notice" role="status" aria-live="polite"></div>
     <button id="retry" type="button" hidden>重新加载本页</button>
-    <article id="reader" aria-label="教材正文" aria-busy="true">
       <div id="sheet" hidden></div>
       <div id="transcript" hidden></div>
       <aside id="verified" hidden><strong>本页校对摘要</strong><p></p></aside>
@@ -54,9 +47,19 @@
     <nav class="page-end" aria-label="页末翻页" hidden>
       <a id="previous-end">上一页</a><a id="next-end">下一页</a>
     </nav>
+    <details class="book-help">
+      <summary>按页码、选段或图示提问</summary>
+      <ul>
+        <li><strong>找书页</strong>　输入纸书上印的页码。前言和目录可以切换到「扫描页」查看。</li>
+        <li><strong>问某一步</strong>　在本页选中一句话，点浮出的「问助教」。也可以在右侧助教栏直接问「这页附注是什么意思？」手机上点顶部「AI 助教」即可。</li>
+        <li><strong>问跨页题</strong>　写出题号或选中题干，助教会查找前页题头和后页续文。若一页有好几题，框出你要问的那题。发送前可以点输入框下方的页码检查材料。</li>
+        <li><strong>问公式或图</strong>　切换到「原页」，打开助教，点「框选讲义」拖出矩形。这样可以把上下标、分数线和图一起带上。</li>
+      </ul>
+    </details>
+    <nav class="book-footlinks" aria-label="更多资料"><a href="../downloads.html">下载资料</a><a href="https://zxztom.github.io/mechanics-solutions/feedback/index.html">我要提意见</a></nav>
     <noscript>打开浏览器的 JavaScript 功能后，即可逐页翻阅和选取文字。</noscript>
   </main>
-  <script type="module" src="reader.mjs"></script>
-  <script defer src="../tutor/assistant.js?v=split-1"></script>
+  <script type="module" src="reader.mjs?v=book-reading-2"></script>
+  <script defer src="../tutor/assistant.js?v=reading-2"></script>
 </body>
 </html>

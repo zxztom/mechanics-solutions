@@ -102,6 +102,45 @@ body.ui-library {
 @media(prefers-reduced-motion:reduce){.ui-nav a,.ui-action,.ui-format{transition:none}}
 @media print{.ui-mast,.ui-stops{display:none}body.ui-library{background:white}.ui-hero,.ui-panel,.ui-card,.ui-details{background:white;box-shadow:none}}
 
+/* Utility pages use the same reading rhythm for downloads, account help and feedback. */
+.ui-utility {background:#fafbf9}
+.ui-utility main.ui-wrap {max-width:1000px;padding-top:clamp(20px,3.5vw,38px)}
+.ui-utility .utility-title {padding-bottom:16px;border-bottom:1px solid var(--ui-line)}
+.ui-utility .utility-title h1 {font-size:clamp(28px,4vw,39px)}
+.ui-utility .utility-title p {margin:6px 0 0;color:var(--ui-muted)}
+.ui-utility .ui-section {margin-top:clamp(22px,4vw,34px)}
+.ui-utility .ui-section h2 {font-size:clamp(21px,3vw,26px)}
+.ui-utility .utility-fold {margin:0;border:0;border-bottom:1px solid var(--ui-line)}
+.ui-utility .utility-fold summary {cursor:pointer;padding:11px 2px;color:var(--ui-ink);font-weight:600}
+.ui-utility .utility-fold p {padding:0;margin:0 0 12px;line-height:1.75}
+.ui-utility [id] {scroll-margin-top:16px}
+.ui-utility a:not(.ui-action):not(.ui-nav a):not(.ui-format):not(.ui-row-title):not(.ui-wordmark) {color:var(--ui-accent);text-underline-offset:.2em}
+.downloads .download-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:10px 0 5px;border:1px solid var(--ui-line);background:var(--ui-line);border-radius:9px;overflow:hidden}
+.downloads .download-options a {display:block;padding:14px;background:white;text-decoration:none}
+.downloads .download-options a:is(:hover,:focus-visible) {background:#eef5f0;text-decoration:underline}
+.downloads .download-options a:focus-visible {outline-offset:-3px}
+.downloads .download-options span {display:block;font-size:14px;color:var(--ui-muted);margin-top:3px;line-height:1.55}
+.downloads .ui-chapters {padding:0;border-block:1px solid var(--ui-line)}
+.downloads .ui-row {padding:11px 2px}
+.downloads .archive-fold {margin-top:25px}
+.downloads .archive-fold .ui-actions {padding:12px 0;gap:10px 20px}
+.ui-guide.ui-utility main.ui-wrap {max-width:890px;line-height:1.75}
+.ui-guide .guide-links {display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px}
+.ui-guide .guide-links a {display:inline-flex;align-items:center;min-height:36px}
+.ui-guide.ui-utility .ui-section>p {margin:8px 0;color:var(--ui-ink)}
+.ui-guide.ui-utility .ui-section ol {margin-bottom:8px}
+.ui-guide .provider-choices {border-top:1px solid var(--ui-line);margin:14px 0 22px}
+.ui-guide.ui-utility table {margin-bottom:10px}
+.ui-guide.ui-utility .guide-key-note {font-size:14px;color:var(--ui-muted)}
+@media(max-width:640px) {
+  .ui-guide .guide-links {gap:2px 12px;font-size:15px}
+  .downloads .download-options {grid-template-columns:1fr}
+  .downloads .download-options a {padding:10px 13px}
+  .downloads .download-options span {margin-top:1px}
+  .downloads .ui-row {gap:4px}
+  .ui-utility .ui-mast .ui-wrap {gap:2px;min-height:0}
+}
+
 /* Task links shared by the exercise reader, the original pages and chapter handouts. */
 .reader-shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px}
 .reader-shortcuts a,.reader-shortcuts button {

@@ -16,7 +16,7 @@ if (originCard === 'learn' || originCard === 'review') {
   returnLink.textContent = match ? '返回第 '+match[1]+' 章知识点' :
     originCard.startsWith('review-')?'返回小节讲义':'返回习题 '+originCard;
 }
-let current = 0, version = 0, rows = null, scan = null;
+let current = 0, version = 0, rows = null, scan = null, readingAnchor = null, scanBookmark = null;
 const network = navigator.connection;
 let mode = matchMedia('(max-width:580px)').matches || network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType) ? 'text' : 'scan';
 try {
@@ -95,13 +95,30 @@ function updateView() {
   } else {
     if (rows?.state === 'loading') notices.push('正在加载本页文字…');
     if (rows?.state === 'error') notices.push('文字加载失败。可以切到原页，或重试。');
-    if (textReady) notices.push(rows.lines.length ? '以下为自动识别文字。公式、上下标和图中标注请以原页为准。' : '本页未识别出文字，可切换到原页查看。');
+    if (textReady) notices.push(rows.lines.length ? '文字由扫描识别；核对公式、上下标和插图可切换到「扫描原页」。' : '本页未识别出文字，可切换到「扫描原页」查看。');
   }
   $('notice').textContent = notices.join(' ');
   const ready = showScan ? imageReady : textReady;
   $('reader').setAttribute('aria-busy', String(showScan ? scan?.state === 'loading' : rows?.state === 'loading'));
   $('retry').hidden = !(showScan ? scan?.state === 'error' || rows?.state === 'error' : rows?.state === 'error');
   grounding(ready);
+  if (ready && readingAnchor) {
+    const {fraction,screenY} = readingAnchor;
+    readingAnchor = null;
+    let y;
+    if (showScan) {
+      const box = sheet.getBoundingClientRect();
+      y = box.top + box.height * fraction;
+    } else {
+      const anchors = [...transcript.querySelectorAll('[data-book-top]')].filter(node=>node.getClientRects().length);
+      const line = anchors.find(node=>Number(node.dataset.bookBottom)>=fraction) || anchors.at(-1);
+      y = line?.getBoundingClientRect().top;
+    }
+    if (y !== undefined) window.scrollBy(0,y-screenY);
+    // A scan may fit entirely on a phone. A direct return to the text still
+    // lands on the previous passage even when the image could not be scrolled.
+    if (showScan) scanBookmark={fraction,screenY,scrollY:window.scrollY};
+  }
 }
 
 function requestImage() {
@@ -122,6 +139,24 @@ function requestImage() {
   img.src = pageAssetUrl(n, 'webp');
 }
 
+function layoutBand(band,{w,h,pdf}) {
+  const parts = band.lines.sort((a,b)=>a.b[0]-b.b[0]);
+  const text = parts.map(l=>l.t).join('　');
+  const first = parts[0], [left, , , height] = first.b;
+  const right = Math.max(...parts.map(l=>l.b[0]+l.b[2]));
+  const label = left < .22*w && text.match(/^\s*(?:[1-9]\s*[-一—–－]\s*\d{1,3}(?=\s|[．.、）)]|$)|例\s*\d{1,3}(?=\s|[．.、）)]|[\u3400-\u9fff]|$))/u);
+  let kind = 'prose';
+  if (pdf>front && band.y<h*.075 && parts.some(l=>/^\s*\d{1,3}\s*$/.test(l.t) && (l.b[0]<w*.13 || l.b[0]>w*.84))) kind='running';
+  else if (label) kind='question';
+  else if (/^(?:\s*\d+\s*[．.]\s*\d+(?:\s*[．.]\s*\d+)?\s+[\u3400-\u9fff]|\s*(?:习\s*题|思考题|附\s*注)\s*$)/u.test(text)) kind='heading';
+  else if (height>.028*h && parts.length===1 && text.length<40) kind='heading';
+  else if (/^\s*图\s*\d/u.test(text) && left>w*.12) kind='caption';
+  else if (left>.18*w || !/[\u3400-\u9fff]{2}/u.test(text)) kind='separate';
+  const mainLeft = label && parts.length>1 && first.t.trim()===label[0].trim() ? parts[1].b[0] : left;
+  return {text,kind,label:label?.[0],left:mainLeft,right,y:band.y,height:band.height,
+    top:Math.min(...parts.map(l=>l.b[1]))/h, bottom:Math.max(...parts.map(l=>l.b[1]+l.b[3]))/h};
+}
+
 function renderText(data) {
   const prose = document.createDocumentFragment();
   const lines = [...(data.verifiedLines || []), ...data.lines].filter(line => typeof line.t === 'string' && line.t.trim() && Array.isArray(line.b) && line.b.length === 4);
@@ -133,13 +168,32 @@ function renderText(data) {
     if (last && Math.abs(line.b[1]-last.y) <= Math.min(last.height,line.b[3])*.4) last.lines.push(line);
     else bands.push({y:line.b[1],height:line.b[3],lines:[line]});
   }
+  let paragraph, last;
   for (const band of bands) {
-    band.lines.sort((a,b)=>a.b[0]-b.b[0]);
-    const p = document.createElement('p');
-    p.textContent = band.lines.map(l=>l.t).join('　');
-    p.dataset.bookTop = String(Math.min(...band.lines.map(l=>l.b[1]))/data.h);
-    p.dataset.bookBottom = String(Math.max(...band.lines.map(l=>l.b[1]+l.b[3]))/data.h);
-    prose.append(p);
+    const row = layoutBand(band,data);
+    // Reflow long prose only. Keep numbered parts, headings, captions and OCR
+    // fragments separate, and keep each source band's coordinates on its text.
+    const continuation = last && row.kind==='prose' && ['prose','question'].includes(last.kind)
+      && last.right>data.w*.65 && row.y-last.y<Math.max(row.height,last.height)*2.4
+      && row.left-last.left<data.w*.032 && !/^\s*(?:解\s|[（(]\s*\d+\s*[)）]|[·•])/u.test(row.text);
+    if (!continuation) {
+      paragraph=document.createElement('p');
+      paragraph.className='ocr-'+row.kind;
+      if (row.kind==='running' && row.text.trim()===String(data.pdf-front)) paragraph.classList.add('ocr-folio');
+      prose.append(paragraph);
+    } else if (/[A-Za-z0-9]$/.test(last.text) && /^[A-Za-z0-9]/.test(row.text)) {
+      paragraph.append(' ');
+    }
+    const line=document.createElement('span');
+    line.dataset.bookTop=String(row.top);
+    line.dataset.bookBottom=String(row.bottom);
+    if (row.label) {
+      const marker=document.createElement('strong');
+      marker.textContent=row.label;
+      line.append(marker, row.text.slice(row.label.length));
+    } else line.textContent=row.text;
+    paragraph.append(line);
+    last=row;
   }
   transcript.replaceChildren(prose);
   verified.querySelector('p').textContent = typeof data.verifiedNotes === 'string' ? data.verifiedNotes : '';
@@ -167,7 +221,7 @@ function addScanTextLayer({lines,width,height}) {
 
 async function openPage({n,kind}, move = false) {
   const seq = ++version;
-  current = n; rows = {state:'loading'};scan = null;
+  current = n; rows = {state:'loading'};scan = null;readingAnchor=null;scanBookmark=null;
   document.getSelection()?.removeAllRanges();
   grounding(false);
   sheet.replaceChildren();transcript.replaceChildren();verified.querySelector('p').textContent = '';
@@ -184,7 +238,9 @@ async function openPage({n,kind}, move = false) {
     return;
   }
   const title = n > front ? '印刷第 '+(n-front)+' 页' : '前置页';
-  $('location').textContent = title+' · 扫描第 '+n+' / '+total+' 页';
+  const secondary=document.createElement('small');
+  secondary.textContent='扫描 '+n+' / '+total;
+  $('location').replaceChildren(document.createTextNode(title+' '),secondary);
   document.title = (n > front ? title : '前置第 '+n+' 页')+' · 舒幼生《力学（物理类）（第二版）》';
   if (move) $('jump').scrollIntoView({block:'start'});
   updateView();
@@ -223,6 +279,20 @@ $('jump').addEventListener('submit',e=>{
   go(+value+(kind==='print'?front:0),kind);
 });
 for (const view of ['scan','text']) $('view-'+view).onclick=()=>{
+  if (mode === view) return;
+  const bar=document.querySelector('.page-bar').getBoundingClientRect();
+  const screenY=bar.bottom+10;
+  if (mode==='scan' && scanBookmark && (Math.abs(window.scrollY-scanBookmark.scrollY)<16 ||
+      sheet.clientHeight<window.innerHeight-bar.bottom)) {
+    readingAnchor=scanBookmark;
+  } else if (mode==='scan' && !sheet.hidden) {
+    const box=sheet.getBoundingClientRect();
+    if (box.top<screenY && box.bottom>screenY) readingAnchor={fraction:(screenY-box.top)/box.height,screenY};
+  } else if (mode==='text' && !transcript.hidden && transcript.getBoundingClientRect().top<bar.top) {
+    const line=[...transcript.querySelectorAll('[data-book-top]')].find(node=>node.getBoundingClientRect().bottom>=screenY);
+    if(line) readingAnchor={fraction:Number(line.dataset.bookTop),screenY};
+  }
+  scanBookmark=null;
   mode=view;
   try {localStorage.setItem('mechanics-book-view',view);} catch {}
   updateView();
@@ -232,7 +302,7 @@ window.addEventListener('popstate',()=>openPage(readPage()));
 document.addEventListener('keydown',e=>{
   if (!current || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   if (e.target.closest('input,select,textarea,button,[contenteditable=true],#mechanics-tutor') ||
-      document.querySelector('#mt-panel:not([hidden]),.mt-layer:not([hidden])') || !document.getSelection()?.isCollapsed) return;
+      document.body.classList.contains('mt-mobile-chat') || document.querySelector('.mt-layer:not([hidden])') || !document.getSelection()?.isCollapsed) return;
   e.preventDefault();go(current+(e.key==='ArrowLeft'?-1:1));
 });
 openPage(readPage());

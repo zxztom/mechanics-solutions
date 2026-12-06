@@ -74,7 +74,18 @@ def unpack_images(images):
 
 
 def run():
-    source = (ROOT/"offline.html").read_bytes()
+    offline = ROOT / "offline.html"
+    source = offline.read_bytes()
+    # Embed the same presentation used online for readers opening only this file.
+    for tag, marker, filename in (("style", "study-card-layout", "study-card.css"),
+                                  ("script", "study-card-presentation", "study-card.js")):
+        slot = re.compile(fr'(<{tag} id="{marker}">).*?(</{tag}>)'.encode(), re.S)
+        asset_content = (ROOT / "ui" / filename).read_bytes().strip()
+        source, count = slot.subn(lambda m: m[1]+b"\n"+asset_content+b"\n"+m[2], source)
+        if count != 1:
+            raise ValueError(f"offline.html must contain exactly one {marker}")
+    if source != offline.read_bytes():
+        offline.write_bytes(source)
     packed=BOOK.search(source)
     if not packed:
         raise ValueError("offline.html must contain the complete original book-data")

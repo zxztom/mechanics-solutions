@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>网站意见反馈｜舒幼生《力学》学习讲义</title>
-  <link rel="stylesheet" href="../ui/reader.css">
-  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="../ui/reader.css?v=reading-2">
+  <link rel="stylesheet" href="feedback.css?v=reading-2">
 <link rel="icon" type="image/png" sizes="64x64" href="../ui/pendulum.png">
 </head>
-<body class="ui-library suggestions">
+<body class="ui-library ui-utility suggestions">
 <header class="ui-mast">
   <div class="ui-wrap">
     <a class="ui-wordmark" href="../index.html#home">舒幼生《力学》学习讲义</a>
@@ -18,22 +18,21 @@
   </div>
 </header>
 <main class="ui-wrap">
-  <header class="suggestion-intro">
-    <h1>给力学学习网站提意见</h1>
-    <p>哪个入口难找，哪条公式在手机上看不清？欢迎写下使用体验和改进建议。想问某道题的解法，可以<a href="../index.html#home">回到习题讲义</a>，在 AI 助教中提问。</p>
-    <nav class="ui-stops" aria-label="本页跳转"><a href="#write">写建议</a><a href="#public">看公开建议</a></nav>
+  <header class="suggestion-intro utility-title">
+    <h1>网站建议</h1>
+    <p>遇到排版、公式或导航问题，写下题号或页码，方便我们找到。问题目解法可以去<a href="../index.html#home">讲义的 AI 助教</a>。</p>
+    <nav aria-label="本页跳转"><a href="#public">看公开建议</a></nav>
   </header>
   <section id="open-online" class="ui-section ui-panel" hidden>
     <h2>在线建议区</h2>
-    <p>这份讲义在本机打开。到网站的公开建议区，即可查看留言、匿名发布。</p>
+    <p>请到在线版查看留言或匿名发布建议。</p>
     <a class="ui-action primary" href="https://zxztom.github.io/mechanics-solutions/feedback/index.html">打开在线建议区</a>
   </section>
   <div class="suggestion-columns" id="discussion">
     <section class="suggestion-compose ui-panel" aria-labelledby="write">
-      <h2 id="write" tabindex="-1">写建议</h2>
-      <p id="privacy-note">无需登录，发布后所有人都能看到。请勿填写姓名、联系方式或 API 密钥。</p>
+      <h2 id="write" tabindex="-1"><label for="suggestion-body">写建议</label></h2>
+      <p id="privacy-note">匿名留言，所有读者可见。请勿填写姓名、联系方式或 API 密钥。</p>
       <form id="suggestion-form" novalidate>
-        <label for="suggestion-body">建议内容</label>
         <textarea id="suggestion-body" name="body" rows="6" required aria-describedby="privacy-note write-hint" placeholder="例如：手机上翻完一页原书后，我想直接跳到指定页。"></textarea>
         <div class="compose-meta"><span id="write-hint">2–1000 字</span><span id="char-count" aria-hidden="true">0 / 1000</span></div>
         <p class="form-message problem" id="send-error" role="alert" hidden></p>
@@ -43,7 +42,7 @@
       <noscript>请开启 JavaScript，以便查看和发布公开建议。</noscript>
     </section>
     <section class="suggestion-feed" aria-labelledby="public">
-      <div class="feed-heading"><div><h2 id="public" tabindex="-1">公开建议</h2><p>最新发布在前</p></div><button class="ui-action" id="reload" type="button">刷新</button></div>
+      <div class="feed-heading"><h2 id="public" tabindex="-1">公开建议</h2><button class="ui-action" id="reload" type="button">刷新</button></div>
       <p class="list-message" id="list-status" role="status" aria-live="polite">正在加载…</p>
       <ol id="suggestions" class="public-list" aria-label="公开建议列表"></ol>
       <button id="more" class="ui-action" type="button" hidden>加载更早的建议</button>

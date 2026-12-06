@@ -1,13 +1,10 @@
 .suggestions .ui-wrap {max-width:1120px}
 .suggestions main.ui-wrap {padding-bottom:80px}
-.suggestion-intro {padding:2px 0 clamp(22px,3.5vw,36px);border-bottom:1px solid var(--ui-line)}
-.suggestion-intro>p {max-width:44em;margin-top:10px;color:var(--ui-muted)}
-.suggestion-intro .ui-stops {display:none}
+.suggestion-intro nav {display:none}
 .suggestion-columns {display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.15fr);align-items:start;gap:clamp(20px,4vw,52px);margin-top:clamp(20px,3.4vw,34px)}
 .suggestions h2 {font-size:clamp(22px,3vw,29px);scroll-margin-top:16px}
-.suggestion-compose {border-top:3px solid #568a77;min-width:0}
+.suggestion-compose {min-width:0}
 .suggestion-compose>p {font-size:14px;color:var(--ui-muted);margin:7px 0 17px}
-.suggestion-compose label {display:block;font-weight:650;font-size:15px;margin-bottom:6px}
 .suggestion-compose textarea {display:block;resize:vertical;width:100%;min-height:118px;padding:11px 12px;border:1px solid #94ada2;border-radius:8px;background:#fdfefd;color:var(--ui-ink);font:inherit;line-height:1.65}
 .suggestion-compose textarea::placeholder {color:#62746d}
 .suggestion-compose textarea[aria-invalid=true] {border-color:#9d452f}
@@ -33,6 +30,6 @@
 .suggestions #more {margin-top:16px}
 @media(max-width:750px){
  .suggestion-columns{grid-template-columns:minmax(0,1fr);gap:28px}
- .suggestion-intro .ui-stops{display:flex}
+ .suggestion-intro nav{display:block;margin-top:7px;font-size:14px}
  .suggestion-compose{padding:17px}
 }

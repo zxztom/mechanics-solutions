@@ -20,7 +20,7 @@
   .lecture-app.mt-workspace-active .chapter-jump label {min-width:0;white-space:nowrap}
   .lecture-app.mt-workspace-active .chapter-jump input {max-width:64px}
   .lecture-app.mt-workspace-active .chapter-grid {
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
   }
   .mt-workspace-active > main.book {
     container:original-reading / inline-size;
@@ -46,7 +46,7 @@
 @container lecture-reading (max-width:740px) {
   .lecture-app.mt-workspace-active .location {display:grid;justify-content:stretch;gap:5px}
   .lecture-app.mt-workspace-active .location #reading-resources {
-    width:100%;margin-left:0;grid-template-columns:repeat(3,minmax(0,1fr))
+    width:100%;margin-left:0;
   }
   .lecture-app.mt-workspace-active .location #reading-resources .book-short {display:inline}
   .lecture-app.mt-workspace-active .location #reading-resources .book-full {display:none}
@@ -54,8 +54,6 @@
 @container lecture-reading (max-width:490px) {
   .lecture-app.mt-workspace-active #reading-resources .study-resource {padding-inline:8px}
   .lecture-app.mt-workspace-active #reading-resources small {font-size:11px}
-  .lecture-app.mt-workspace-active .resource-home #reading-resources {width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lecture-app.mt-workspace-active .resource-home .book-open {grid-column:1 / -1}
   .lecture-app.mt-workspace-active .resource-home .book-open > span {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px}
 }
 
