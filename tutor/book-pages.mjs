@@ -356,7 +356,7 @@ export async function bookContext({pdfs=[],question='',selectionText='',lectureT
     }
   }))).filter(Boolean);
   if(!parts.length)throw new Error('相关原书页读取失败，请打开原页检查网络后重试。');
-  const attachment=withImage?await scanAttachment(parts.map(({page,region})=>imageRegion(page,region,topic)),selectionImage):{image:'',shown:[]};
+  const attachment=withImage?await scanAttachment(parts.map(({page,region})=>imageRegion(page,region,topic)),selectionImage):{image:selectionImage,shown:[]};
   const anchorSet=anchors.some(pdf=>regions.has(pdf))?new Set(anchors):new Set([parts[0].page.pdf]);
   const sources=parts.map(({page})=>({pdf:page.pdf,scan:attachment.shown.includes(page.pdf),anchor:anchorSet.has(page.pdf)}));
   const pieces=[...supplied];

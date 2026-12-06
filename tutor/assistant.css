@@ -38,7 +38,7 @@
 body.mt-divider-dragging {user-select:none;cursor:col-resize}
 #mt-panel .mt-empty-tip {max-width:32em;margin:clamp(24px,7vh,68px) auto;padding:0 12px;text-align:center;text-wrap:balance;color:var(--mt-muted);font-size:14px;line-height:1.65}
 #mt-panel .mt-scroll:has(.mt-message,.mt-help-content:not([hidden])) .mt-empty-tip,
-#mt-panel:has(form .mt-context:not([hidden])) .mt-empty-tip {display:none}
+#mt-panel:has(form :is(.mt-context,.mt-photo):not([hidden])) .mt-empty-tip {display:none}
 #mechanics-tutor .mt-head {position:static;display:flex;flex:none;align-items:center;gap:10px;width:auto;height:auto;margin:0;min-height:66px;padding:9px 16px;border:0;border-bottom:1px solid var(--mt-line);border-radius:0;background:#f7faf8;color:var(--mt-ink);box-shadow:none}
 #mechanics-tutor .mt-head img {height:40px;width:36px;object-fit:contain}
 #mechanics-tutor .mt-head strong,#mechanics-tutor .mt-head small {display:block}
@@ -164,6 +164,25 @@ body.mt-divider-dragging {user-select:none;cursor:col-resize}
   margin:.45em 0;padding:.55em .8em;border-inline-start:2px solid #9ab9ab;font:inherit;line-height:1.6
 }
 #mechanics-tutor .mt-sent-context > img {display:block;max-width:100%;max-height:280px;margin-inline-start:auto}
+#mechanics-tutor .mt-photo {
+  display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;
+  margin:3px 4px;padding:4px 6px;border:1px solid var(--mt-line);border-radius:7px;
+  background:var(--mt-pale);color:var(--mt-ink);font-size:13px
+}
+#mechanics-tutor .mt-photo > img {width:44px;height:36px;object-fit:cover;border-radius:4px}
+#mechanics-tutor .mt-photo > span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mechanics-tutor .mt-photo > button {
+  min-width:28px;min-height:28px;padding:0;border:0;background:transparent;color:var(--mt-muted);font-size:20px
+}
+#mechanics-tutor .mt-photo-status,#mechanics-tutor .mt-failed {
+  margin:.3rem 0;color:var(--mt-muted);font-size:13px;line-height:1.5
+}
+#mechanics-tutor .mt-photo-status:empty {display:none}
+#mechanics-tutor .mt-failed,#mechanics-tutor .mt-photo-actions {text-align:right}
+#mechanics-tutor .mt-photo-actions {margin-top:.4rem}
+#mechanics-tutor :is(.mt-photo-actions,.mt-failed) :is(button,a) {
+  margin-inline-start:.45rem;padding:.2rem .35rem;border:0;background:transparent;color:var(--mt-accent);font:inherit;text-decoration:underline
+}
 #mechanics-tutor .mt-pair small {overflow-wrap:anywhere}
 @media(pointer:coarse){#mechanics-tutor :is(.mt-foot,.mt-account,.mt-tools) :is(a,button),#mechanics-tutor .mt-help,#mechanics-tutor .mt-account-options summary{min-height:40px;align-content:center}}
 #mechanics-tutor .mt-layer {position:fixed;inset:0;z-index:5010;background:#47957b0a;cursor:crosshair;touch-action:none;user-select:none}

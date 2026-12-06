@@ -20,7 +20,7 @@
     <h2>在讲义里问</h2>
     <ol>
       <li>选中卡住的那句话，点「问助教」。也可以打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，直接问「附注里为什么说 P 点的加速度沿半径向外？」手机上点顶部「AI 助教」进入输入框。</li>
-      <li>核对引用的页码、题号和小问。遇到难辨的上下标或图形，切到原书「原页」，点「＋ 引用」里的「框选讲义」，拖出想问的部分。</li>
+      <li>可以直接粘贴截图、拖入图片，或从「＋ 附件」选「添加图片」。</li><li>核对引用的页码、题号和小问。遇到难辨的上下标或图形，切到原书「原页」，点「＋ 附件」里的「框选讲义」，拖出想问的部分。</li>
       <li>选择模型和思考强度，按 Enter 或点发送箭头。Shift + Enter 和 Ctrl + Enter 都可换行。看到「站长共享额度」时可直接使用，无需登录或安装阅读器，平台仍可能限流。</li>
     </ol>
     <details class="utility-fold"><summary>跨页题、选段追问和切换阅读位置</summary>
@@ -33,7 +33,7 @@
   <section class="ui-section" id="ecnu">
     <h2>用华师大校园账号</h2>
     <p>在讲义里写好问题，点「去校园页提问」。问题、已展开的讲义、选段和相关教材文字会填到 ChatECNU 的输入框。首次可能需要校园登录。选好思考强度后，按 Enter 发送，使用自己的校园额度。</p>
-    <p>如果浏览器阻止打开新标签页，可以在讲义侧复制草稿。图片需在校园页另附。<a href="https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html">学校网页接入说明</a></p>
+    <p>如果浏览器阻止打开新标签页，可以在讲义侧复制草稿。已经附图时，讲义会尝试复制图片，文字草稿也会提醒你在校园输入框粘贴。若复制受限，展开「校园页草稿材料」下载图片，再到校园页添加。<a href="https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html">学校网页接入说明</a></p>
     <details class="utility-fold"><summary>校园模型的思考档位有什么区别？</summary>
       <p>讲义的选择在站内发送时生效。跳转后使用校园网页自己的设置。复杂推导可试「高」或「超高」，等待时间通常更长。</p>
       <table><thead><tr><th scope="col">档位</th><th scope="col">DeepSeek<br><code>ecnu-max</code></th><th scope="col">千问<br><code>ecnu-plus</code></th></tr></thead><tbody>
@@ -67,7 +67,7 @@
       </details>
       <details class="utility-fold" id="custom"><summary>其他兼容接口或本机模型</summary>
         <p>在本机设置打开「自定义 OpenAI 兼容接口」，填写平台的 Chat Completions 接口根地址（Base URL）和完整模型 ID。需要密钥时填入该地址专用的密钥。核对「提问将发送至」并保存。本机模型可填其本地服务地址。</p>
-        <p>打开讲义，在「模型」里选择刚设置的接口。自定义接口默认发送引用文字和页码。模型支持读图时，勾选「附上教材图片」。</p>
+        <p>打开讲义，在「模型」里选择刚设置的接口。自定义接口默认发送引用文字和页码。模型支持读图时，可勾选「自动附上教材图片」，或直接添加截图。</p>
       </details>
     </div>
     <h3>连接个人阅读器</h3>
