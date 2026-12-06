@@ -1,10 +1,9 @@
-import {loadPage, pageAssetUrl} from '../tutor/book-pages.mjs';
+import {loadPage, pageAssetUrl} from './page-data.mjs';
 
 const front = 9, total = 513;
 const $ = id => document.getElementById(id);
 const sheet = $('sheet'), transcript = $('transcript'), verified = $('verified');
 const previous = [$('previous'), $('previous-end')], next = [$('next'), $('next-end')];
-const measure = document.createElement('canvas').getContext('2d');
 const font = 'Arial, "Microsoft YaHei", sans-serif';
 const returnLink = $('return-to-lesson');
 const originCard = new URLSearchParams(location.search).get('from');
@@ -18,7 +17,8 @@ if (originCard === 'learn' || originCard === 'review') {
     originCard.startsWith('review-')?'返回小节讲义':'返回习题 '+originCard;
 }
 let current = 0, version = 0, rows = null, scan = null;
-let mode = matchMedia('(max-width:580px)').matches ? 'text' : 'scan';
+const network = navigator.connection;
+let mode = matchMedia('(max-width:580px)').matches || network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType) ? 'text' : 'scan';
 try {
   const saved = localStorage.getItem('mechanics-book-view');
   if (saved === 'scan' || saved === 'text') mode = saved;
@@ -82,6 +82,7 @@ function updateView() {
   if (showScan && scan === null) requestImage();
   const imageReady = scan?.state === 'ready';
   const textReady = rows?.state === 'ready';
+  if (showScan && imageReady && textReady && !sheet.querySelector('.ocr-layer')) addScanTextLayer(rows);
   sheet.hidden = !showScan || !imageReady;
   transcript.hidden = showScan || !textReady;
   verified.hidden = !textReady || !verified.querySelector('p').textContent;
@@ -122,8 +123,7 @@ function requestImage() {
 }
 
 function renderText(data) {
-  const layer = document.createElement('div'), prose = document.createDocumentFragment();
-  layer.className = 'ocr-layer';
+  const prose = document.createDocumentFragment();
   const lines = [...(data.verifiedLines || []), ...data.lines].filter(line => typeof line.t === 'string' && line.t.trim() && Array.isArray(line.b) && line.b.length === 4);
   // OCR occasionally returns a page number or a formula fragment late. Group by
   // baseline before sorting horizontally, so dragging across lines follows the page.
@@ -140,23 +140,29 @@ function renderText(data) {
     p.dataset.bookTop = String(Math.min(...band.lines.map(l=>l.b[1]))/data.h);
     p.dataset.bookBottom = String(Math.max(...band.lines.map(l=>l.b[1]+l.b[3]))/data.h);
     prose.append(p);
-    for (const {t,b:[x,y,w,h]} of band.lines) {
-      if (!(h > 0 && w > 0)) continue;
-      const span = document.createElement('span');
-      span.className = 'ocr-line';
-      span.textContent = t;
-      measure.font = h+'px '+font;
-      span.style.left = 100*x/data.w+'%';
-      span.style.top = 100*y/data.h+'%';
-      span.style.fontSize = 100*h/data.w+'cqw';
-      span.style.transform = 'scaleX('+w/Math.max(1,measure.measureText(t).width)+')';
-      layer.append(span,document.createTextNode('\n'));
-    }
   }
-  sheet.append(layer);
   transcript.replaceChildren(prose);
   verified.querySelector('p').textContent = typeof data.verifiedNotes === 'string' ? data.verifiedNotes : '';
-  return lines;
+  return bands.flatMap(band => band.lines);
+}
+
+function addScanTextLayer({lines,width,height}) {
+  const layer = document.createElement('div');
+  layer.className = 'ocr-layer';
+  const measure = document.createElement('canvas').getContext('2d');
+  for (const {t,b:[x,y,w,h]} of lines) {
+    if (!(h > 0 && w > 0)) continue;
+    const span = document.createElement('span');
+    span.className = 'ocr-line';
+    span.textContent = t;
+    measure.font = h+'px '+font;
+    span.style.left = 100*x/width+'%';
+    span.style.top = 100*y/height+'%';
+    span.style.fontSize = 100*h/width+'cqw';
+    span.style.transform = 'scaleX('+w/Math.max(1,measure.measureText(t).width)+')';
+    layer.append(span,document.createTextNode('\n'));
+  }
+  sheet.append(layer);
 }
 
 async function openPage({n,kind}, move = false) {
@@ -186,7 +192,7 @@ async function openPage({n,kind}, move = false) {
     const data = await loadPage(n);
     if (version !== seq) return;
     if (data.pdf !== n || !data.w || !data.h || !Array.isArray(data.lines)) throw new Error('invalid page');
-    rows = {state:'ready', lines:renderText(data)};
+    rows = {state:'ready', lines:renderText(data), width:data.w, height:data.h};
   } catch {
     if (version !== seq) return;
     rows = {state:'error'};

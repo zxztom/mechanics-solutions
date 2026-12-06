@@ -18,13 +18,14 @@
     history.replaceState(history.state,'',location.pathname+location.search);
     if(pairing){api=pairing.endpoint;pair=pairing.token;}
   }
-  const sharedIds=['ecnu','ecnuplus','gemini'];
+  const sharedIds=['ecnu','ecnuplus','gemini','geminiflash'];
   const providers = {
     ecnu:{name:'DeepSeek',service:'华师大 ChatECNU',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'ecnu-max',avatar:'ecnu',campus:true,guide:'ecnu'},
     ecnuplus:{name:'千问',service:'华师大 ChatECNU',label:'Qwen3.8-Flash-Next',model:'ecnu-plus',avatar:'qwen',campus:true,guide:'ecnu'},
     deepseek:{name:'DeepSeek',service:'DeepSeek 开放平台',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'deepseek-flash',avatar:'ecnu',guide:'deepseek'},
     bailian:{name:'千问',service:'阿里云百炼（北京）',label:'Qwen3.7-Plus',model:'qwen3.7-plus',avatar:'qwen',guide:'bailian'},
     gemini:{name:'Gemini',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'},
+    geminiflash:{name:'Gemini',service:'Google AI Studio',label:'Gemini 3.8 Flash',model:'gemini-3.8-flash',avatar:'gemini',guide:'gemini'},
     custom:{name:'个人助教',service:'自定义接口',label:'自定义模型',model:'',avatar:'',guide:'custom'}
   };
   const style = document.createElement('link');
@@ -32,24 +33,25 @@
   const root=document.createElement('div'); root.id='mechanics-tutor';
   root.innerHTML='<button type="button" class="mt-pet" aria-controls="mt-panel" aria-expanded="false"><img alt=""><span></span></button>'+
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
-    '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
-    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select>'+
+    '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-expand" aria-pressed="false" aria-label="放大答疑面板">放大</button><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
+    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><label for="mt-thinking" class="mt-thinking-label" hidden>思考强度</label><select id="mt-thinking" class="mt-thinking" hidden></select>'+
     '<details class="mt-account-options"><summary>使用自己的接口</summary><p class="mt-account-note"></p><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">下载与设置阅读器</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
     '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，再点「框选讲义」把图一起带上。</dd>'+
-    '<dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
+    '<dt>追问讲解中的一步</dt><dd>选中回答或原书中的文字，再点「引用选段」。在手机上点「去正文选段」可暂时收起面板，返回时保留当前对话。</dd><dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
     '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
-    '<form><div class="mt-tools"><label for="mt-question">你的问题</label><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
+    '<form><div class="mt-tools"><label for="mt-question">你的问题</label><button type="button" class="mt-to-reader">去正文选段</button><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
     '<textarea id="mt-question" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="例如：第 243 页附注为什么这样写？"></textarea>'+
     '<div class="mt-book" aria-live="polite"></div><label class="mt-image-option" hidden><input type="checkbox">附上教材图片 <small></small></label>'+
-    '<p class="mt-status" role="status"></p><div class="mt-foot"><button class="mt-send" type="submit">提问</button><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
+    '<p class="mt-google-terms" hidden>Google 在中国大陆不提供此服务。使用 Google 模型须年满 18 岁并符合其<a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">地区要求</a>和<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">使用条款</a>。</p><p class="mt-status" role="status"></p><div class="mt-foot"><button class="mt-send" type="submit">提问</button><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
     '<div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div></form>'+
     '</section>'+
     '<div class="mt-layer" hidden><button type="button" class="mt-cancel">拖出选区 · 点此取消</button><div class="mt-rect" hidden></div></div>';
   document.body.append(root);
   const el=s=>root.querySelector(s), panel=el('#mt-panel'), pet=el('.mt-pet'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
   const field=el('textarea'), status=el('.mt-status'), thread=el('.mt-thread'), scroll=el('.mt-scroll');
+  el('form').prepend(el('.mt-context'));
   const picker=el('.mt-model');
   const scopeKey=()=>api===sharedApi?'shared-provider':'personal-provider';
   const allowedIds=()=>api===sharedApi?sharedIds:Object.keys(providers);
@@ -59,6 +61,9 @@
   let initialModel=api===sharedApi || !manualProvider,statusSequence=0;
   let googleSetup=false;
   const imageChoices=new Map();
+  const thinkingChoices=new Map();
+  let selectingText=false, quotedAnswer=null, renderer;
+  const answerRows=new WeakMap();
   function emptyChats(){return Object.fromEntries(Object.keys(providers).map(id=>[id,[]]));}
   const sharedChats=emptyChats();
   let chats=api===sharedApi?sharedChats:emptyChats();
@@ -85,11 +90,12 @@
     const reuse=!explicit.length && last?.sources?.length && last.scope===place() && last.selectionRevision===selectionRevision;
     const prior=reuse?last.sources.filter(s=>s.anchor!==false).map(s=>s.pdf):[];
     const current=selectionPdf||viewPdf()||lesson?.pdf;
-    const pdfs=explicit.length?explicit:prior.length?prior:current?[current]:[];
+    const answerPages=quotedAnswer?.sources?.filter(s=>s.anchor!==false).map(s=>s.pdf)||[];
+    const pdfs=explicit.length?explicit:answerPages.length?answerPages:prior.length?prior:current?[current]:[];
     const originId=viewPdf()?new URLSearchParams(location.search).get('from'):'';
-    return {pdfs,exerciseId:lesson && (!explicit.length || pdfs.includes(lesson.pdf)) ? lesson.id : '',
+    return {pdfs,exerciseId:!quotedAnswer && lesson && (!explicit.length || pdfs.includes(lesson.pdf)) ? lesson.id : '',
       originExerciseId:!explicit.length && /^\d+-\d+$/.test(originId||'')?originId:'',
-      focus:bookFocus && pdfs.includes(bookFocus.pdf)?bookFocus:null,contextId:reuse?last.contextId:''};
+      focus:bookFocus && pdfs.includes(bookFocus.pdf)?bookFocus:null,contextId:!explicit.length && quotedAnswer?quotedAnswer.contextId:reuse?last.contextId:''};
   }
   function references(question,module){
     return bookRequest(question,module).pdfs;
@@ -125,7 +131,7 @@
     }catch(err){node.textContent=err.message;}
   }
   function payloadInput(question,withImage){
-    return {question,withImage,selectionText:quote,selectionImage:withImage?image:''};
+    return {question,withImage,selectionText:quotedAnswer?'引用助教回答：\n'+quote:quote,selectionImage:withImage?image:''};
   }
   async function attachBook(input){
     const module=await loadBooks();
@@ -135,9 +141,14 @@
   function previewBook(){
     const revision=++previewRevision;
     preparedLink=null;clearTimeout(previewTimer);describeBooks();
-    if(!books||panel.hidden)return;
+    if(panel.hidden)return;
     const question=field.value.trim(), signature=campusSignature();
     if(!question && !viewPdf() && !lessonExercise() && !selectionPdf)return;
+    if(!books){
+      if(viewPdf() || lessonExercise() || selectionPdf || /\d/.test(question.normalize('NFKC')))
+        loadBooks().then(()=>{if(revision===previewRevision)previewBook();}).catch(err=>{if(revision===previewRevision)el('.mt-book').textContent=err.message;});
+      return;
+    }
     previewTimer=setTimeout(async()=>{
       try{
         const attached=await attachBook(payloadInput(question,false));
@@ -150,7 +161,9 @@
   function campusSignature(){return JSON.stringify([field.value.trim(),selectionRevision,place(),provider,chats[provider].length]);}
   field.addEventListener('input',previewBook);
   document.addEventListener('textbookpagechange',()=>{if(selectionPdf && selectionPdf!==viewPdf())setQuote('');previewBook();});
-  window.addEventListener('hashchange',()=>{if((quote||image) && contextPage!==place())setQuote('');previewBook();});
+  function updateLessonContext(){if((quote||image) && contextPage!==place())setQuote('');previewBook();}
+  window.addEventListener('hashchange',updateLessonContext);
+  document.addEventListener('mechanicslessonchange',updateLessonContext);
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
   function modelIds(q){
     if(api===sharedApi)return sharedIds;
@@ -163,15 +176,14 @@
   function refresh() {
     const config=providers[provider], personal=api!==sharedApi;
     const effectiveModel=quota?.models?.[provider] || config.model;
-    const restricted=!personal && provider==='gemini' && Boolean(quota?.geminiRestricted);
-    const unknownRegion=restricted && quota?.geminiRegion==='unknown';
+    const isGoogle=config.guide==='gemini';
     const exhausted=!personal && quota?.unlimited!==true && quota?.remaining===0;
-    const ready=Boolean(quota?.providers?.[provider] && !offline && !restricted && !exhausted);
+    const ready=Boolean(quota?.providers?.[provider] && !offline && !exhausted);
     const checking=!quota && !offline;
-    const canOpenGoogle=provider==='gemini' && (!restricted || unknownRegion);
+    const canOpenGoogle=isGoogle;
     const options=el('.mt-account-options'),guide=el('.mt-guide');
     options.querySelector('summary').textContent=personal?'管理我的接口':'使用自己的接口';
-    const setupSection=provider==='custom'?'custom':provider==='gemini'?'google':'';
+    const setupSection=provider==='custom'?'custom':isGoogle?'google':'';
     const localSetup=personal?new URL('/setup'+(setupSection?'#'+setupSection:''),api).href:'';
     guide.href=personal?localSetup:new URL('guide.html#'+(googleSetup?'google-personal':'install'),assets);
     guide.textContent=personal?'打开本机接口设置':googleSetup?'Google 密钥与阅读器设置':'下载与设置阅读器';
@@ -187,20 +199,27 @@
       if(config.avatar)img.src=new URL(config.avatar+'.png',assets);
       else img.removeAttribute('src');
     }
-    pet.querySelector('span').textContent='问'+config.name;
-    pet.setAttribute('aria-label','向'+config.name+'提问');
+    pet.querySelector('span').textContent=selectingText?'返回答疑':'问'+config.name;
+    pet.setAttribute('aria-label',selectingText?'返回原来的答疑面板':'向'+config.name+'提问');
     pet.setAttribute('aria-expanded',String(!panel.hidden));
     el('.mt-head small').textContent=config.name;
     const ids=modelIds(quota);
     if(ids.join(',')!==Array.from(picker.options,o=>o.value).join(','))picker.replaceChildren(...ids.map(id=>new Option('',id)));
     for(const option of picker.options){
       const item=providers[option.value],actual=quota?.models?.[option.value];
-      const compactService=item.campus?'华师大':option.value==='gemini'?'Google':item.service;
-      const unavailable=!personal && quota && (!quota.providers[option.value] || (option.value==='gemini' && quota.geminiRestricted));
+      const compactService=item.campus?'华师大':item.guide==='gemini'?'Google':item.service;
+      const unavailable=!personal && quota && !quota.providers[option.value];
       const text=(actual && actual!==item.model?actual:item.label)+' · '+compactService+(unavailable?'（共享暂不可用）':'');
       if(option.textContent!==text)option.textContent=text;
     }
     picker.value=provider;picker.disabled=busy;
+    const think=el('.mt-thinking'),levels=quota?.thinkingLevels?.[provider]||[],labels={off:'关闭',on:'开启',low:'低',medium:'中',high:'高',max:'最高',xhigh:'超高',default:'平台默认'};
+    think.hidden=el('.mt-thinking-label').hidden=levels.length<2;
+    if(Array.from(think.options,o=>o.value).join(',')!==levels.join(','))think.replaceChildren(...levels.map(id=>new Option(labels[id]||id,id)));
+    const selected=thinkingChoices.get(scopeKey()+provider);
+    think.value=levels.includes(selected)?selected:(quota?.thinkingDefaults?.[provider]||levels[0]||'');
+    think.disabled=busy;
+    el('.mt-google-terms').hidden=!isGoogle;
     const imageOption=el('.mt-image-option');
     imageOption.hidden=!personal;
     const imageInput=imageOption.querySelector('input');
@@ -218,8 +237,8 @@
       fallback.textContent='用校园账号发送文字提问';
       fallback.title='在 ChatECNU 新页面用自己的校园账号回答';
     }else if(showStudioLink){
-      fallback.href='https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen';
-      fallback.textContent='在 Google AI Studio 打开 Hydrogen';
+      fallback.href='https://aistudio.google.com/prompts/new_chat?model='+encodeURIComponent(effectiveModel);
+      fallback.textContent='在 Google AI Studio 打开 '+(provider==='geminiflash'?'Flash':'Hydrogen');
       fallback.title='在新标签页打开 Google 官方模型，手动粘贴问题';
     }
     el('.mt-copy').hidden=busy || ready || checking || (!showCampusLink && !showStudioLink && !offline);
@@ -227,9 +246,9 @@
     const setup=el('.mt-setup');
     setup.hidden=busy || !personal || ready || checking;
     setup.href=localSetup || guide.href;
-    setup.textContent=provider==='gemini'?'在本机设置 Google 密钥':'打开本机接口设置';
+    setup.textContent=isGoogle?'在本机设置 Google 密钥':'打开本机接口设置';
     el('.mt-use-campus').hidden=busy || ready || Boolean(config.campus) || checking || personal;
-    el('.mt-use-campus').classList.toggle('mt-primary',Boolean(restricted || (!personal && !ready && !config.campus)));
+    el('.mt-use-campus').classList.toggle('mt-primary',!personal && !ready && !config.campus);
     const send=el('.mt-send');
     send.hidden=!busy && !ready;send.disabled=busy || !ready;
     send.textContent=busy?'正在解答…':'提问';
@@ -240,9 +259,7 @@
     if(busy)message='正在准备引用并解答…';
     else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享模型…';
     else if(offline)message=personal?'未连上本机。请保持阅读器开启，再重新打开助教。':'当前网络连不上共享助教。';
-    else if(restricted){
-      message=unknownRegion?'共享服务无法确认访问地区。可改用华师大；要使用 Gemini，可用个人密钥或前往 AI Studio，由 Google 核验地区和账号。':'当前访问地区未开放 Gemini 站内答疑。';
-    }else if(!quota?.providers?.[provider]){
+    else if(!quota?.providers?.[provider]){
       message=personal?'请在本机设置添加接口。':config.campus?'共享模型暂未开通。华师大同学可用校园账号继续。':'站长尚未启用这个共享模型。';
     }else if(exhausted)message='当前共享服务的可用次数已用完。';
     else if(ready){
@@ -269,7 +286,7 @@
       quota=q;offline=false;
       if((initialModel && (target===sharedApi || !manualProvider)) || !modelIds(q).includes(provider)){
         initialModel=false;
-        const canUse=id=>q.providers[id] && !(id==='gemini' && q.geminiRestricted);
+        const canUse=id=>q.providers[id];
         if((q.unlimited===true || q.remaining!==0) && !canUse(provider)){
           const first=modelIds(q).find(canUse);
           if(first){provider=first;drawChat();previewBook();}
@@ -280,8 +297,9 @@
   }
   function show(){
     if(panel.hidden) returnFocus=document.activeElement;
+    selectingText=false;
     panel.hidden=false; pet.hidden=true; pet.setAttribute('aria-expanded','true'); pick.hidden=true;
-    refresh();previewBook();loadBooks().then(previewBook).catch(err=>el('.mt-book').textContent=err.message);
+    refresh();previewBook();
     (matchMedia('(pointer:fine)').matches?field:el('.mt-close')).focus({preventScroll:true});checkStatus();
   }
   function hide(){
@@ -291,53 +309,83 @@
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden && !panel.hidden && !busy && api!==sharedApi)checkStatus();
   });
-  function setQuote(text,img='',page=place(),focus=null){
+  function setQuote(text,img='',page=place(),focus=null,answer=null){
     quote=clean(text); image=img; contextPage=page;
+    quotedAnswer=answer;
     selectionRevision++;bookFocus=focus;
     selectionPdf=quote||image?viewPdf():0;
     const card=el('.mt-context'); card.hidden=!quote&&!image;
+    card.querySelector('strong').textContent=answer?'引用助教回答':'引用讲义';
     card.querySelector('p').textContent=quote; const preview=card.querySelector('img');
     preview.hidden=!image; if(image)preview.src=image; else preview.removeAttribute('src');previewBook();
   }
   function loadMath(){
-    if(window.katex) return Promise.resolve(window.katex);
-    if(!mathReady) mathReady=new Promise(resolve=>{
-      const s=document.createElement('script'); s.src=new URL('katex.js',assets);
-      s.onload=()=>resolve(window.katex); s.onerror=()=>resolve(null); document.head.append(s);
-    });
+    if(!mathReady){
+      const sheets=document.querySelector('link[data-katex],link[rel="stylesheet"][href*="katex"]');
+      const embedded=(location.protocol==='file:' || /offline\.html$/i.test(location.pathname)) &&
+        Array.from(document.querySelectorAll('style')).some(tag=>tag.textContent.includes('KaTeX_Main'));
+      const css=embedded || sheets?.sheet ? Promise.resolve():new Promise(resolve=>{
+        const link=sheets||document.createElement('link');
+        const timer=setTimeout(done,6000);
+        function done(){clearTimeout(timer);resolve();}
+        link.addEventListener('load',done,{once:true});link.addEventListener('error',done,{once:true});
+        if(!sheets){link.rel='stylesheet';link.href=new URL('../ui/math/katex.css',assets);link.dataset.katex='';document.head.append(link);}
+      });
+      const js=window.katex?Promise.resolve():new Promise(resolve=>{
+        const script=document.createElement('script');script.src=new URL('katex.js',assets);
+        script.onload=script.onerror=resolve;document.head.append(script);
+      });
+      mathReady=Promise.all([css,js]).then(()=>window.katex||null);
+    }
     return mathReady;
   }
-  async function renderText(node,text){
-    node.textContent=text;
-    const pattern=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g;
-    const matches=[...text.matchAll(pattern)];
-    if(!matches.length)return;
-    const katex=await loadMath(); if(!katex)return;
-    let pos=0;const frag=document.createDocumentFragment();
-    for(const m of matches){
-      frag.append(text.slice(pos,m.index));const span=document.createElement('span');
-      katex.render(m[1]??m[2]??m[3]??m[4],span,{displayMode:m[1]!=null||m[3]!=null,throwOnError:false,trust:false,maxSize:20,maxExpand:500});
-      frag.append(span);pos=m.index+m[0].length;
-    }
-    frag.append(text.slice(pos));node.replaceChildren(frag);
+  function continueAnswer(message){
+    if(busy)return;
+    const existing=field.value.trim();
+    setQuote(message.text.slice(-1800),'',message.scope||place(),null,message);
+    if(!existing)field.value='请从上一段中断的地方继续，补全公式和接下来的推导。';
+    field.focus({preventScroll:true});previewBook();
+    if(!existing && !el('.mt-send').disabled)el('form').requestSubmit();
   }
-  function drawChat(){
-    thread.replaceChildren();
-    for(const m of chats[provider]){
-      if(m.role==='assistant' && m.model){
-        const byline=document.createElement('small');byline.className='mt-answer-model';
-        byline.textContent=providers[provider].service+' · '+m.model;thread.append(byline);
-      }
-      const p=document.createElement('div');p.className='mt-'+m.role;
-      if(m.role==='assistant')renderText(p,m.text);else p.textContent=m.text;
-      thread.append(p);
-      if(m.sources?.length && books){
-        const cited=document.createElement('small');cited.className='mt-cited';cited.append('随问题发送：');
-        for(const s of m.sources)cited.append(sourceAnchor(books,s.pdf),s.scan?'（图文） ':'（仅 OCR） ');
-        thread.append(cited);
-      }
+  async function displayAnswer(node,message){
+    try{
+      renderer ||= import(new URL('answer-render.mjs',assets).href).catch(error=>{renderer=null;throw error;});
+      const result=await (await renderer).renderAnswer(node,message.text,loadMath,message.truncated);
+      if(!message.truncated && !result.incomplete)return;
+      const notice=document.createElement('div'),note=document.createElement('span'),follow=document.createElement('button');
+      notice.className='mt-truncated';note.textContent=message.truncated?'回答达到输出上限。':'回答中有未闭合的公式。';
+      follow.type='button';follow.textContent='继续讲解';follow.onclick=()=>continueAnswer(message);
+      notice.append(note,follow);node.append(notice);
+    }catch{
+      const detail=document.createElement('details'),summary=document.createElement('summary'),raw=document.createElement('pre');
+      summary.textContent='讲解排版未加载 · 查看模型原文';raw.textContent=message.text;detail.append(summary,raw);node.replaceChildren(detail);
     }
-    scroll.scrollTop=scroll.scrollHeight;
+  }
+  const renderedMessages=new WeakMap();
+  function drawChat(focusReply=false){
+    const fragment=document.createDocumentFragment();let lastReply=null;
+    for(const m of chats[provider]){
+      let row=renderedMessages.get(m);
+      if(!row){
+        row=document.createElement('article');row.className='mt-message';
+        renderedMessages.set(m,row);
+        if(m.role==='assistant' && m.model){
+          const byline=document.createElement('small');byline.className='mt-answer-model';
+          byline.textContent=providers[provider].service+' · '+m.model;row.append(byline);
+        }
+        const p=document.createElement('div');p.className='mt-'+m.role;
+        if(m.role==='assistant'){answerRows.set(p,m);displayAnswer(p,m);}else p.textContent=m.text;
+        row.append(p);
+        if(m.sources?.length && books){
+          const cited=document.createElement('small');cited.className='mt-cited';cited.append('教材依据：');
+          for(const s of m.sources)cited.append(sourceAnchor(books,s.pdf),s.scan?'（图文） ':'（文字） ');
+          row.append(cited);
+        }
+      }
+      fragment.append(row);if(m.role==='assistant')lastReply=row;
+    }
+    thread.replaceChildren(fragment);
+    if(focusReply && lastReply)requestAnimationFrame(()=>{scroll.scrollTop+=lastReply.getBoundingClientRect().top-scroll.getBoundingClientRect().top-8;});
   }
   function bookFocusForRect(rect){
     const pdf=viewPdf();
@@ -355,27 +403,45 @@
     const sel=getSelection();
     if(!sel?.rangeCount||sel.isCollapsed) return null;
     const r=sel.getRangeAt(0);
-    if(!reader().contains(r.commonAncestorContainer)||root.contains(r.commonAncestorContainer))return null;
+    const parent=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+    const answer=answerRows.get(parent.closest('.mt-assistant'));
+    if(!answer && (!reader().contains(parent)||root.contains(parent)))return null;
     const container=document.createElement('div');container.append(r.cloneContents());
     for(const k of container.querySelectorAll('.katex'))k.replaceWith(k.querySelector('annotation')?.textContent||k.textContent);
-    for(const k of container.querySelectorAll('.katex-mathml,script,style'))k.remove();
-    const parent=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+    for(const k of container.querySelectorAll('.katex-mathml,.mt-truncated,script,style,button'))k.remove();
+    for(const block of container.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6,br'))block.after('\n');
     const whole=parent.closest('.katex')?.querySelector('annotation')?.textContent;
     const rect=r.getBoundingClientRect();
-    return {text:clean(whole||container.textContent||sel.toString()),rect,page:place(),focus:bookFocusForRect(rect)};
+    return {text:clean(whole||container.textContent||sel.toString()),rect,page:answer?.scope||place(),focus:answer?null:bookFocusForRect(rect),answer};
   }
   function positionPick(){
-    if(!panel.hidden||!layer.hidden){pick.hidden=true;return;}
+    if(busy||!layer.hidden){pick.hidden=true;return;}
     selection=withSelection();pick.hidden=!selection?.text;
-    if(!pick.hidden){pick.style.left=Math.max(4,Math.min(innerWidth-90,selection.rect.left))+'px';pick.style.top=Math.max(3,Math.min(innerHeight-42,selection.rect.top-39))+'px';}
+    if(!pick.hidden){
+      pick.textContent=selectingText?'引用并返回':panel.hidden?'问助教':'引用选段';
+      pick.style.left=Math.max(4,Math.min(innerWidth-pick.offsetWidth-4,selection.rect.left))+'px';
+      const top=selection.rect.top>54?selection.rect.top-pick.offsetHeight-6:selection.rect.bottom+6;
+      pick.style.top=Math.max(3,Math.min(innerHeight-pick.offsetHeight-4,top))+'px';
+    }
   }
   document.addEventListener('selectionchange',positionPick);
   window.addEventListener('scroll',()=>{pick.hidden=true;},{passive:true});
   pick.onpointerdown=e=>e.preventDefault();
-  pick.onclick=()=>{if(selection)setQuote(selection.text,'',selection.page,selection.focus);show();};
-  pet.onclick=()=>{const s=withSelection();if(s)setQuote(s.text,'',s.page,s.focus);show();};
+  pick.onclick=()=>{
+    if(!selection || busy)return;
+    setQuote(selection.text,'',selection.page,selection.focus,selection.answer);getSelection()?.removeAllRanges();pick.hidden=true;
+    if(panel.hidden)show();else field.focus({preventScroll:true});
+  };
+  pet.onclick=()=>{const s=withSelection();if(s && !busy)setQuote(s.text,'',s.page,s.focus,s.answer);show();};
+  el('.mt-to-reader').onclick=()=>{selectingText=true;hide();refresh();pet.focus({preventScroll:true});};
+  el('.mt-expand').onclick=e=>{
+    const expanded=panel.classList.toggle('mt-wide'),button=e.currentTarget;
+    button.setAttribute('aria-pressed',String(expanded));button.setAttribute('aria-label',expanded?'还原答疑面板':'放大答疑面板');
+    button.textContent=expanded?'还原':'放大';
+  };
   el('.mt-close').onclick=hide;
   picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember(scopeKey(),provider);drawChat();refresh();previewBook();};
+  el('.mt-thinking').onchange=e=>thinkingChoices.set(scopeKey()+provider,e.currentTarget.value);
   el('.mt-image-option input').onchange=e=>{imageChoices.set(provider,e.currentTarget.checked);refresh();};
   el('.mt-use-campus').onclick=()=>{picker.value=sharedIds.find(id=>providers[id].campus && quota?.providers?.[id]) || 'ecnu';picker.onchange();field.focus({preventScroll:true});};
   el('.mt-help').onclick=()=>{
@@ -387,7 +453,7 @@
   function switchAccount(endpoint,token=''){
     api=endpoint;pair=token;quota=null;offline=false;
     // A pairing code stays in this tab's memory; a reload starts on the shared account.
-    const saved=googleSetup && token?'gemini':preference(scopeKey());
+    const saved=googleSetup && token && providers[provider].guide==='gemini'?provider:preference(scopeKey());
     manualProvider=allowedIds().includes(saved);
     provider=manualProvider?saved:'ecnu';initialModel=endpoint===sharedApi || !manualProvider;
     chats=endpoint===sharedApi?sharedChats:emptyChats();imageChoices.clear();
@@ -517,17 +583,22 @@
       const sendImages=api===sharedApi || el('.mt-image-option input').checked;
       const attached=await attachBook(payloadInput(question,sendImages));
       if(place()!==scope || sentRevision!==selectionRevision)throw new Error('阅读位置已改变，请核对引用页码后再发送。');
-      const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.text.slice(0,2400)}));
-      const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(70000),
-        body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision})});
+      const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.role==='assistant'?m.text.slice(-2400):m.text.slice(0,2400)}));
+      const thinkingLevel=el('.mt-thinking').hidden?undefined:el('.mt-thinking').value;
+      const googleEligible=api===sharedApi && providers[provider].guide==='gemini'?true:undefined;
+      const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(200000),
+        body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision,thinkingLevel,googleEligible})});
       const data=await response.json();
       if(response.status===409 && api!==sharedApi){
         await checkStatus();
         throw new Error('个人接口设置已更新。请核对回答模型，再次点「提问」。');
       }
-      if(!response.ok||!data.answer)throw new Error(data.error||'问答服务暂时不可用。');
+      if(!response.ok||!data.answer){
+        if(data.truncated)throw new Error((data.error||'模型达到输出上限，还没有返回正文。')+' 可以缩小问题范围后再点「提问」。');
+        throw new Error(data.error||'问答服务暂时不可用。');
+      }
       if(settingsRevision!==undefined && quota?.settingsRevision!==settingsRevision)throw new Error('个人接口设置已更新，请核对模型后再提问。');
-      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat();busy=false;refresh();previewBook();checkStatus();
+      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat(true);busy=false;refresh();previewBook();checkStatus();
     }catch(err){busy=false;refresh();el('.mt-copy').hidden=false;status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
   };
   if(pair)show();else refresh();

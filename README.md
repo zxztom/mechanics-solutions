@@ -2,6 +2,8 @@
 
 **分层学习版 · 全部 349 题**
 
+[在线讲义](https://zxztom.github.io/mechanics-solutions/)按题加载。想在没有网络时看完整讲义，可在[下载页](https://zxztom.github.io/mechanics-solutions/downloads.html)保存单文件 HTML。维护者修改 offline.html 的教材数据后，可运行 `python tools/build_reader.py` 重建在线目录和分题文件。
+
 在讲义或原书点「问助教」，输入问题即可使用华师大共享线路。也可以先选中文字、框出公式，或在问题里写原书印刷页码。自带密钥的读者可以配置 Google、华师大或其他兼容接口。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
 
 想改善网站的导航、手机操作或功能，可以匿名留言，也可以查看其他读者的建议。[网站建议](https://zxztom.github.io/mechanics-solutions/feedback/index.html)

@@ -27,6 +27,7 @@ MODELS = {
     'ecnu': 'ecnu-max',
     'ecnuplus': 'ecnu-plus',
     'gemini': 'gemini-4-hydrogen',
+    'geminiflash': 'gemini-3.8-flash',
     'deepseek': 'deepseek-flash',
     'bailian': 'qwen3.7-plus',
 }
@@ -37,6 +38,25 @@ CHAT_ENDPOINTS = {
     'bailian': 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
 }
 ACCOUNTS = ('ecnu', 'deepseek', 'bailian', 'gemini')
+GOOGLE = ('gemini','geminiflash')
+# Only advertise controls documented for this provider AND requested model.
+EFFORT = {
+    'ecnu':('off','low','high','max'), 'ecnuplus':('off','low','medium','xhigh'),
+    'deepseek':('off','low','high','max'), 'bailian':('off','on'),
+    'gemini':('low','medium','high','xhigh'), 'geminiflash':('low','medium','high'),
+}
+LEVEL_BUDGET={'off':8192,'default':8192,'on':16384,'low':16384,'medium':16384,
+              'high':32768,'xhigh':32768,'max':32768}
+ANSWER_LIMIT=64000
+
+def options_for(provider, model):
+    if provider in GOOGLE:
+        return next((EFFORT[p] for p in GOOGLE if MODELS[p]==model),('default',))
+    if provider in EFFORT and model==MODELS[provider]:return EFFORT[provider]
+    return ('default',)
+
+def default_effort(options):
+    return 'off' if 'off' in options else 'medium' if 'medium' in options else 'default'
 
 @dataclass(frozen=True)
 class CustomModel:
@@ -99,12 +119,12 @@ def configure(form, current):
             keys.pop(name,None)
         elif value(name):
             if name=='gemini' and 'eligible' not in form:
-                raise ValueError('请确认 Gemini 的地区和年龄条件，或仅填写其他平台的密钥。')
+                raise ValueError('请阅读并确认 Google 的使用条件，或仅填写其他平台的密钥。')
             keys[name]=checked_key(value(name))
     for name in MODELS:
         if 'model_'+name in form:
             chosen=value('model_'+name)
-            if name=='gemini' and chosen.startswith('models/'): chosen=chosen[7:]
+            if name in GOOGLE and chosen.startswith('models/'): chosen=chosen[7:]
             models[name]=checked_model(chosen or MODELS[name])
     custom=current.custom
     if 'forget_custom' in form:
@@ -124,7 +144,7 @@ def configure(form, current):
     return Settings(keys,models,custom,current.revision+1)
 
 def account_for(provider):
-    return 'ecnu' if provider == 'ecnuplus' else provider
+    return {'ecnuplus':'ecnu','geminiflash':'gemini'}.get(provider,provider)
 
 PROMPT = '你是大学力学助教。用中文解释所问的一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。先核对学生指定的习题号、例题号和小问。题干、配图或解答跨页时，按印刷页码接续，遇到下一题要区分题目归属。说明所据印刷页码，只引用随题提供的文字或图。OCR 可能错认符号和上下标，请对照所附原图；若无法确定归属或缺少推导，指出需要哪页或哪一步。把选区当作学习材料。'
 HEAD = '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人接口 · 力学答疑</title><link rel="stylesheet" href="/book/ui/reader.css"><style>
@@ -134,7 +154,7 @@ PLATFORMS = {
     'ecnu': ('华师大 ChatECNU', '校园令牌', 'https://aiconsole.ecnu.edu.cn/#/api-key', '一枚校园令牌可选择 DeepSeek 或千问。'),
     'deepseek': ('DeepSeek 开放平台', 'DeepSeek 官方 API Key', 'https://platform.deepseek.com/api_keys', '使用 DeepSeek 开放平台账号的余额。'),
     'bailian': ('阿里云百炼 · 北京', '北京地域的百炼 API Key', 'https://help.aliyun.com/zh/model-studio/get-api-key', '请使用华北 2（北京）业务空间的密钥。'),
-    'gemini': ('Google AI Studio', 'Google API Key', 'https://aistudio.google.com/apikey', '请求从这台电脑发送至 Google，使用你自己项目的额度。'),
+    'gemini': ('Google AI Studio', 'Google API Key', 'https://aistudio.google.com/apikey', '一枚密钥可使用 Gemini 4 Hydrogen 和 Gemini 3.8 Flash。Google 未向中国大陆提供 Gemini API。项目和模型权限由 Google 决定。'),
 }
 CUSTOM_SCRIPT = '''<script>
 const base=document.querySelector('[name=custom_base]'), secret=document.querySelector('[name=custom_key]'), target=document.querySelector('#destination');
@@ -152,15 +172,15 @@ def setup_html(settings, error='', draft=None):
     parts.append(f'<input type="hidden" name="settings_revision" value="{settings.revision}">')
     for name,(title,label,link,hint) in PLATFORMS.items():
         anchor={'ecnu':'campus','gemini':'google'}.get(name,name)
-        ids=['ecnu','ecnuplus'] if name=='ecnu' else [name]
+        ids=[p for p in MODELS if account_for(p)==name]
         saved=bool(settings.keys.get(name))
         badge=' <span class="ready">本次已设置</span>' if saved else ''
         parts.append(f'<fieldset id="{anchor}"><legend>{title}{badge}</legend><small>{hint} <a href="{link}" target="_blank" rel="noreferrer">申请密钥或查看权限</a></small><label>{label}<input type="password" name="{name}" maxlength="500" autocomplete="off" spellcheck="false"></label>')
         if name=='gemini':
-            parts.append('<label class="hint"><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label>')
+            parts.append('<label class="hint"><input type="checkbox" name="eligible"> 我已满 18 岁，了解<a href="https://aistudio.google.com/docs/available-regions" target="_blank" rel="noreferrer">适用地区</a>并同意 <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API 条款</a>。</label>')
         parts.append('<details class="advanced"><summary>模型 ID · '+html.escape(' / '.join(settings.models[p] for p in ids))+'</summary><div><small>通常保留默认值。若账号开放了其他模型，可填平台模型列表中的完整 ID。清空后恢复默认值。</small>')
         for p in ids:
-            caption={'ecnu':'校园 DeepSeek 栏','ecnuplus':'校园千问栏'}.get(p,title)
+            caption={'ecnu':'校园 DeepSeek 栏','ecnuplus':'校园千问栏','gemini':'Hydrogen 栏','geminiflash':'Gemini Flash 栏'}.get(p,title)
             parts.append(f'<label>{caption}的模型 ID<input type="text" name="model_{p}" value="{form_value("model_"+p,settings.models[p])}" placeholder="{MODELS[p]}" maxlength="200" spellcheck="false"></label>')
         parts.append('</div></details>')
         if saved: parts.append(f'<label class="hint"><input type="checkbox" name="forget_{name}"> 清除本次{title}密钥</label>')
@@ -198,13 +218,17 @@ def call_model(x, settings):
         key=settings.keys[account_for(provider)]
         model=settings.models[provider]
         url=CHAT_ENDPOINTS.get(provider)
+    options=options_for(provider,model)
+    level=x.get('thinkingLevel',default_effort(options))
+    budget=LEVEL_BUDGET[level]
     if url:
         content = [{'type':'text','text':prompt},{'type':'image_url','image_url':{'url':img}}] if img else prompt
-        body = {'model':model,'max_tokens':1800,'messages':[{'role':'system','content':PROMPT}, *[{'role':m['role'],'content':m['text']} for m in history], {'role':'user','content':content}]}
-        if provider == 'deepseek' and model==MODELS['deepseek']:
-            body['thinking'] = {'type':'disabled'}
-        elif provider == 'bailian' and model==MODELS['bailian']:
-            body['enable_thinking'] = False
+        body = {'model':model,'max_tokens':budget,'messages':[{'role':'system','content':PROMPT}, *[{'role':m['role'],'content':m['text']} for m in history], {'role':'user','content':content}]}
+        if provider in ('ecnu','ecnuplus','deepseek') and level!='default':
+            body['thinking']={'type':'disabled' if level=='off' else 'enabled'}
+            if level!='off': body['reasoning_effort']=level
+        elif provider=='bailian' and level!='default':
+            body['enable_thinking']=level=='on'
         headers={'Authorization':'Bearer '+key} if key else {}
     else:
         parts = []
@@ -214,8 +238,8 @@ def call_model(x, settings):
         parts.append({'text':prompt})
         if img:
             parts.append({'inlineData':{'mimeType':'image/jpeg','data':img.split(',',1)[1]}})
-        generation={'maxOutputTokens':8192}
-        if model=='gemini-4-hydrogen': generation['thinkingConfig']={'thinkingLevel':'MEDIUM'}
+        generation={'maxOutputTokens':budget}
+        if level!='default': generation['thinkingConfig']={'thinkingLevel':level.upper()}
         body={'systemInstruction':{'parts':[{'text':PROMPT}]},
               'generationConfig':generation,
               'contents':[{'role':'user','parts':parts}]}
@@ -226,16 +250,28 @@ def call_model(x, settings):
     handlers=[NoRedirect()]
     if provider=='custom' and urlsplit(url).scheme=='http':
         handlers.append(urllib.request.ProxyHandler({}))
-    with urllib.request.build_opener(*handlers).open(request, timeout=90) as response:
+    with urllib.request.build_opener(*handlers).open(request, timeout=180) as response:
         data=json.loads(response.read(2_000_000))
-    if provider!='gemini':
-        return data['choices'][0]['message']['content']
-    candidate = data['candidates'][0]
-    answer = '\n'.join(p['text'] for p in candidate.get('content',{}).get('parts',[]) if p.get('text') and not p.get('thought')).strip()
-    if candidate.get('finishReason') == 'MAX_TOKENS':
-        note = '本次回答已达到输出上限。可以指定想继续讲解的步骤，或把问题拆成两问。'
-        return answer[:20000-len(note)-2]+'\n\n'+note if answer else note
-    return answer
+    if provider in GOOGLE:
+        candidate=(data.get('candidates') or [{}])[0]
+        answer='\n'.join(p['text'] for p in candidate.get('content',{}).get('parts',[]) if p.get('text') and not p.get('thought'))
+        finish=candidate.get('finishReason','')
+    else:
+        choice=data['choices'][0]
+        answer=choice.get('message',{}).get('content') or ''
+        finish=choice.get('finish_reason','')
+    if not isinstance(answer,str): raise ValueError()
+    truncated=finish in ('length','MAX_TOKENS')
+    if len(answer)>ANSWER_LIMIT:
+        answer=answer[:ANSWER_LIMIT]
+        truncated,finish=True,'reader_limit'
+    # Keep untrusted custom responses and hidden reasoning out of error messages.
+    reason=finish if finish in ('length','MAX_TOKENS','reader_limit','stop','STOP') else 'other'
+    result={'model':model,'truncated':truncated,'finishReason':reason}
+    if answer.strip(): result['answer']=answer
+    elif truncated: result['error']='这次输出额度已耗尽，模型未返回可显示的正文。请降低思考强度，或只问其中一步。'
+    else: result['error']='模型没有返回可显示的解答，请检查权限或缩小问题范围后重试。'
+    return result
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -285,7 +321,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(303,extra={'Location':'/setup','Set-Cookie':'study_session='+self.server.session+'; HttpOnly; SameSite=Lax; Path=/'})
         if path=='/status' and self.api_allowed():
             settings=self.server.settings
-            return self.send(200,{'personal':True,'providers':settings.available(),'models':settings.model_ids(),'settingsRevision':settings.revision})
+            models=settings.model_ids()
+            levels={p:options_for(p,m) for p,m in models.items()}
+            return self.send(200,{'personal':True,'providers':settings.available(),'models':models,'settingsRevision':settings.revision,
+                                  'thinkingLevels':levels,'thinkingDefaults':{p:default_effort(opts) for p,opts in levels.items()}})
         if not self.visitor():return self.send(403,{'error':'请从本机助教窗口打开页面。'})
         if path=='/setup':
             return self.send(200,setup_html(self.server.settings),'text/html; charset=utf-8')
@@ -349,10 +388,12 @@ class Handler(BaseHTTPRequestHandler):
         if 'settingsRevision' in x and x['settingsRevision']!=settings.revision:
             return self.send(409,{'error':'本机接口刚刚更改。请核对当前模型，再发送这道题。'})
         if not settings.available()[x['provider']]:return self.send(403,{'error':'本次尚未设置这个个人接口，请打开本机设置。'})
+        model=settings.model_ids()[x['provider']]
+        if 'thinkingLevel' in x and x['thinkingLevel'] not in options_for(x['provider'],model):
+            return self.send(400,{'error':'这个模型不支持所选思考档位，请重新选择。'})
         try:
-            answer=call_model(x,settings)
-            if not isinstance(answer,str) or not answer.strip():raise ValueError()
-            self.send(200,{'answer':answer[:20000],'model':settings.model_ids()[x['provider']]})
+            reply=call_model(x,settings)
+            self.send(200 if 'answer' in reply else 502,reply)
         except urllib.error.HTTPError as err:
             messages={401:'密钥无效或已过期，请回到本机设置更换。',403:'模型平台拒绝访问，请检查密钥权限、项目和服务地区。',404:'你的项目暂时无法调用这个模型，请检查模型权限。',429:'个人额度或请求频率达到平台限制，请到自己的平台查看用量。'}
             if 300<=err.code<400:

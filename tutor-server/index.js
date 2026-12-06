@@ -4,16 +4,21 @@ const campusUrl = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions';
 const providers = {
   ecnu: {model:'ecnu-max', key:'ECNU_API_KEY', url:campusUrl},
   ecnuplus: {model:'ecnu-plus', key:'ECNU_API_KEY', url:campusUrl},
-  gemini: {model:'gemini-4-hydrogen', key:'GEMINI_API_KEY'}
+  gemini: {model:'gemini-4-hydrogen', key:'GEMINI_API_KEY'},
+  geminiflash: {model:'gemini-3.8-flash', key:'GEMINI_API_KEY'}
 };
 function modelId(provider,env) {
-  return (provider==='gemini' && env.GEMINI_MODEL) || providers[provider].model;
+  return (provider==='gemini' && env.GEMINI_MODEL) || (provider==='geminiflash' && env.GEMINI_FLASH_MODEL) || providers[provider].model;
 }
-// Country codes from Google's Gemini API supported regions list, 2026-12-06.
-// Only use runtime-provided visitor geography. Browser settings are not location evidence.
-const googleRegions = new Set((
-  'AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BE BZ BJ BM BT BO BA BW BR IO BN BG BF BI CV KH CM CA BQ KY CF TD CL CX CC CO KM CK CR CI HR CW CZ CD DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF TF GA GM GE DE GH GI GR GL GD GU GT GG GN GW GY HT HM HN HU IS IN ID IQ IE IM IL IT JM JP JE JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NE NG NU NF MP MK NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA CY CG RO RW RE BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TK TO TT TN TM TC TV TR UG UA AE GB US UM UY VI UZ VU VA VE VN WF EH YE ZM ZW AX'
-).split(' '));
+const effort = {
+  'ecnu-max':['off','low','high','max'], 'ecnu-plus':['off','low','medium','xhigh'],
+  'gemini-4-hydrogen':['low','medium','high','xhigh'], 'gemini-3.8-flash':['low','medium','high']
+};
+const levelsFor=(provider,model)=>providers[provider].url ? effort[providers[provider].model] :
+  model==='gemini-4-hydrogen' || model==='gemini-3.8-flash' ? effort[model] : ['default'];
+const defaultLevel=levels=>levels.includes('off')?'off':levels.includes('medium')?'medium':'default';
+const budgets={off:8192,default:8192,low:16384,medium:16384,high:32768,xhigh:32768,max:32768};
+const answerLimit=64000;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
     'Access-Control-Allow-Origin':origin,'Vary':'Origin','X-Content-Type-Options':'nosniff'}
@@ -43,13 +48,17 @@ function valid(x) {
 }
 async function answer(x,env) {
   const prompt = '阅读位置：'+x.page+'\n引用的讲义材料：\n'+(x.quote||'无文字引用')+'\n\n学生的问题：'+x.question;
-  const signal = typeof AbortSignal!=='undefined' && typeof AbortSignal.timeout==='function' ? AbortSignal.timeout(60000) : undefined;
+  const signal = typeof AbortSignal!=='undefined' && typeof AbortSignal.timeout==='function' ? AbortSignal.timeout(180000) : undefined;
   let response;
   const provider=providers[x.provider], model=modelId(x.provider,env);
+  const levels=levelsFor(x.provider,model), level=x.thinkingLevel??defaultLevel(levels);
+  if(!levels.includes(level))return json({error:'这个模型不支持所选思考档位，请重新选择。'},400);
+  const budget=budgets[level];
   if (provider.url) {
     const content = x.image ? [{type:'text',text:prompt},{type:'image_url',image_url:{url:x.image}}] : prompt;
     const messages=[{role:'system',content:system},...x.history.map(m=>({role:m.role,content:m.text})),{role:'user',content}];
-    const body={model,max_tokens:1800,messages};
+    const body={model,max_tokens:budget,messages,thinking:{type:level==='off'?'disabled':'enabled'}};
+    if(level!=='off')body.reasoning_effort=level;
     response = await fetch(provider.url, {
       method:'POST',signal,redirect:'manual', headers:{'Content-Type':'application/json',Authorization:'Bearer '+env[provider.key]},
       body:JSON.stringify(body)
@@ -64,7 +73,8 @@ async function answer(x,env) {
     if (x.image) parts.push({inlineData:{mimeType:'image/jpeg',data:x.image.split(',')[1]}});
     const contents=hydrogen?[]:x.history.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
     contents.push({role:'user',parts});
-    const generationConfig=hydrogen?{maxOutputTokens:8192,thinkingConfig:{thinkingLevel:'MEDIUM'}}:{maxOutputTokens:1800};
+    const generationConfig={maxOutputTokens:budget};
+    if(level!=='default')generationConfig.thinkingConfig={thinkingLevel:level.toUpperCase()};
     response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
       method:'POST',signal,redirect:'manual',headers:{'Content-Type':'application/json','x-goog-api-key':env[provider.key]},
       body:JSON.stringify({systemInstruction:{parts:[{text:system}]},generationConfig,contents})
@@ -73,6 +83,7 @@ async function answer(x,env) {
   if (!response.ok) {
     console.warn('Tutor upstream HTTP',x.provider,response.status);
     if (response.status === 429) return json({error:'模型平台的额度或频率已达上限，请稍后重试。'},429);
+    if(!provider.url && [400,403,404].includes(response.status)) return json({error:'Google 拒绝了这次请求，请检查模型权限与服务地区。Google Gemini API 未向中国大陆开放。也可以选择华师大助教。'},502);
     if (response.status === 401 || response.status === 403) return json({error:'模型平台未授权这次调用，请检查接口权限或选择其他线路。'},502);
     return json({error:'模型平台未能处理请求，请稍后再试或选择另一位助教。'},502);
   }
@@ -80,11 +91,15 @@ async function answer(x,env) {
   try {data=await response.json();} catch {console.warn('Tutor upstream non-JSON',x.provider,response.status);return json({error:'模型平台没有返回可读取的答复。请稍后重试，或使用校园账号入口。'},502);}
   let result = provider.url ? data.choices?.[0]?.message?.content
     : data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('\n');
-  if(!provider.url && data.candidates?.[0]?.finishReason==='MAX_TOKENS'){
-    if(!result?.trim())return json({error:'本次回答达到输出上限。请指定想看的那一步，再问一次。'},502);
-    result=result.slice(0,19920)+'\n\n本次回答已达到输出上限。可以追问「请从最后一步继续」。';
+  let finish=provider.url?data.choices?.[0]?.finish_reason:data.candidates?.[0]?.finishReason;
+  let truncated=finish==='length'||finish==='MAX_TOKENS';
+  if(typeof result==='string' && result.length>answerLimit){
+    result=result.slice(0,answerLimit);finish='reader_limit';truncated=true;
   }
-  return typeof result === 'string' && result.trim() ? json({answer:result.slice(0,20000),model}) : json({error:'这次没有返回解答，可以换个问法。'},502);
+  const finishReason=['stop','STOP','length','MAX_TOKENS','reader_limit'].includes(finish)?finish:'other';
+  const meta={model,truncated,finishReason};
+  if(typeof result==='string' && result.trim())return json({...meta,answer:result});
+  return json({...meta,error:truncated?'这次输出额度已耗尽，模型未返回可显示的正文。请降低思考强度，或只问其中一步。':'这次没有返回可显示的解答，请缩小问题范围后重试。'},502);
 }
 const feedbackColumns = 'id, body, created_at AS createdAt';
 function positiveId(value) {
@@ -132,28 +147,26 @@ async function feedback(request, env) {
 }
 export default {async fetch(request,env) {
   const path = new URL(request.url).pathname;
-  const country=request.cf?.country;
-  const geminiRegion=!country || ['XX','T1'].includes(country) ? 'unknown'
-    : googleRegions.has(country) ? 'eligible-for-check' : 'unavailable';
-  const geminiRestricted=geminiRegion!=='eligible-for-check';
   if (request.headers.get('Origin') && request.headers.get('Origin')!==origin) return json({error:'请从力学讲义提问。'},403);
   if(request.method==='OPTIONS') return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600','Vary':'Origin'}});
   try {
     if (path === '/feedback' || path.startsWith('/feedback/')) return await feedback(request,env);
     if (request.method==='GET' && path==='/status') {
-      const available={}, models={};
+      const available={}, models={}, thinkingLevels={}, thinkingDefaults={};
       for(const [id,provider] of Object.entries(providers)){
-        available[id]=Boolean(env[provider.key]) && !(id==='gemini' && geminiRestricted);
+        available[id]=Boolean(env[provider.key]);
         models[id]=modelId(id,env);
+        thinkingLevels[id]=levelsFor(id,models[id]);
+        thinkingDefaults[id]=defaultLevel(thinkingLevels[id]);
       }
-      return json({providers:available,models,configured:{gemini:Boolean(env.GEMINI_API_KEY)},geminiRegion,geminiRestricted,unlimited:true,limit:null,remaining:null});
+      return json({providers:available,models,thinkingLevels,thinkingDefaults,configured:{gemini:Boolean(env.GEMINI_API_KEY),geminiflash:Boolean(env.GEMINI_API_KEY)},unlimited:true,limit:null,remaining:null});
     }
     if(path!=='/ask' || request.method!=='POST') return json({error:'力学讲义问答接口'},404);
     if(request.headers.get('Origin')!==origin || !request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'请从讲义页面提交问题。'},403);
     let input;
     try {input=await readBody(request);} catch {return json({error:'提问格式有误。'},400);}
     if(!valid(input)) return json({error:'问题或选区过长，请缩小选区后重试。'},400);
-    if(input.provider==='gemini' && geminiRestricted) return json({error:geminiRegion==='unknown'?'站内服务无法确认访问地区，Gemini 共享接口暂不可用。':'当前访问地区未开放 Gemini 站内答疑，可选择华师大助教。'},403);
+    if(!providers[input.provider].url && input.googleEligible!==true) return json({error:'请在讲义中阅读 Google 的适用条件，再选择 Gemini 提问。'},403);
     if(!env[providers[input.provider].key]) return json({error:'这位助教正在等待站长配置 API 密钥。'},503);
     return await answer(input,env);
   } catch(err) {

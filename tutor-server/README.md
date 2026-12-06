@@ -8,7 +8,7 @@
 
 将本目录的 index.js 作为 Cloudflare Workers 兼容的 ES module 入口。前端 tutor/assistant.js 中的 sharedApi 为问答接口地址。默认允许的网页来源是 https://zxztom.github.io。
 
-共享服务读取华师大的 ECNU_API_KEY 和 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。Google 共享线路还需要宿主提供可核验且符合 Google 要求的访问地区。网站不限制每天的提问次数，平台自身的配额和频率限制仍然适用。读者的其他接口配置在个人阅读器中。
+共享服务读取华师大的 ECNU_API_KEY 和 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。Google 提供 Gemini 3.8 Flash 和 Gemini 4 Hydrogen。页面提示 Google 的适用条件，服务端不读取读者地区。供应商仍可能根据服务地区、模型权限或配额拒绝调用。网站不限制每天的提问次数，平台自身的配额和频率限制仍然适用。读者的其他接口配置在个人阅读器中。
 
 ### 网站建议
 
