@@ -16,6 +16,6 @@
 
 ### 校园账号入口
 
-站内共享「提问」按读者选择的校园档位调用对应模型。开启思考时，界面的「中」「高」「超高」在 `ecnu-max` 上依次对应 `reasoning_effort` 的 `low`、`high`、`max`，在 `ecnu-plus` 上依次对应 `low`、`medium`、`xhigh`。[华东师大思考模式说明](https://developer.ecnu.edu.cn/vitepress/llm/thinking.html)
+站内发送问题会按读者选择的校园档位调用对应模型。开启思考时，界面的「中」「高」「超高」在 `ecnu-max` 上依次对应 `reasoning_effort` 的 `low`、`high`、`max`，在 `ecnu-plus` 上依次对应 `low`、`medium`、`xhigh`。[华东师大思考模式说明](https://developer.ecnu.edu.cn/vitepress/llm/thinking.html)
 
-「用校园账号提问」独立于共享后端。共享连接失败时读者可以重试，也可以通过这个入口进入 ChatECNU。「复制问题与引用」和「打开 ChatECNU 选档」供读者在学校网页自行选择档位，粘贴文字并发送。「按校园当前档位直接发送」通过学校的 `submit` URL 片段带入文字并自动开启对话。学校网页控制实际模型和档位，原图在校园对话中另附。[学校带参提问接口](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)
+「复制并去校园页」使用普通的 ChatECNU 首页链接，独立于共享后端。网页尝试将问题和文字引用写入剪贴板，浏览器拒绝复制时会显示可手动复制的文本。读者在学校网页粘贴、选档并发送，需要时另附原图。[学校带参提问接口](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)

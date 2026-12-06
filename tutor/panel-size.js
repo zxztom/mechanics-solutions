@@ -64,7 +64,8 @@
     const bottom=v?Math.max(0,window.innerHeight-v.offsetTop-v.height):0;
     const right=v?Math.max(0,document.documentElement.clientWidth-v.offsetLeft-v.width):0;
     panel.style.setProperty('--mt-fit-height',b.maxH+'px');panel.style.setProperty('--mt-fit-width',b.maxW+'px');
-    panel.style.setProperty('--mt-view-bottom',bottom+'px');panel.style.setProperty('--mt-view-right',right+'px');
+    const tutor=panel.parentElement;
+    tutor.style.setProperty('--mt-view-bottom',bottom+'px');tutor.style.setProperty('--mt-view-right',right+'px');
     if(width!==null && !narrow.matches)panel.style.setProperty('--mt-sized-width',clamp(width,b.minW,b.maxW)+'px');
     else panel.style.removeProperty('--mt-sized-width');
     if(height!==null)panel.style.setProperty('--mt-sized-height',clamp(height,b.minH,b.maxH)+'px');

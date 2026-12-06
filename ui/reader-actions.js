@@ -6,6 +6,6 @@ document.addEventListener('click', event => {
   const launcher = document.querySelector('#mechanics-tutor .mt-pet');
   if (launcher) {
     event.preventDefault();
-    launcher.click();
+    launcher.dispatchEvent(new Event('mechanicsopen'));
   }
 });
