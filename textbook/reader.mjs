@@ -6,6 +6,17 @@ const sheet = $('sheet'), transcript = $('transcript'), verified = $('verified')
 const previous = [$('previous'), $('previous-end')], next = [$('next'), $('next-end')];
 const measure = document.createElement('canvas').getContext('2d');
 const font = 'Arial, "Microsoft YaHei", sans-serif';
+const returnLink = $('return-to-lesson');
+const originCard = new URLSearchParams(location.search).get('from');
+if (originCard === 'learn' || originCard === 'review') {
+  returnLink.href = '../chapter-05/'+originCard+'.html';
+  returnLink.textContent = originCard==='learn'?'返回第五章学习讲义':'返回第五章复习版';
+} else if (/^(?:[1-9]-(?:intro|\d{1,3})|review-[1-9]-\d{1,2})$/.test(originCard||'')) {
+  returnLink.href = '../index.html#'+originCard;
+  const match = /^([1-9])-intro$/.exec(originCard);
+  returnLink.textContent = match ? '返回第 '+match[1]+' 章知识点' :
+    originCard.startsWith('review-')?'返回小节讲义':'返回习题 '+originCard;
+}
 let current = 0, version = 0, rows = null, scan = null;
 let mode = matchMedia('(max-width:580px)').matches ? 'text' : 'scan';
 try {

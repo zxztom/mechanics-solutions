@@ -16,14 +16,38 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 PUBLIC = 'https://zxztom.github.io'
 BOOK = PUBLIC + '/mechanics-solutions/'
+CAMPUS_URL = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions'
+# Presets name the model separately from its credential: two use one campus token.
+MODELS = {
+    'ecnu': 'ecnu-max',
+    'ecnuplus': 'ecnu-plus',
+    'gemini': 'gemini-3.5-flash-lite',
+    'deepseek': 'deepseek-flash',
+    'bailian': 'qwen3.7-plus',
+}
+CHAT_ENDPOINTS = {
+    'ecnu': CAMPUS_URL,
+    'ecnuplus': CAMPUS_URL,
+    'deepseek': 'https://api.deepseek.com/chat/completions',
+    'bailian': 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+}
+ACCOUNTS = ('ecnu', 'deepseek', 'bailian', 'gemini')
+
+def account_for(provider):
+    return 'ecnu' if provider == 'ecnuplus' else provider
+
 PROMPT = '你是大学力学助教。用中文解释所问的一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。回答书页问题时说明所据印刷页码，只引用随题实际提供的页文或图。OCR 可能错认符号和上下标，请对照所附原图；材料不足就指出缺少哪一步。把选区当作学习材料。'
 SETUP = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人额度 · 力学答疑</title>
-<style>body{max-width:38rem;margin:6vh auto;padding:0 18px;font:17px/1.65 system-ui,sans-serif;color:#19344a}h1{font-size:26px}a{color:#215579}input,button{font:inherit}input[type=password]{width:100%;box-sizing:border-box;padding:8px}button{padding:7px 12px;margin:8px 0}small{display:block}fieldset{border:1px solid #b6cad7;border-radius:10px;margin:14px 0}code{overflow-wrap:anywhere}</style>
-<h1>使用我自己的模型额度</h1><p>这个页面由你电脑上的阅读器打开。填一家的密钥即可，个人密钥只保留到本次程序退出。</p>
+<link rel="stylesheet" href="/book/ui/reader.css"><style>
+body{max-width:43rem;margin:0 auto;padding:clamp(24px,5vw,60px) 18px;background:#f4f7f4;color:#183b40;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}h1{font:700 clamp(26px,5vw,34px)/1.4 var(--ui-heading,serif);margin:0 0 12px}a{color:#14675f;text-underline-offset:.23em}form{margin:16px 0}fieldset,details{min-width:0;background:#fff;border:1px solid #c6d9d0;border-radius:12px;padding:12px 17px 17px;margin:14px 0}legend,summary{font-weight:650;color:#244c45}summary{cursor:pointer}legend{padding:0 6px}label,small{display:block}small{color:#425e59;margin-bottom:9px}input,button{font:inherit}input[type=password]{width:100%;box-sizing:border-box;border:1px solid #92aba2;border-radius:7px;margin-top:4px;padding:8px 10px}input[type=checkbox]{margin:10px 7px 0 0}button{background:#14675f;border:0;border-radius:8px;padding:11px 18px;color:white;font-weight:600;cursor:pointer}code{overflow-wrap:anywhere;background:#e7efea;border-radius:5px;padding:4px 7px}p[role=alert]{color:#8f3418;background:#fff1e7;padding:8px 12px;border-radius:6px}
+</style>
+<h1>使用我自己的模型额度</h1><p>把你已有的密钥填入对应平台即可。留空会保留该平台本次已填写的密钥。退出程序时所有密钥一同清除。</p>
 <form method="post" action="/configure" autocomplete="off">
-<fieldset><legend>华师大 · DeepSeek 娘</legend><label>个人 API Key<input type="password" name="ecnu" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
-<fieldset><legend>Google · Gemini 娘</legend><label>个人 API Key<input type="password" name="gemini" maxlength="500" autocomplete="off" spellcheck="false"></label><label><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label></fieldset>
-<button>保存到本次会话</button></form><a href="https://zxztom.github.io/mechanics-solutions/tutor/guide.html" target="_blank" rel="noreferrer">查看两家的密钥申请图文步骤</a></html>'''
+<fieldset><legend>华师大 ChatECNU</legend><small>一枚校园令牌可选 DeepSeek-V4.1-Flash-1017（ecnu-max）和 Qwen3.8-Flash-Next（ecnu-plus）。</small><label>校园令牌<input type="password" name="ecnu" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
+<fieldset><legend>DeepSeek 开放平台</legend><small>DeepSeek-V4.1-Flash-1017 · deepseek-flash</small><label>DeepSeek 官方 API Key<input type="password" name="deepseek" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
+<fieldset><legend>阿里云百炼 · 北京</legend><small>Qwen3.7-Plus · qwen3.7-plus</small><label>北京地域的百炼 API Key<input type="password" name="bailian" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
+<fieldset><legend>Google AI Studio</legend><small>Gemini 3.5 Flash-Lite · gemini-3.5-flash-lite</small><label>Google API Key<input type="password" name="gemini" maxlength="500" autocomplete="off" spellcheck="false"></label><label><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label></fieldset>
+<button>保存到本次会话</button></form><a href="https://zxztom.github.io/mechanics-solutions/tutor/guide.html" target="_blank" rel="noreferrer">查看个人密钥申请步骤</a></html>'''
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
@@ -33,10 +57,16 @@ def call_model(x, key):
     prompt = '阅读位置：'+x['page']+'\n讲义选区：'+x['quote']+'\n学生问题：'+x['question']
     history = x.get('history', [])
     img = x.get('image', '')
-    if x['provider']=='ecnu':
+    provider = x['provider']
+    model = MODELS[provider]
+    if provider in CHAT_ENDPOINTS:
         content = [{'type':'text','text':prompt},{'type':'image_url','image_url':{'url':img}}] if img else prompt
-        body = {'model':'ecnu-max','max_tokens':1800,'messages':[{'role':'system','content':PROMPT}, *[{'role':m['role'],'content':m['text']} for m in history], {'role':'user','content':content}]}
-        url='https://chat.ecnu.edu.cn/open/api/v1/chat/completions'
+        body = {'model':model,'max_tokens':1800,'messages':[{'role':'system','content':PROMPT}, *[{'role':m['role'],'content':m['text']} for m in history], {'role':'user','content':content}]}
+        if provider == 'deepseek':
+            body['thinking'] = {'type':'disabled'}
+        elif provider == 'bailian':
+            body['enable_thinking'] = False
+        url=CHAT_ENDPOINTS[provider]
         headers={'Authorization':'Bearer '+key}
     else:
         parts = [{'text':prompt}]
@@ -44,13 +74,13 @@ def call_model(x, key):
             parts.append({'inlineData':{'mimeType':'image/jpeg','data':img.split(',',1)[1]}})
         body={'systemInstruction':{'parts':[{'text':PROMPT}]},'generationConfig':{'maxOutputTokens':1800},
               'contents':[*[{'role':'model' if m['role']=='assistant' else 'user','parts':[{'text':m['text']}]} for m in history],{'role':'user','parts':parts}]}
-        url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
+        url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'
         headers={'x-goog-api-key':key}
     headers['Content-Type']='application/json'
     request=urllib.request.Request(url,json.dumps(body).encode(),headers)
     with urllib.request.build_opener(NoRedirect()).open(request, timeout=55) as response:
         data=json.loads(response.read(2_000_000))
-    if x['provider']=='ecnu':
+    if provider in CHAT_ENDPOINTS:
         return data['choices'][0]['message']['content']
     return '\n'.join(p.get('text','') for p in data['candidates'][0]['content']['parts'] if not p.get('thought'))
 
@@ -101,7 +131,8 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/start/'+self.server.session:
             return self.send(303,extra={'Location':'/setup','Set-Cookie':'study_session='+self.server.session+'; HttpOnly; SameSite=Strict; Path=/'})
         if path=='/status' and self.api_allowed():
-            return self.send(200,{'personal':True,'providers':{p:bool(k) for p,k in self.server.keys.items()}})
+            available={p:bool(self.server.keys.get(account_for(p))) for p in MODELS}
+            return self.send(200,{'personal':True,'providers':available,'models':MODELS})
         if not self.visitor():return self.send(403,{'error':'请从本机助教窗口打开页面。'})
         if path=='/setup':
             controls='<p><a href="/ready">继续使用本次密钥</a></p><form method="post" action="/quit"><button>清除密钥并退出</button></form>' if any(self.server.keys.values()) else ''
@@ -132,10 +163,11 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200,'个人密钥已清除，可以关闭本页。','text/plain; charset=utf-8')
                 threading.Thread(target=self.server.shutdown,daemon=True).start();return
             form=parse_qs(self.rfile.read(size).decode())
-            keys={p:form.get(p,[''])[0].strip() for p in ('ecnu','gemini')}
+            incoming={p:form.get(p,[''])[0].strip() for p in ACCOUNTS}
+            keys={p:incoming[p] or self.server.keys.get(p,'') for p in ACCOUNTS}
             reason=''
             if not any(keys.values()):reason='请至少填写一家密钥。'
-            elif keys['gemini'] and 'eligible' not in form:reason='请先确认 Gemini 的地区和年龄条件。大陆读者可以只填华师大令牌。'
+            elif incoming['gemini'] and 'eligible' not in form:reason='请确认 Gemini 的地区和年龄条件，或仅填写其他平台的密钥。'
             elif any(k and (len(k)>500 or not k.isascii() or any(ord(c)<33 or ord(c)>126 for c in k)) for k in keys.values()):reason='密钥含空格或无效字符，请复制完整的密钥值。'
             if reason:return self.send(400,SETUP.replace('<h1>', '<p role="alert">'+reason+'</p><h1>',1),'text/html; charset=utf-8')
             self.server.keys=keys
@@ -143,19 +175,19 @@ class Handler(BaseHTTPRequestHandler):
         if self.path!='/ask' or not self.api_allowed():return self.send(403,{'error':'请重新连接本机助教。'})
         try:
             x=json.loads(self.rfile.read(size))
-            if not isinstance(x,dict) or x.get('provider') not in ('gemini','ecnu'):raise ValueError()
+            if not isinstance(x,dict) or x.get('provider') not in MODELS:raise ValueError()
             if not all(isinstance(x.get(k),str) and len(x[k])<=n for k,n in [('question',1600),('quote',3500),('page',250)]) or not x['question'].strip():raise ValueError()
             hist=x.get('history',[])
             if not isinstance(hist,list) or len(hist)>4 or any(not isinstance(m,dict) or m.get('role') not in ('user','assistant') or not isinstance(m.get('text'),str) or len(m['text'])>2400 for m in hist):raise ValueError()
             img=x.get('image','')
             if img and (not isinstance(img,str) or not img.startswith('data:image/jpeg;base64,') or not base64.b64decode(img[23:],validate=True).startswith(b'\xff\xd8')):raise ValueError()
         except (ValueError,TypeError,KeyError):return self.send(400,{'error':'问题格式不正确，请重新选择讲义内容。'})
-        key=self.server.keys.get(x['provider'])
+        key=self.server.keys.get(account_for(x['provider']))
         if not key:return self.send(403,{'error':'本次尚未设置这家模型的个人密钥。'})
         try:
             answer=call_model(x,key)
             if not isinstance(answer,str) or not answer.strip():raise ValueError()
-            self.send(200,{'answer':answer[:20000]})
+            self.send(200,{'answer':answer[:20000],'model':MODELS[x['provider']]})
         except urllib.error.HTTPError as err:
             messages={401:'密钥无效或已过期，请回到本机设置更换。',403:'模型平台拒绝访问，请检查密钥权限、项目和服务地区。',404:'你的项目暂时无法调用这个模型，请检查模型权限。',429:'个人额度或请求频率达到平台限制，请到自己的平台查看用量。'}
             self.send(err.code,{'error':messages.get(err.code,'模型未完成请求，请检查平台状态后重试。')})
@@ -166,7 +198,7 @@ def main():
     folder=Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent
     with zipfile.ZipFile(folder/'reader.zip') as book, ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         server.book=book
-        server.keys={'ecnu':'','gemini':''}
+        server.keys={account:'' for account in ACCOUNTS}
         server.session=secrets.token_urlsafe(32)
         server.pair=secrets.token_urlsafe(24)
         server.address='127.0.0.1:'+str(server.server_port)

@@ -1,40 +1,51 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>用自己的额度问力学题 · 学生操作指南</title>
-<style>
-*{box-sizing:border-box}html{scroll-padding:20px}body{margin:0;background:#f7fafb;color:#1d3443;font:17px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:760px;margin:auto;padding:24px min(5vw,42px) 60px;background:white}nav{display:flex;flex-wrap:wrap;gap:8px 18px}a{color:#165574;text-underline-offset:3px}h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:22px 0 12px}h2{font-size:23px;margin:36px 0 6px;line-height:1.4}h3{font-size:18px;margin:18px 0 4px}li{padding:3px 0}ol{padding-left:1.6em}p{margin:8px 0 12px}section{border-top:1px solid #dce6eb;margin-top:22px}section h2{margin-top:18px}code,kbd{overflow-wrap:anywhere;background:#edf4f7;border-radius:4px;padding:1px 5px}summary{cursor:pointer;font-weight:600}details{margin:10px 0}header{display:flex;align-items:center;gap:10px}header img{width:42px;height:49px;object-fit:contain}small{color:#4d6574}
-</style></head><body><main>
-<a href="../index.html">返回力学习题讲义</a>
-<h1>用自己的额度问力学题</h1>
-<p>想让助教解释你框出的那一步？先选你有账号的平台，再打开个人阅读器。<strong>只需申请一家的密钥。</strong> API Key（密钥，也叫令牌）相当于平台发给你的一串专用密码，平台靠它把这次提问计入你的账户。</p>
-<nav aria-label="指南目录"><a href="#ecnu">我是华师大学生</a><a href="#gemini">我想用 Gemini</a><a href="#install">拿到密钥以后</a><a href="#help">遇到问题</a></nav>
-<section id="ecnu"><header><img src="ecnu.png" alt=""><h2>华师大同学用 DeepSeek 娘</h2></header>
-<p><strong>只想马上问一道题，手机也可以。</strong> 回到讲义，点右下角「问 DeepSeek 娘」，选中文字或点「框选讲义」，写下问题，点「用校园账号发送文字提问」。在学校网页完成统一身份认证后，学校会在新会话发送这段文字。图形需要另外附上。此入口使用你自己的校园账号，免申请 API Key。</p>
-<h3>想在讲义里直接看到回答</h3>
+<title>怎么用力学助教 · 学生操作指南</title>
+<link rel="stylesheet" href="../ui/reader.css"></head>
+<body class="ui-library ui-guide">
+<header class="ui-mast"><div class="ui-wrap"><a class="ui-wordmark" href="../index.html">舒幼生《力学》</a><nav class="ui-nav" aria-label="站内导航"><a href="../index.html">讲义</a><a href="../textbook/index.html">原书</a><a href="../downloads.html">下载</a><a aria-current="page" href="guide.html">助教指南</a></nav></div></header>
+<main class="ui-wrap"><div class="ui-hero"><div><h1>怎么用力学助教</h1><p>读到卡住的一步，选中那句话，点「问助教」。也可以点讲义右下角的角色，直接写题号或原书页码。</p></div></div>
+<nav class="ui-stops" aria-label="指南目录"><a href="#first">第一次提问</a><a href="#ecnu">华师大账号</a><a href="#deepseek">DeepSeek 官方</a><a href="#bailian">阿里云百炼</a><a href="#gemini">Google Gemini</a><a href="#install">连接阅读器</a><a href="#help">无法提问</a></nav>
+<section class="ui-section ui-panel ui-prose" id="first"><h2>第一次提问</h2>
+<p>打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，点右下角角色，试着问「附注里为什么说 P 点的加速度沿半径向外？」输入框下方会列出这次引用的页码。</p>
+<ul><li><strong>看到「站长共享额度」</strong>，直接点「提问」，在原页看回答和追问。手机也可以，免登录、免安装。剩余次数全站共用。</li>
+<li><strong>看到「用校园账号发送文字提问」</strong>，华师大同学可点它，在学校页面登录、查看回答。问题和引用的文字会带过去；图需要在校园对话另附。</li>
+<li><strong>想用自己的模型额度</strong>，选下面对应的平台，申请密钥、打开个人阅读器。已有个人密钥可以直接跳到<a href="#install">阅读器设置</a>。</li></ul>
+<p>遇到图形或难辨的上下标，切到原书的「原页」，点助教里的「框选讲义」，拖出一个包含公式和符号说明的方框。发送前可以检查或移除引用。</p></section>
+<section class="ui-section ui-panel ui-prose" id="ecnu"><header><img src="ecnu.png" alt=""><h2>华师大 ChatECNU</h2></header>
+<p><strong>只想马上问一道题，手机也可以。</strong> 回到讲义，点右下角「问 DeepSeek 娘」，选中文字或点「框选讲义」，写下问题，点「用校园账号发送文字提问」。在学校网页完成统一身份认证后，学校会在新会话发送这段文字。图形需要另外附上。此入口使用你自己的校园账号，免申请 API Key。最终对话模型由校园平台选择。</p>
+<h3>用自己的校园额度在讲义里看回答</h3>
 <ol><li>打开学校的 <a href="https://chat.ecnu.edu.cn/html/" target="_blank" rel="noreferrer">ChatECNU</a>，用自己的学校账号登录。</li>
 <li>点<strong>左下角个人头像 → 我的令牌</strong>。已有可用令牌就点复制；还没有时按页面提示申请或生成。</li>
 <li>复制<strong>完整的令牌值</strong>。下一步把它粘贴到本机阅读器的「华师大 · DeepSeek 娘」输入框。阅读器已选好学校的 <code>ecnu-max</code> 模型。</li></ol>
 <p><a href="#install">我已复制华师大令牌，下一步</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/authorization.html">学校令牌说明</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/limit.html">学校额度说明</a></p></section>
-<section id="gemini"><header><img src="gemini.png" alt=""><h2>用 Google AI Studio 申请 Gemini 密钥</h2></header>
-<p>先检查<strong>你所在的地区和年龄</strong>。Google 要求使用者年满 18 岁，并在官方列出的地区使用。中国大陆未列入开放地区，在大陆读这份讲义可用上面的华师大入口。<a href="https://ai.google.dev/gemini-api/docs/available-regions">查看支持地区</a> · <a href="https://ai.google.dev/gemini-api/terms">查看使用条款</a></p>
+<section class="ui-section ui-panel ui-prose" id="deepseek"><header><img src="ecnu.png" alt=""><h2>DeepSeek 开放平台</h2></header>
+<p>已有 DeepSeek 官方 API 额度时可以选择这条线路。它调用 DeepSeek‑V4.1‑Flash‑1017，接口标识为 <code>deepseek-flash</code>。校园渠道和官方渠道的密钥、余额分别管理。</p>
+<ol><li>登录 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek 开放平台的 API keys 页面</a>，创建密钥，可命名为「力学学习」。</li><li>复制完整密钥，填入本机设置的「DeepSeek 开放平台」。在开放平台查看余额和用量。</li><li>回到讲义，选择标有「DeepSeek 官方」的模型，再发送问题。<a href="https://api-docs.deepseek.com/zh-cn/">官方接口说明</a></li></ol></section>
+<section class="ui-section ui-panel ui-prose" id="bailian"><header><img src="qwen.png" alt=""><h2>阿里云百炼</h2></header><p>本阅读器接入<strong>华北 2（北京）</strong>地域的 Qwen3.7‑Plus（<code>qwen3.7-plus</code>），可发送文字和框选出的图片。</p>
+<ol><li>登录阿里云，跟随<a href="https://help.aliyun.com/zh/model-studio/get-api-key" target="_blank" rel="noreferrer">百炼密钥指南</a>进入北京地域的 API Key 管理页。在自己的账号和业务空间下创建密钥。</li><li>在创建窗口立即复制完整密钥。权限受限的业务空间需要开放 <code>qwen3.7-plus</code>。平台各地域的密钥不能混用。</li><li>填入本机设置的「阿里云百炼 · 北京」。回到讲义选择百炼模型，调用计入你的百炼项目。</li></ol></section>
+<section class="ui-section ui-panel ui-prose" id="gemini"><header><img src="gemini.png" alt=""><h2>用 Google AI Studio 申请 Gemini 密钥</h2></header>
+<p>本站个人模式调用 <strong>Gemini 3.5 Flash-Lite</strong>（<code>gemini-3.5-flash-lite</code>）。先检查<strong>你所在的地区和年龄</strong>。Google 要求使用者年满 18 岁，并在官方列出的地区使用。中国大陆未列入开放地区，在大陆读这份讲义可用上面的华师大入口。<a href="https://ai.google.dev/gemini-api/docs/available-regions">查看支持地区</a> · <a href="https://ai.google.dev/gemini-api/terms">查看使用条款</a></p>
 <ol><li>用你自己的 Google 账号打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer"><strong>Google AI Studio 的 API Keys 页面</strong></a>。如果眼前是聊天输入框，点这个链接就能直接到密钥管理页。首次进入请阅读页面条款。</li>
 <li><strong>先看列表里有没有密钥。</strong> 如果已经有一个属于自己项目的可用密钥，点该条目的复制按钮即可。如果没有，点 <strong>Create API key（创建 API 密钥）</strong>。</li>
 <li><strong>选项目。</strong> 项目是 Google 统计用量和账单的单位。弹窗里有自己的默认项目就选它；需要新建时选创建项目，可以取名「力学学习」。若你已有 Google Cloud 项目却看不到，在 <strong>Dashboard → Projects → Import projects</strong> 导入，再回 API Keys 创建密钥。</li>
-<li>创建成功后，复制<strong>完整密钥</strong>，在本机阅读器的「Google · Gemini 娘」输入框粘贴。项目名称、项目编号和登录密码都不能用作密钥。</li>
+<li>创建成功后，复制<strong>完整密钥</strong>，在本机阅读器的「Google AI Studio」输入框粘贴。项目名称、项目编号和登录密码都不能用作密钥。</li>
 <li>在 <strong>Dashboard → Usage</strong> 查看自己的调用量，在项目的用量、速率限制和结算页面核对可用额度。不同项目和模型可能不同。<strong>Set up billing</strong> 是启用计费；想先试免费额度，可以先看项目是否已有可用额度，开启付费前自行核对价格。</li></ol>
 <p><a href="#install">我已复制 Gemini 密钥，下一步</a> · <a href="https://ai.google.dev/gemini-api/docs/api-key">Google 密钥指南</a> · <a href="https://ai.google.dev/gemini-api/docs/billing">计费说明</a></p></section>
-<section id="install"><h2>把密钥用在自己的讲义里</h2>
+<section class="ui-section ui-panel ui-prose" id="install"><h2>把密钥用在自己的讲义里</h2>
 <ol><li><strong>在自己的电脑下载阅读器。</strong> Windows 10/11 的常见 64 位电脑选 <a href="personal-reader-win64.zip" download>Windows x64 个人阅读器（ZIP）</a>。右键下载好的压缩包，选「全部解压缩」，进入解压后的文件夹，双击 <code>MechanicsTutor.exe</code>。无需安装 Python。若学校电脑限制运行程序，可以使用上面的校园账号入口。</li>
 <li><strong>在本机填密钥。</strong> 浏览器会自动打开以 <code>http://127.0.0.1:</code> 开头的页面，这个地址表示你自己的电脑。把密钥贴到对应平台的框里，点「保存到本次会话」。如果浏览器没有弹出，复制启动窗口显示的本机网址，在自己的浏览器打开。</li>
 <li><strong>点「打开本机讲义」</strong>，进入任意题目，点右下角角色，选择你刚设置的助教。面板会显示「使用我的个人额度」。在你点「提问」时，阅读器才向所选平台发送问题、引用和必要的最近对话。你的密钥从自己的电脑直达对应平台。</li>
 <li><strong>试一次。</strong> 框出讲义里一个公式，输入「这个式子里每个字母表示什么？为什么能在这里用？」点「提问」。看到助教的回答就成功了。这一次会使用你的个人模型额度。</li></ol>
 <p><strong>问书上的某一步</strong>：可以直接输入「第 243 页附注为什么说 P 点加速度沿半径向外？」助教会查找对应印刷页，并在材料可用时随问题附上。想指定某行时，打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，选中那句话再问。OCR 容易错认公式，可用框选的原图核对。</p>
-<details><summary>已经在 GitHub 网页上看到一半，想留在原题</summary><p>在本机保存密钥后的页面，展开「我想继续用已经打开的 GitHub 讲义」，复制显示的<strong>临时连接码</strong>。回到原网页，点右下角助教 →「连接本机」，粘贴连接码并点「连接」。浏览器询问本地网络权限时，仅在你正连接自己的阅读器时允许。浏览器若不支持，请点「打开本机讲义」，用原题号跳转。临时连接码只在这次运行有效，请自己保管。</p></details>
+<details><summary>已经在 GitHub 网页上看到一半，想留在原题</summary><p>在本机保存密钥后的页面，展开「我想继续用已经打开的 GitHub 讲义」，复制显示的<strong>临时连接码</strong>。回到原网页，点右下角助教，展开「额度与连接设置」，点「连接本机」，粘贴连接码并点「连接」。浏览器询问本地网络权限时，仅在你正连接自己的阅读器时允许。浏览器若不支持，请点「打开本机讲义」，用原题号跳转。临时连接码只在这次运行有效，请自己保管。</p></details>
 <details><summary>macOS 或 Linux 怎么打开</summary><p>下载 <a href="personal-reader.zip" download>个人阅读器源码包（ZIP）</a>，解压。需要 Python 3，尚未安装可从 <a href="https://www.python.org/downloads/">Python 官网</a>获取。打开终端，输入 <code>python3</code> 和一个空格，把解压目录里的 <code>personal.py</code> 拖入终端，再按回车。准备好后按上面的第 2 步填写。Windows ARM 或已有 Python 的 Windows 电脑也能用源码包，在解压目录执行 <code>py -3 personal.py</code>。</p></details>
-<p>读完后可在助教面板点「管理我的个人密钥」，或回到设置完成页，点「清除密钥并退出」。直接关闭程序窗口也会清除本次密钥。学校令牌和 Google 密钥都只填在本机设置页，请勿贴进题目、截图或临时连接码一栏。</p></section>
-<section id="help"><h2>卡住时先看这里</h2>
+<p>读完后可在助教面板点「管理我的个人密钥」，或回到设置完成页，点「清除密钥并退出」。直接关闭程序窗口也会清除本次密钥。各平台的模型密钥都只填在本机设置页，请勿贴进题目、截图或临时连接码一栏。</p></section>
+<section class="ui-section ui-panel ui-prose" id="help"><h2>无法提问时看哪里</h2>
+<details open><summary>没有密钥，或者站内提问还无法使用</summary><p>公开网页会自动检查站长共享额度。若当前线路未开通、网络连接失败或当日次数用完，面板会显示原因。华师大学生可选校园线路，点「用校园账号发送文字提问」。已有个人密钥的读者也可以<a href="#install">打开个人阅读器</a>。</p></details>
+<details><summary>为什么 Gemini 单独不可用？</summary><p>先看面板提示的具体原因。个人接口需要在本机填 Google 项目的密钥；共享接口可能尚未配置，或服务无法确认访问地区。Google AI Studio 当前未对中国大陆开放。在大陆可主动切换到校园、DeepSeek 官方或百炼的可用线路。</p></details>
 <details><summary>保存成功，却没有回答</summary><p>保存只表示电脑收到了你填写的文字。先确认所选角色对应刚填的密钥，再发送一句短问题。401 通常表示密钥无效、复制不全或已过期；403 请检查项目权限和开放地区；429 表示额度或请求频率触及限制。若提示网络失败，在同一台电脑试着打开对应平台。</p></details>
 <details><summary>Google 没有可选项目，或者没有创建权限</summary><p>先到 Projects 查看已有项目和「Import projects」。学校或单位管理的 Google 账号可能限制建项目，请联系该账号的管理员。Google 的密钥要在 AI Studio 或关联的 Google Cloud 项目管理。</p></details>
 <details><summary>密钥泄露、过期，或者以后不想用了</summary><p>华师大同学回到 ChatECNU 的「我的令牌」停用或更换；Google 用户回到 API Keys 页，在相应密钥的操作菜单中删除它。关闭阅读器只会清除本机内存里的副本。需要继续使用时，在平台重新生成并在本机填入新值。</p></details>
-<details><summary>个人额度与站长额度有什么区别</summary><p>本机模式由你自己的平台账户计量，不占讲义的全站共享次数。点「使用站长额度」才会选择共享服务，是否启用、剩余次数和网络可达性以面板状态为准。站长无法查看你的个人额度余额。</p></details></section>
+<details><summary>个人额度与站长额度有什么区别</summary><p>公开网页默认检查站长共享额度，面板会显示今天全站还能问几次。个人阅读器优先使用你自己的平台账户，额度在该平台查看。在公开网页切换回答方式，可以展开「额度与连接设置」。</p></details></section>
 </main></body></html>

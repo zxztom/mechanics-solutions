@@ -1,52 +1,77 @@
-#mechanics-tutor {--ink:#19344a;--blue:#215579;--pale:#edf5fa;color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+#mechanics-tutor {
+  --mt-ink:#183b40; --mt-accent:#14675f; --mt-line:#cadbd5; --mt-pale:#f3f7f5; --mt-muted:#49655e;
+  color:var(--mt-ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+}
 #mechanics-tutor *,#mechanics-tutor *::before {box-sizing:border-box}
 #mechanics-tutor [hidden] {display:none!important}
-#mechanics-tutor button,#mechanics-tutor textarea {font:inherit}
-#mechanics-tutor button {appearance:none;cursor:pointer;color:var(--blue);background:white;border:1px solid #b6cad7;border-radius:9px;padding:5px 10px;min-width:0;line-height:1.4}
-#mechanics-tutor button:focus-visible,#mechanics-tutor a:focus-visible,#mechanics-tutor textarea:focus-visible {outline:3px solid #4d97c4;outline-offset:2px}
-#mechanics-tutor button:disabled {opacity:.62;cursor:default}
-#mechanics-tutor button.mt-pet {position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5000;background:transparent;border:0;padding:0;display:grid;justify-items:center;gap:0;color:var(--ink);box-shadow:none;max-width:102px}
-#mechanics-tutor .mt-pet img {display:block;width:auto;height:76px;object-fit:contain;filter:drop-shadow(0 3px 4px #253e4933);transform-origin:bottom;transition:transform .18s}
+#mechanics-tutor :is(button,textarea,select,input) {font:inherit}
+#mechanics-tutor button,#mechanics-tutor a {letter-spacing:normal}
+#mechanics-tutor button {appearance:none;min-width:0;border:1px solid var(--mt-line);border-radius:9px;padding:6px 10px;background:white;color:var(--mt-accent);cursor:pointer;line-height:1.4}
+#mechanics-tutor a {color:var(--mt-accent);text-decoration:none}
+#mechanics-tutor :is(a,button,select,input,textarea):focus-visible {outline:3px solid #4a9b89;outline-offset:2px}
+#mechanics-tutor button:disabled {opacity:.68;cursor:default}
+#mechanics-tutor button.mt-pet {position:fixed;z-index:5000;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:grid;justify-items:center;max-width:112px;gap:0;padding:0;border:0;background:transparent;box-shadow:none}
+#mechanics-tutor .mt-pet img {display:block;height:76px;width:auto;object-fit:contain;filter:drop-shadow(0 3px 4px #183b4033);transform-origin:bottom;transition:transform .18s}
 #mechanics-tutor .mt-pet:hover img {transform:rotate(-5deg) translateY(-3px)}
-#mechanics-tutor .mt-pet span {background:#fff;border:1px solid #c7d8e2;border-radius:20px;padding:3px 8px;font-size:12px;font-weight:650;box-shadow:0 2px 6px #1e455522}
-#mechanics-tutor button.mt-pick {position:fixed;z-index:5001;font-size:14px;background:var(--blue);color:white;border:0;box-shadow:0 4px 14px #17384833}
-#mt-panel {position:fixed;z-index:5002;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(385px,calc(100vw - 24px));max-height:min(77vh,740px);max-height:min(77dvh,740px);border:1px solid #b8cedb;border-radius:15px;background:white;box-shadow:0 10px 40px #16334933;text-align:left;overflow:hidden;padding:0;margin:0}
-#mechanics-tutor .mt-head {display:flex;position:static;align-items:center;gap:10px;padding:10px 14px;background:#f0f6fa;color:var(--ink);border:0;box-shadow:none}
-#mechanics-tutor .mt-head img {height:46px;width:42px;object-fit:contain}
+#mechanics-tutor .mt-pet span {border:1px solid var(--mt-line);border-radius:20px;padding:4px 10px;background:white;box-shadow:0 2px 8px #183b401f;font-size:13px;font-weight:650;color:var(--mt-ink)}
+#mechanics-tutor button.mt-pick {position:fixed;z-index:5001;padding:6px 12px;border:0;background:var(--mt-accent);color:white;box-shadow:0 4px 14px #183b4033;font-size:14px}
+#mt-panel {position:fixed;z-index:5002;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(440px,calc(100vw - 28px));max-height:min(85vh,790px);max-height:min(85dvh,790px);overflow:hidden;margin:0;padding:0;border:1px solid var(--mt-line);border-radius:17px;background:white;box-shadow:0 10px 42px #183b402b;text-align:left}
+#mechanics-tutor .mt-head {position:static;display:flex;flex:none;align-items:center;gap:10px;width:auto;height:auto;margin:0;padding:10px 16px;border:0;border-bottom:1px solid var(--mt-line);border-radius:0;background:var(--mt-pale);color:var(--mt-ink);box-shadow:none}
+#mechanics-tutor .mt-head img {height:45px;width:40px;object-fit:contain}
 #mechanics-tutor .mt-head strong,#mechanics-tutor .mt-head small {display:block}
-#mechanics-tutor .mt-head small,#mechanics-tutor .mt-privacy,#mechanics-tutor footer {font-size:12px;line-height:1.4;color:#536979}
-#mechanics-tutor .mt-close {margin-left:auto;border:0;background:transparent;font-size:23px}
-#mechanics-tutor .mt-tabs {display:flex;gap:6px;margin:10px 14px 6px}
-#mechanics-tutor .mt-tabs button {font-size:14px;flex:1}
-#mechanics-tutor .mt-tabs [aria-pressed=true] {background:var(--blue);color:white;border-color:var(--blue)}
-#mechanics-tutor .mt-scroll {overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 14px}
-#mechanics-tutor .mt-account {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0;font-size:13px}
-#mechanics-tutor .mt-account button {border:0;padding:2px 0;border-radius:0;text-decoration:underline}
-#mechanics-tutor .mt-pair {padding:8px;background:var(--pale);font-size:14px}
-#mechanics-tutor .mt-pair input {max-width:100%;display:block;margin:4px 0;font:inherit}
-#mechanics-tutor .mt-thread>div {white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:15px}
-#mechanics-tutor .mt-user {background:var(--pale);padding:7px 10px;border-radius:10px}
+#mechanics-tutor .mt-head strong {font-size:19px;line-height:1.3}
+#mechanics-tutor .mt-head small,#mechanics-tutor .mt-model-id,#mechanics-tutor .mt-privacy,#mechanics-tutor footer {font-size:12px;line-height:1.45;color:var(--mt-muted)}
+#mechanics-tutor .mt-help {margin-left:auto;padding:5px 9px;font-size:13px}
+#mechanics-tutor .mt-close {border:0;padding:0 6px;background:transparent;font-size:25px}
+#mechanics-tutor .mt-scroll {position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px}
+#mechanics-tutor .mt-config {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:4px 10px;padding:12px 0 9px}
+#mechanics-tutor .mt-config>label {font-size:13px;font-weight:650;color:var(--mt-muted)}
+#mechanics-tutor .mt-model {min-width:0;width:100%;padding:6px 7px;border:1px solid var(--mt-line);border-radius:8px;background:#fff;color:var(--mt-ink);font-size:14px;cursor:pointer}
+#mechanics-tutor .mt-model-id {grid-column:2;overflow-wrap:anywhere}
+#mechanics-tutor .mt-intro,#mechanics-tutor .mt-account-options {grid-column:1/-1}
+#mechanics-tutor .mt-intro {margin:3px 0;color:var(--mt-muted);font-size:13px;line-height:1.5}
+#mechanics-tutor .mt-account-options {margin:0;padding:0;border:0;background:transparent}
+#mechanics-tutor .mt-account-options summary {display:list-item;width:fit-content;cursor:pointer;color:var(--mt-accent);font-size:13px;font-weight:600;list-style-position:inside}
+#mechanics-tutor .mt-account-options summary:focus-visible {outline:3px solid #4a9b89;outline-offset:2px}
+#mechanics-tutor .mt-account {display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-top:4px}
+#mechanics-tutor .mt-account :is(a,button),#mechanics-tutor .mt-tools button,#mechanics-tutor .mt-context button {border:0;border-radius:6px;padding:4px 8px;background:var(--mt-pale);color:var(--mt-accent);font-size:13px;line-height:1.5}
+#mechanics-tutor .mt-account :is(a,button):hover,#mechanics-tutor .mt-tools button:hover,#mechanics-tutor .mt-help:hover {background:#e3eee9}
+#mechanics-tutor .mt-pair {display:flex;flex-wrap:wrap;align-items:end;gap:6px 8px;margin-top:3px;padding:9px;border-radius:8px;background:var(--mt-pale);font-size:14px}
+#mechanics-tutor .mt-pair label {flex:1;min-width:100px}
+#mechanics-tutor .mt-pair input {display:block;width:100%;margin-top:3px;padding:5px 7px;border:1px solid var(--mt-line);border-radius:5px;background:white;color:var(--mt-ink)}
+#mechanics-tutor .mt-pair small {flex-basis:100%;font-size:13px;color:var(--mt-muted)}
+#mechanics-tutor .mt-help-content {margin:0 0 8px;padding:8px 12px;border:1px solid var(--mt-line);border-radius:9px;background:var(--mt-pale)}
+#mechanics-tutor .mt-help-content dl {margin:0}
+#mechanics-tutor .mt-help-content dt {margin:6px 0 0;font-size:14px;font-weight:700}
+#mechanics-tutor .mt-help-content dd {margin:1px 0 6px;font-size:14px;line-height:1.6}
+#mechanics-tutor .mt-thread>div {margin:7px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#mechanics-tutor .mt-user {padding:7px 10px;border-radius:9px;background:var(--mt-pale)}
+#mechanics-tutor .mt-answer-model {display:block;margin:9px 0 -4px;font-size:12px;color:var(--mt-muted)}
 #mechanics-tutor .mt-assistant .katex-display {max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:normal}
-#mechanics-tutor .mt-context {border-left:3px solid #6d9dbb;padding:5px 9px;background:#f4f8fb;margin:8px 0}
-#mechanics-tutor .mt-context>div,#mechanics-tutor .mt-tools,#mechanics-tutor .mt-foot,#mechanics-tutor .mt-fallback {display:flex;align-items:center;gap:8px}
-#mechanics-tutor .mt-context strong {font-size:13px}
-#mechanics-tutor .mt-context p {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:7em;overflow-y:auto;margin:4px 0;color:var(--ink)}
-#mechanics-tutor .mt-context img {max-height:90px;max-width:100%}
+#mechanics-tutor .mt-context {margin:7px 0 12px;padding:6px 10px;border-left:3px solid #69a393;border-radius:0 7px 7px 0;background:var(--mt-pale)}
+#mechanics-tutor .mt-context>div,#mechanics-tutor .mt-tools,#mechanics-tutor .mt-foot {display:flex;align-items:center;gap:7px}
+#mechanics-tutor .mt-context strong {font-size:14px}
+#mechanics-tutor .mt-context p {max-height:7em;overflow:auto;margin:4px 0;color:var(--mt-ink);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#mechanics-tutor .mt-context img {max-height:96px;max-width:100%}
 #mechanics-tutor .mt-remove,#mechanics-tutor .mt-reset {margin-left:auto}
-#mechanics-tutor .mt-tools button,#mechanics-tutor .mt-remove,#mechanics-tutor .mt-fallback button {border:0;background:transparent;font-size:13px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
-#mechanics-tutor form {background:white;display:block;margin:0;padding:4px 14px 9px}
-#mechanics-tutor textarea {display:block;resize:vertical;min-height:49px;max-height:120px;width:100%;margin:5px 0;border:1px solid #9eb8c9;border-radius:8px;padding:7px;color:var(--ink);background:#fff}
-#mechanics-tutor .mt-status {font-size:13px;color:#4a6171;margin:4px 0;line-height:1.5}
-#mechanics-tutor .mt-book,#mechanics-tutor .mt-cited {display:block;font-size:13px;line-height:1.5;color:#425d70}
-#mechanics-tutor .mt-book a,#mechanics-tutor .mt-cited a {margin-left:3px}
-#mechanics-tutor .mt-foot {justify-content:space-between}
-#mechanics-tutor .mt-send {flex:none;color:white;background:var(--blue);border:0;padding:7px 16px}
-#mechanics-tutor .mt-fallback {justify-content:space-between;flex-wrap:wrap;margin-top:5px;font-size:13px}
-#mechanics-tutor footer {display:block;text-align:right;background:white;border:0;padding:0 14px 7px;margin:0}
-#mechanics-tutor a {color:var(--blue);text-decoration:underline}
-#mechanics-tutor .mt-layer {position:fixed;inset:0;background:#4682aa0a;cursor:crosshair;touch-action:none;user-select:none;z-index:5010}
-#mechanics-tutor .mt-cancel {position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--blue);color:white}
-#mechanics-tutor .mt-rect {position:absolute;border:2px solid var(--blue);background:#78b2dd33;pointer-events:none}
-@media(max-width:600px){#mechanics-tutor .mt-pet img{height:52px}#mechanics-tutor .mt-pet span{font-size:11px}#mt-panel{right:6px;bottom:max(6px,env(safe-area-inset-bottom));width:calc(100vw - 12px);max-height:89dvh}}
+#mechanics-tutor form {display:block;flex:none;margin:0;padding:9px 16px 7px;border-top:1px solid var(--mt-line);background:white}
+#mechanics-tutor textarea {display:block;width:100%;min-height:54px;max-height:140px;margin:7px 0;padding:8px 10px;border:1px solid #a2beb4;border-radius:8px;background:white;color:var(--mt-ink);line-height:1.5;resize:vertical}
+#mechanics-tutor .mt-status {margin:5px 0;color:var(--mt-muted);font-size:13px;line-height:1.45}
+#mechanics-tutor .mt-status:empty {display:none}
+#mechanics-tutor .mt-book,#mechanics-tutor .mt-cited {display:block;font-size:13px;line-height:1.55;color:var(--mt-muted)}
+#mechanics-tutor .mt-book a,#mechanics-tutor .mt-cited a {display:inline-block;margin:0 3px;padding:1px 5px;border-radius:4px;background:var(--mt-pale);font-weight:600}
+#mechanics-tutor .mt-foot {flex-wrap:wrap;margin:8px 0 3px;gap:5px 8px}
+#mechanics-tutor .mt-fallback {display:contents}
+#mechanics-tutor .mt-foot :is(button,a) {display:inline-block;padding:6px 8px;border:1px solid var(--mt-line);border-radius:8px;background:white;color:var(--mt-accent);font-size:13px;line-height:1.4}
+#mechanics-tutor .mt-foot :is(.mt-send,.mt-setup,.mt-primary) {padding:8px 13px;border-color:var(--mt-accent);background:var(--mt-accent);color:white;font-size:14px;font-weight:650}
+#mechanics-tutor .mt-foot .mt-copy {margin-left:auto;padding:4px 2px;border:0;background:transparent;font-size:12px;color:var(--mt-muted)}
+#mechanics-tutor .mt-privacy {display:block;margin-top:6px}
+#mechanics-tutor footer {position:static;display:block;width:auto;margin:0;padding:0 16px 9px;border:0;background:white;text-align:right}
+#mechanics-tutor footer a {color:var(--mt-muted)}
+#mechanics-tutor .mt-layer {position:fixed;inset:0;z-index:5010;background:#47957b0a;cursor:crosshair;touch-action:none;user-select:none}
+#mechanics-tutor .mt-cancel {position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--mt-accent);color:white}
+#mechanics-tutor .mt-rect {position:absolute;border:2px solid var(--mt-accent);background:#7fc8ae33;pointer-events:none}
+@media(max-width:600px){#mechanics-tutor .mt-pet img{height:53px}#mechanics-tutor .mt-pet span{font-size:12px}#mt-panel{right:6px;bottom:max(6px,env(safe-area-inset-bottom));width:calc(100vw - 12px);max-height:91dvh}#mechanics-tutor .mt-scroll{padding:0 12px}#mechanics-tutor form{padding-inline:12px}}
+@media(max-height:530px){#mt-panel{display:block;overflow:auto;overscroll-behavior:contain;max-height:93dvh}#mechanics-tutor .mt-scroll{overflow:visible}}
 @media(prefers-reduced-motion:reduce){#mechanics-tutor .mt-pet img{transition:none}}
 @media print{#mechanics-tutor{display:none!important}}

@@ -1,0 +1,87 @@
+/* Shared navigation between the solutions, the chapter handouts and the textbook. */
+.study-resources{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:0}
+.study-resource{
+  display:inline-flex;align-items:center;gap:11px;min-height:48px;padding:9px 16px;
+  border:1px solid var(--ui-line,#cadbd5);border-radius:9px;background:#fff;
+  color:var(--ui-ink,#183b40);font-family:system-ui,"Microsoft YaHei",sans-serif;
+  font-size:16px;font-weight:650;line-height:1.3;text-decoration:none;letter-spacing:0;
+}
+.study-resource>span{display:grid;gap:3px}
+.study-resource strong{color:inherit;font:inherit}
+.study-resource small{color:#48625d;font-size:12px;font-weight:450;line-height:1.4}
+.study-resource:hover{border-color:var(--ui-accent,#14675f);background:#f1f7f4;color:#164c47;text-decoration:none}
+.study-resource:focus-visible{outline:3px solid #438886;outline-offset:3px}
+.study-resource.book-open{
+  color:#fff;background:#155c56;border-color:#155c56;font-size:18px;
+}
+.study-resource.book-open:hover{color:#fff;background:#104b46;border-color:#104b46}
+.study-resource.book-open small{color:#dcf0e8}
+.lecture-app{--ink:#1e363a;--muted:#51676a;--accent:#146b63;--line:#d6e1dc;--bg:#f3f6f4}
+.lecture-app>header{background:#fffffff5;border-bottom-color:#cadbd5}
+.lecture-app .brand{color:#1c4140}.lecture-app .brand span{color:#576c6a}
+.lecture-app .sidebar{background:#fafcfb;border-color:#cadbd5}
+.lecture-app .navigation summary{color:#264a49}
+.lecture-app .navigation .nav-item.active{background:#dceee6;color:#114e46}
+.lecture-app .sidebar-foot{font-size:12px;color:#596d69;background:#f1f6f3}
+.lecture-app .location{align-items:center;flex-wrap:wrap;gap:7px 18px;margin-bottom:12px;font-size:14px}
+.lecture-app .location[hidden]{display:none}
+.lecture-app.on-home .chapter-jump,.lecture-app.on-home .toolbar :is(#prev,#next,#mode,.sep){display:none}
+.lecture-app .location .study-resources{margin-left:auto}
+.lecture-app .reader{border:1px solid #d6e1dc;border-radius:12px;background:#fff}
+.lecture-app .resource-home{border-top:4px solid #377668}
+.lecture-app .resource-home h1{
+  margin:.22em 0;color:#1c3636;font:650 clamp(32px,4.5vw,51px)/1.22 Georgia,"Songti SC",SimSun,serif;
+  letter-spacing:-.035em;
+}
+.lecture-app .resource-home .eyebrow{margin:0;color:#526963;font-size:14px;letter-spacing:.02em}
+.lecture-app .resource-home .home-lead{max-width:40em;font-size:1em;line-height:1.75;margin:10px 0 22px;color:#455b59}
+.lecture-app .resource-home .study-resource{min-height:60px;padding-inline:18px}
+.lecture-app .resource-home .book-open{font-size:20px}
+.lecture-app .home-stats{gap:6px 20px;margin:18px 0 0;color:#566c67;font-size:13px}
+.lecture-app .home-stats b{font-size:16px;color:#294c43}
+.lecture-app .exercise-directory{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lecture-app .exercise-directory h2{font-size:1.17em;margin:0}
+.lecture-app .exercise-directory .primary,.lecture-app .article-end button,.lecture-app .review-return button{
+  border:1px solid #a6beb4;color:#204e46;min-height:42px;border-radius:7px;
+}
+.lecture-app .resource-home .intro-note{margin:8px 0 0;color:#526762;font-size:.86em}
+.lecture-app .chapter-grid{margin-top:15px}
+.lecture-app .chapter-tile{background:#fafcfb;border-color:#d3e0d9;border-radius:8px}
+.lecture-app .chapter-tile:hover{background:#edf5f0;border-color:#82aa9a}
+.lecture-app .chapter-tile .ch,.lecture-app .chapter-tile .n{color:#536a62}
+.lecture-app .chapter-tile .name{color:#1d423a;font-size:17px}
+.lecture-app .chapter-review a{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1px solid #bed3c9;border-radius:7px;color:#1d5950;background:#f2f7f4;text-decoration:none}
+.lecture-app .chapter-review a:hover,.lecture-app .chapter-review a:focus-visible{background:#e1f0e7;border-color:#80a798}
+.lecture-app .home-tips{margin-top:20px;padding-top:10px;color:#526762}
+.lecture-app .home-tips summary{font-size:14px}
+.lecture-app #reader>.article-end .primary{background:#195d55;color:white;border-color:#195d55}
+.chapter-study .hero .study-resource{margin-top:17px}
+.chapter-study .hero{border-bottom:1px solid #c4d9cf}
+.chapter-study .crumb,.chapter-study footer a{display:inline-flex;align-items:center;min-height:40px;color:#24534a;text-decoration:none}
+.chapter-study .crumb:hover,.chapter-study footer a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+  .lecture-app.on-home>header{height:58px;align-items:center;padding-top:0}
+  .lecture-app.on-home .main{padding-top:75px}
+  .lecture-app.on-home .sidebar{top:58px}
+  .lecture-app.on-home #backdrop.show{inset:58px 0 0}
+  .lecture-app .location{padding:0}
+  .lecture-app .reader{padding:24px 18px}
+  .lecture-app .location .study-resources{margin-left:0}
+}
+@media(max-width:370px){
+  .lecture-app .resource-author{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .lecture-app>header{padding-inline:6px;gap:3px}
+  .lecture-app>header .brand{font-size:14px}
+  .lecture-app .toolbar #next{padding-inline:6px}
+  .lecture-app .toolbar #mode,.lecture-app .toolbar .font{padding-inline:5px}
+}
+@media(max-width:520px){
+  .lecture-app .location{display:grid}
+  .lecture-app .study-resources{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:6px}
+  .lecture-app .study-resource,.lecture-app .resource-home .study-resource{padding:8px 10px;min-height:48px;font-size:15px}
+  .lecture-app .study-resource.book-open,.lecture-app .resource-home .book-open{font-size:17px}
+  .lecture-app .study-resource small{font-size:11px}
+  .lecture-app .exercise-directory{margin-top:16px;padding-top:14px}
+  .lecture-app .chapter-grid{gap:8px}
+}
+@media print{.study-resources,.chapter-study .study-resource,.lecture-app .location{display:none!important}.lecture-app .reader{border:0}.lecture-app .resource-home{border:0}}
