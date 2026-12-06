@@ -13,7 +13,7 @@
     ecnuplus:{name:'千问娘',service:'华师大 ChatECNU',label:'Qwen3.8-Flash-Next',model:'ecnu-plus',avatar:'qwen',campus:true,guide:'ecnu'},
     deepseek:{name:'DeepSeek 娘',service:'DeepSeek 开放平台',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'deepseek-flash',avatar:'ecnu',guide:'deepseek'},
     bailian:{name:'千问娘',service:'阿里云百炼（北京）',label:'Qwen3.7-Plus',model:'qwen3.7-plus',avatar:'qwen',guide:'bailian'},
-    gemini:{name:'Gemini 娘',service:'Google AI Studio',label:'Gemini 3.5 Flash-Lite',model:'gemini-3.5-flash-lite',avatar:'gemini',guide:'gemini'}
+    gemini:{name:'Gemini 娘',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'}
   };
   const style = document.createElement('link');
   style.rel='stylesheet'; style.href=new URL('assistant.css',assets); document.head.append(style);
@@ -162,7 +162,7 @@
       fallback.title='使用自己的校园账号在 ChatECNU 新页面发送文字。模型由学校页面决定。';
     }else if(provider==='gemini' && !restricted && !ready && !busy && !checking){
       fallback.hidden=false;fallback.classList.remove('mt-primary');
-      fallback.href='https://aistudio.google.com/prompts/new_chat';fallback.textContent='打开 AI Studio';
+      fallback.href='https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen';fallback.textContent='打开 AI Studio';
       fallback.title='在 Google AI Studio 新页面操作';
     }
     const setup=el('.mt-setup');

@@ -21,7 +21,7 @@ CAMPUS_URL = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions'
 MODELS = {
     'ecnu': 'ecnu-max',
     'ecnuplus': 'ecnu-plus',
-    'gemini': 'gemini-3.5-flash-lite',
+    'gemini': 'gemini-4-hydrogen',
     'deepseek': 'deepseek-flash',
     'bailian': 'qwen3.7-plus',
 }
@@ -46,7 +46,7 @@ body{max-width:43rem;margin:0 auto;padding:clamp(24px,5vw,60px) 18px;background:
 <fieldset><legend>华师大 ChatECNU</legend><small>一枚校园令牌可选 DeepSeek-V4.1-Flash-1017（ecnu-max）和 Qwen3.8-Flash-Next（ecnu-plus）。</small><label>校园令牌<input type="password" name="ecnu" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
 <fieldset><legend>DeepSeek 开放平台</legend><small>DeepSeek-V4.1-Flash-1017 · deepseek-flash</small><label>DeepSeek 官方 API Key<input type="password" name="deepseek" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
 <fieldset><legend>阿里云百炼 · 北京</legend><small>Qwen3.7-Plus · qwen3.7-plus</small><label>北京地域的百炼 API Key<input type="password" name="bailian" maxlength="500" autocomplete="off" spellcheck="false"></label></fieldset>
-<fieldset><legend>Google AI Studio</legend><small>Gemini 3.5 Flash-Lite · gemini-3.5-flash-lite</small><label>Google API Key<input type="password" name="gemini" maxlength="500" autocomplete="off" spellcheck="false"></label><label><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label></fieldset>
+<fieldset><legend>Google AI Studio</legend><small>Gemini 4 Hydrogen · gemini-4-hydrogen</small><label>Google API Key<input type="password" name="gemini" maxlength="500" autocomplete="off" spellcheck="false"></label><label><input type="checkbox" name="eligible"> 我已满 18 岁，当前位于 Google 支持地区，并同意 Gemini API 条款。</label></fieldset>
 <button>保存到本次会话</button></form><a href="https://zxztom.github.io/mechanics-solutions/tutor/guide.html" target="_blank" rel="noreferrer">查看个人密钥申请步骤</a></html>'''
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -69,11 +69,16 @@ def call_model(x, key):
         url=CHAT_ENDPOINTS[provider]
         headers={'Authorization':'Bearer '+key}
     else:
-        parts = [{'text':prompt}]
+        parts = []
+        if history:
+            prior = [{'role':m['role'],'text':m['text']} for m in history]
+            parts.append({'text':'以下是先前对话的文字记录，供理解本次追问时参考。\n'+json.dumps(prior, ensure_ascii=False)})
+        parts.append({'text':prompt})
         if img:
             parts.append({'inlineData':{'mimeType':'image/jpeg','data':img.split(',',1)[1]}})
-        body={'systemInstruction':{'parts':[{'text':PROMPT}]},'generationConfig':{'maxOutputTokens':1800},
-              'contents':[*[{'role':'model' if m['role']=='assistant' else 'user','parts':[{'text':m['text']}]} for m in history],{'role':'user','parts':parts}]}
+        body={'systemInstruction':{'parts':[{'text':PROMPT}]},
+              'generationConfig':{'thinkingConfig':{'thinkingLevel':'MEDIUM'},'maxOutputTokens':8192},
+              'contents':[{'role':'user','parts':parts}]}
         url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'
         headers={'x-goog-api-key':key}
     headers['Content-Type']='application/json'
@@ -82,7 +87,12 @@ def call_model(x, key):
         data=json.loads(response.read(2_000_000))
     if provider in CHAT_ENDPOINTS:
         return data['choices'][0]['message']['content']
-    return '\n'.join(p.get('text','') for p in data['candidates'][0]['content']['parts'] if not p.get('thought'))
+    candidate = data['candidates'][0]
+    answer = '\n'.join(p['text'] for p in candidate.get('content',{}).get('parts',[]) if p.get('text') and not p.get('thought')).strip()
+    if candidate.get('finishReason') == 'MAX_TOKENS':
+        note = '本次回答已达到输出上限。可以指定想继续讲解的步骤，或把问题拆成两问。'
+        return answer[:20000-len(note)-2]+'\n\n'+note if answer else note
+    return answer
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):

@@ -6,7 +6,7 @@ const campusUrl = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions';
 const providers = {
   ecnu: {model:'ecnu-max', key:'ECNU_API_KEY', url:campusUrl},
   ecnuplus: {model:'ecnu-plus', key:'ECNU_API_KEY', url:campusUrl},
-  gemini: {model:'gemini-3.5-flash-lite', key:'GEMINI_API_KEY'},
+  gemini: {model:'gemini-4-hydrogen', key:'GEMINI_API_KEY'},
   deepseek: {model:'deepseek-flash', key:'DEEPSEEK_API_KEY', url:'https://api.deepseek.com/chat/completions'},
   bailian: {model:'qwen3.7-plus', key:'DASHSCOPE_API_KEY', url:'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'}
 };
@@ -56,12 +56,19 @@ async function answer(x,env) {
       body:JSON.stringify(body)
     });
   } else {
-    const parts = [{text:prompt}];
+    const hydrogen=model==='gemini-4-hydrogen';
+    const parts = [];
+    if(hydrogen && x.history.length){
+      parts.push({text:'此前对话摘录，供理解这次追问：\n'+JSON.stringify(x.history)});
+    }
+    parts.push({text:prompt});
     if (x.image) parts.push({inlineData:{mimeType:'image/jpeg',data:x.image.split(',')[1]}});
+    const contents=hydrogen?[]:x.history.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
+    contents.push({role:'user',parts});
+    const generationConfig=hydrogen?{maxOutputTokens:8192,thinkingConfig:{thinkingLevel:'MEDIUM'}}:{maxOutputTokens:1800};
     response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
       method:'POST',signal,redirect:'error',headers:{'Content-Type':'application/json','x-goog-api-key':env[provider.key]},
-      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},generationConfig:{maxOutputTokens:1800},
-        contents:[...x.history.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]})),{role:'user',parts}]})
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},generationConfig,contents})
     });
   }
   if (!response.ok) {
@@ -69,8 +76,12 @@ async function answer(x,env) {
     return json({error:'模型平台未能处理请求，请稍后再试或选择另一位助教。'},502);
   }
   const data = await response.json();
-  const result = provider.url ? data.choices?.[0]?.message?.content
+  let result = provider.url ? data.choices?.[0]?.message?.content
     : data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('\n');
+  if(!provider.url && data.candidates?.[0]?.finishReason==='MAX_TOKENS'){
+    if(!result?.trim())return json({error:'本次回答达到输出上限。请指定想看的那一步，再问一次。'},502);
+    result=result.slice(0,19920)+'\n\n本次回答已达到输出上限。可以追问「请从最后一步继续」。';
+  }
   return typeof result === 'string' && result.trim() ? json({answer:result.slice(0,20000),model}) : json({error:'这次没有返回解答，可以换个问法。'},502);
 }
 export default {async fetch(request,env) {
@@ -89,7 +100,7 @@ export default {async fetch(request,env) {
         available[id]=Boolean(env[provider.key]) && !(id==='gemini' && geminiRestricted);
         models[id]=modelId(id,env);
       }
-      return json({providers:available,models,geminiRegion,geminiRestricted,limit:limit(env),remaining:Math.max(0,limit(env)-(tally?.used||0))});
+      return json({providers:available,models,configured:{gemini:Boolean(env.GEMINI_API_KEY)},geminiRegion,geminiRestricted,limit:limit(env),remaining:Math.max(0,limit(env)-(tally?.used||0))});
     }
     if(path!=='/ask' || request.method!=='POST') return json({error:'力学讲义问答接口'},404);
     if(request.headers.get('Origin')!==origin || !request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'请从讲义页面提交问题。'},403);
