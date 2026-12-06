@@ -1,14 +1,36 @@
 # 舒幼生《力学（物理类）（第二版）》习题详解
 
-**分层学习版 · 全部 349 题**
+配合舒幼生《力学（物理类）》第二版学习。全书 349 道习题都有分层提示和分步讲解，还能查公式、读原书。卡在哪一步，选中那段或贴张截图就能问 AI。电脑和手机都能用。
 
-[在线讲义](https://zxztom.github.io/mechanics-solutions/)按题加载。想在没有网络时看完整讲义，可在[下载页](https://zxztom.github.io/mechanics-solutions/downloads.html)保存单文件 HTML。维护者修改 offline.html 的教材数据后，可运行 `python tools/build_reader.py` 重建在线目录和分题文件。
+[打开在线讲义](https://zxztom.github.io/mechanics-solutions/) · [下载资料](https://zxztom.github.io/mechanics-solutions/downloads.html)
+
+## 界面实拍
+
+| 电脑版 · 左侧讲解，右侧 AI 答疑 | 手机版 · 粘贴截图提问 |
+| :---: | :---: |
+| <a href="docs/screenshots/08-desktop-tutor-answer.png"><img src="docs/screenshots/08-desktop-tutor-answer.png" width="520" alt="电脑版习题和助教的实际回答"></a> | <a href="docs/screenshots/07-mobile-image-question.png"><img src="docs/screenshots/07-mobile-image-question.png" width="220" alt="手机版粘贴公式截图进入提问草稿"></a> |
+
+<details>
+<summary>查看其余 6 张实拍</summary>
+
+| 电脑版 | 手机版 |
+| :---: | :---: |
+| 章节目录 | 搜题号 |
+| <a href="docs/screenshots/01-desktop-directory.png"><img src="docs/screenshots/01-desktop-directory.png" width="520" alt="电脑版章节目录与助教指引"></a> | <a href="docs/screenshots/02-mobile-search.png"><img src="docs/screenshots/02-mobile-search.png" width="220" alt="手机版按题号搜索"></a> |
+| 分步推导与划词提问 | 两层提示 |
+| <a href="docs/screenshots/04-desktop-derivation.png"><img src="docs/screenshots/04-desktop-derivation.png" width="520" alt="电脑版分步推导与划词问助教"></a> | <a href="docs/screenshots/03-mobile-hints.png"><img src="docs/screenshots/03-mobile-hints.png" width="220" alt="手机版展开两层提示"></a> |
+| 扫描原书 | 本章公式表 |
+| <a href="docs/screenshots/06-desktop-textbook.png"><img src="docs/screenshots/06-desktop-textbook.png" width="520" alt="电脑版按印刷页码打开扫描原书"></a> | <a href="docs/screenshots/05-mobile-formula-reference.png"><img src="docs/screenshots/05-mobile-formula-reference.png" width="220" alt="手机版章节公式表及适用条件"></a> |
+
+</details>
+
+在线讲义按题加载。想在没有网络时看完整讲义，可以从下载页保存单文件 HTML。维护者修改 `offline.html` 的教材数据后，可运行 `python tools/build_reader.py` 重建在线目录和分题文件。
 
 宽屏上左边读讲解，右边问 AI。拖动中间的分隔线可以调整两栏宽度，用键盘也可以先聚焦分隔线，再按左右方向键调整。窄屏用顶部的「讲解」「AI 助教」切换，切回讲解会保留阅读位置。
 
-读到卡住的一句时，选中文字，点「问助教」。问图或公式时，可从「＋ 引用」选择「框选讲义」，也可以直接在问题里写原书印刷页码。使用华师大共享模型时，在「思考强度」选好档位，按 Enter 或点发送箭头即可在本页看回答。Shift + Enter 和 Ctrl + Enter 都可换行。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
+读到卡住的一句时，选中文字，点「问助教」。问图或公式时，可以粘贴截图，或从「＋ 附件」选择「添加图片」或「框选讲义」。也可以直接在问题里写原书印刷页码。使用华师大共享模型时，在「思考强度」选好档位，按 Enter 或点发送箭头即可在本页看回答。Shift + Enter 和 Ctrl + Enter 都可换行。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
 
-共享服务连不上时可重试。华师大同学也可以点「复制并去校园页」，在新打开的 ChatECNU 中粘贴问题和引用，选择模型和档位，再自行发送。自带密钥的读者可以用个人阅读器配置 Google、华师大或其他兼容接口。[校园账号与档位说明](https://zxztom.github.io/mechanics-solutions/tutor/guide.html#ecnu)
+共享服务连不上时可重试。华师大同学也可以点「去校园页提问」。ChatECNU 会填好文字草稿，图片可以在校园页另贴。选好模型和档位后自行发送。自带密钥的读者可以用个人阅读器配置 Google、华师大或其他兼容接口。[校园账号与档位说明](https://zxztom.github.io/mechanics-solutions/tutor/guide.html#ecnu)
 
 想改善网站的导航、手机操作或功能，可以匿名留言，也可以查看其他读者的建议。[网站建议](https://zxztom.github.io/mechanics-solutions/feedback/index.html)
 
@@ -20,7 +42,7 @@
 
 每章新增依据教材目录与正文整理的知识点，九章共 63 个知识点条目，标明教材小节与印刷页码，说明概念、公式条件、解题方法、易错点，并链接相关习题。第八章也有独立整理。在线目录可进入“知识点整理与学习路线”，每题上方及推导末尾可返回本章知识点，复习后可一键返回原题，保留展开步骤与阅读位置；刷新可恢复本题阅读状态。
 
-每题包含：题目条件与教材联系、解题思路、关键步骤与完整推导、方法复盘、独立自检、单独标明的最终答案。自检参考集中放在各章末尾；阅读不需要另外对照编者解析书。
+每题包含：题目条件与教材联系、解题思路、关键步骤与完整推导、方法复盘、独立自检、单独标明的最终答案。每题的自检参考可在题下展开，阅读时可以搭配原教材。
 
 全部 349 题均提供两层按需展开的提示，完整推导和最终答案分别展开。第一、二章保留已有详解并补充易跳步之处；第三章沿用已审阅的逐步讲解；第四章并入完整重写稿，第五至九章提供逐题分层提示、完整推导和独立自检。第八章按教材四节组织独立理论讲义，配有算例、公式表和自检。
 
@@ -56,13 +78,13 @@
 
 ## 阅读方法
 
-先独立尝试，卡住时只展开一层提示；完整解答与最终答案均可单独查看。“重新尝试”收起本题所有提示。先点章节，再在顶部输入这一章的题号即可跳转；题目链接也可直接分享，例如 `#2-13`。题后“查看自检参考”可以跳到章末，并有返回原题的链接。左侧目录可全文搜索，电脑上鼠标移到左边即可展开，也可按 Ctrl + K 搜索。手机点「目录」。重新打开会记住阅读位置。
+先独立尝试，卡住时只展开一层提示；完整解答与最终答案均可单独查看。“重新尝试”收起本题所有提示。先点章节，再在顶部输入这一章的题号即可跳转；题目链接也可直接分享，例如 `#2-13`。题后点「查看自检参考」即可在原地展开。左侧目录可全文搜索，电脑上鼠标移到左边即可展开，也可按 Ctrl + K 搜索。手机点「目录」。重新打开会记住阅读位置。
 
 离线使用请下载 HTML，双击用较新的浏览器打开。公式、字体和配图均已内置。Markdown 保留可编辑的数学源文与图示说明，完整配图请看 HTML 或 PDF。
 
 ## 文件说明
 
 - 当前网页、离线 HTML 和全书 Markdown 已同步第五至九章新版。新版分章 PDF、Markdown 及配图见下载页。11 月 2 日发布的全书 PDF、ZIP 保留为存档。
-- `index.html` 是可直接阅读的单文件网页；`downloads.html` 列出全部下载。
+- `index.html` 是在线阅读入口，`offline.html` 是单文件离线版。`downloads.html` 列出全部下载。
 - 压缩包只包含本讲义及其阅读文件，不包含原教材或编者习题答案书。
 - 数学排版使用 KaTeX（MIT）；许可证见 `third_party/katex/LICENSE.txt`。
