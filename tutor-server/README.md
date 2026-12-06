@@ -6,9 +6,9 @@
 
 ### 运行
 
-将本目录的 index.js 作为 Cloudflare Workers 兼容的 ES module 入口。绑定 D1 数据库为 DB，部署前执行 0000_daily_questions.sql。前端 tutor/assistant.js 中的 api 为问答接口地址。默认允许的网页来源是 https://zxztom.github.io。
+将本目录的 index.js 作为 Cloudflare Workers 兼容的 ES module 入口。前端 tutor/assistant.js 中的 sharedApi 为问答接口地址。默认允许的网页来源是 https://zxztom.github.io。
 
-在服务端按需配置华师大的 ECNU_API_KEY、DeepSeek 开放平台的 DEEPSEEK_API_KEY、阿里云百炼北京地域的 DASHSCOPE_API_KEY 或 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。DAILY_LIMIT 控制所有线路合计的共享请求次数，默认每天 50 次，北京时间零点恢复。请求在发给上游前原子计数，已发出的失败请求也会计数。数据库只记录日期和次数。
+在服务端按需配置华师大的 ECNU_API_KEY、DeepSeek 开放平台的 DEEPSEEK_API_KEY、阿里云百炼北京地域的 DASHSCOPE_API_KEY 或 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。网站不限制每天的提问次数。共享调用的速率、可用额度和费用由对应的平台项目决定。
 
 ### 校园账号入口
 

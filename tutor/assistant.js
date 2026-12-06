@@ -123,7 +123,7 @@
     const available=Boolean(quota?.providers?.[provider]);
     const restricted=provider==='gemini' && quota?.geminiRestricted;
     const unknownRegion=provider==='gemini' && api===sharedApi && quota?.geminiRegion==='unknown';
-    const exhausted=quota?.remaining===0;
+    const exhausted=quota?.unlimited!==true && quota?.remaining===0;
     const ready=Boolean(api && available && !offline && !restricted && !exhausted);
     const oldReader=personal && quota && !Object.hasOwn(quota.providers,provider);
     const checking=Boolean(api && !quota && !offline);
@@ -191,8 +191,13 @@
     }
     else if(oldReader)message='这台电脑的阅读器版本较早。请从个人接口指南下载新版，再连接此模型。';
     else if(api && !available)message=personal?'这个接口尚未设置个人密钥，请在本机设置中填写。':'站长尚未启用这个接口。';
-    else if(exhausted)message='今天的全站额度已用完，北京时间零点恢复。';
-    else if(ready)message=personal?'使用我的个人额度，由本机直接发送。':'站长共享额度 · '+quota.remaining+' / '+quota.limit+' 次';
+    else if(exhausted)message='当前共享服务的可用次数已用完，可以选择个人接口或校园线路。';
+    else if(ready){
+      if(personal)message='使用我的个人额度，由本机直接发送。';
+      else if(quota.unlimited===true)message='站长共享额度 · 本站不限次数';
+      else if(Number.isFinite(quota.remaining) && Number.isFinite(quota.limit))message='站长共享额度 · '+quota.remaining+' / '+quota.limit+' 次';
+      else message='站长共享额度';
+    }
     else if(!config.campus)message='先配置这个平台的密钥，或选择已有额度的回答方式。';
     status.textContent=message;
   }
@@ -210,7 +215,7 @@
       if(initialModel && !manualProvider){
         initialModel=false;
         const canUse=id=>q.providers[id] && !(id==='gemini' && q.geminiRestricted);
-        if(q.remaining!==0 && !canUse(provider)){
+        if((q.unlimited===true || q.remaining!==0) && !canUse(provider)){
           const first=Object.keys(providers).find(canUse);
           if(first){provider=first;drawChat();previewBook();}
         }
