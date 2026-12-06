@@ -332,7 +332,11 @@ async function scanAttachment(pages,selectionImage) {
   return {image:selectionImage||'',shown:[]};
 }
 
-export async function bookContext({pdfs=[],question='',selectionText='',selectionImage='',withImage=false,focus,exerciseId='',originExerciseId='',contextId=''}) {
+export async function bookContext({pdfs=[],question='',selectionText='',lectureText='',selectionImage='',withImage=false,focus,exerciseId='',originExerciseId='',contextId=''}) {
+  const supplied = [
+    selectionText && '读者引用的内容\n'+selectionText,
+    lectureText && '当前讲义（题干及已展开的正文，公式用 LaTeX）\n'+lectureText
+  ].filter(Boolean);
   const anchors=[...new Set(pdfs)];
   const load=async pdf=>{
     const page=await loadPage(pdf);
@@ -340,7 +344,7 @@ export async function bookContext({pdfs=[],question='',selectionText='',selectio
   };
   const initial=await Promise.all(anchors.map(load));
   const {regions,topic,ambiguity,choices}=questionPlan({question,selectionText,focus,exerciseId,originExerciseId,contextId},initial);
-  if(!regions.size)return {quote:selectionText,image:selectionImage,sources:[],contextId:'',ambiguity:'',choices:[]};
+  if(!regions.size)return {quote:supplied.join('\n\n'),image:selectionImage,sources:[],contextId:'',ambiguity:'',choices:[]};
   const missing=[];
   const parts=(await Promise.all([...regions.values()].sort((a,b)=>a.pdf-b.pdf).map(async region=>{
     try {
@@ -355,11 +359,10 @@ export async function bookContext({pdfs=[],question='',selectionText='',selectio
   const attachment=withImage?await scanAttachment(parts.map(({page,region})=>imageRegion(page,region,topic)),selectionImage):{image:'',shown:[]};
   const anchorSet=anchors.some(pdf=>regions.has(pdf))?new Set(anchors):new Set([parts[0].page.pdf]);
   const sources=parts.map(({page})=>({pdf:page.pdf,scan:attachment.shown.includes(page.pdf),anchor:anchorSet.has(page.pdf)}));
-  const pieces=[];
+  const pieces=[...supplied];
   if(topic)pieces.push('定位到第 '+topic.chapter+' 章'+topic.label+'。以下按原书顺序附上题干及教材中的相关内容。');
   if(ambiguity)pieces.push('所附页有多道题（'+choices.join('、')+'）。请先确认读者指的是哪一题，再讲解。');
   if(missing.length)pieces.push(missing.sort((a,b)=>a-b).map(pageLabel).join('、')+'读取失败，相关材料可能不全。');
-  if(selectionText)pieces.push('读者选中的内容\n'+excerpt(selectionText,1150,question));
   parts.forEach((part,i)=>{
     const {pdf,scan}=sources[i];
     if(!part.text && !scan && parts.length===1)throw new Error(pageLabel(pdf)+'没有可发送的 OCR 文字，请使用可附原图的提问模式或选其他页。');

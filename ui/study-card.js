@@ -1,5 +1,5 @@
 /* Present the two generations of exercise markup without rewriting the book data. */
-function presentStudyCard(article, card, catalog) {
+function presentStudyCard(article, card, catalog, loadCheck) {
   article.classList.add('study-card', 'study-' + card.kind);
   // An inline-block formula can leave a Chinese comma or full stop on the next
   // line. Earlier chapters already keep such punctuation in the formula row.
@@ -146,11 +146,50 @@ function presentStudyCard(article, card, catalog) {
     self.remove();
     const check = body.querySelector('a[data-target^="check-"]');
     if (check) {
-      check.textContent = '查看自检参考';
-      check.classList.add('study-action');
+      const solution = document.createElement('details');
+      solution.className = 'inline-check';
+      const toggle = document.createElement('summary');
+      toggle.textContent = '查看自检参考';
+      const content = document.createElement('div');
+      content.className = 'inline-check-content';
+      content.setAttribute('aria-live', 'polite');
+      solution.append(toggle, content);
+      (check.closest('.self-link') || check).replaceWith(solution);
+      solution.addEventListener('toggle', () => {
+        if (solution.open && !content.hasChildNodes()) showCheck();
+        toggle.textContent = solution.open ? '收起自检参考' : '查看自检参考';
+      });
+      async function showCheck() {
+        content.textContent = '正在加载参考…';
+        try {
+          const answer = await loadCheck(check.dataset.card, check.dataset.target);
+          content.replaceChildren(...answer.childNodes);
+        } catch {
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'study-action';
+          retry.textContent = '重新加载参考';
+          retry.onclick = showCheck;
+          content.replaceChildren('暂时未能加载。', retry);
+        }
+      }
     }
     detail.append(summary, body);
     article.append(detail);
   }
   article.append(footer);
+}
+
+async function findStudyCheck(readCard, cardId, targetId) {
+  const data = document.createElement('template');
+  data.innerHTML = await readCard(cardId);
+  const answer = data.content.querySelector('#' + CSS.escape(targetId));
+  if (!answer) throw new Error('Missing reference ' + targetId);
+  answer.querySelector(':scope > h2')?.remove();
+  for (const back of answer.querySelectorAll('a[data-target^="self-"]')) {
+    const wrapper = back.parentElement;
+    if (wrapper.matches('p') && wrapper.textContent.trim() === back.textContent.trim()) wrapper.remove();
+    else back.remove();
+  }
+  return answer;
 }

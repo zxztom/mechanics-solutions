@@ -1,3 +1,41 @@
+.lecture-app:not(.on-home) {
+  --reading-gutter: max(clamp(18px,3vw,46px),calc((100% - 960px)/2));
+}
+@media screen {
+  .lecture-app:not(.on-home) .main {
+    padding-inline: 0;
+    background: #fff;
+  }
+  .lecture-app:not(.on-home) .location,
+  .lecture-app:not(.on-home) #reader {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: var(--reading-gutter);
+  }
+  .lecture-app:not(.on-home) .location {margin-block-end: 0;padding-block-end: .9rem}
+  .lecture-app:not(.on-home) #reader {
+    border: 0;
+    border-top: 1px solid #d7e2dd;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding-block: clamp(18px,3vw,36px);
+  }
+}
+#reader .inline-check > summary {
+  width: fit-content;
+  padding: .4em 0;
+  color: var(--card-green);
+  font-size: .88em;
+  font-weight: 650;
+  cursor: pointer;
+}
+#reader .inline-check-content {
+  margin: .5rem 0 0;
+  padding: .2rem .85rem;
+  border-inline-start: 2px solid #9fbdad;
+}
+
 #reader .study-card {
   --card-ink: #233637;
   --card-muted: #506866;

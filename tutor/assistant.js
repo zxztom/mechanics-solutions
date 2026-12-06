@@ -43,13 +43,13 @@
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
     '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，打开「＋ 引用」并选「框选讲义」把图一起带上。</dd>'+
-    '<dt>追问讲解中的一步</dt><dd>选中讲义里的文字，点「问助教」。也可选中助教的回答，再点「引用选段」。手机可在页顶切换「讲解」与「AI 助教」，保留问题和对话。</dd><dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a class="mt-full-guide">完整使用指南</a> <a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
+    '<dt>追问讲解中的一步</dt><dd>选中讲义里的文字，点「问助教」。也可选中助教的回答，再点「引用选段」。手机可在页顶切换「讲解」与「AI 助教」，保留问题和对话。</dd><dt>选择回答方式</dt><dd>站内会附上当前题干、已展开的讲义和相关教材页。校园页会填好文字草稿，选好思考强度后由你发送。图片可在校园页另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a class="mt-full-guide">完整使用指南</a> <a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
     '<p class="mt-empty-tip">选中正文，点「问助教」即可引用。</p><div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
     '<form><div class="mt-composer"><textarea id="mt-question" enterkeyhint="send" aria-describedby="mt-shortcuts" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="写下问题，也可以指定教材页码…"></textarea>'+
     '<div class="mt-composer-bar"><details class="mt-attach"><summary><span aria-hidden="true">＋</span> 引用</summary><div class="mt-tools"><button type="button" class="mt-to-reader">去正文选段</button><button type="button" class="mt-area">框选讲义</button></div></details>'+
     '<span class="mt-shortcuts" id="mt-shortcuts">Enter 发送 · Shift / Ctrl + Enter 换行</span>'+
     '<div class="mt-composer-actions">'+
-    '<a class="mt-campus-open" href="https://chat.ecnu.edu.cn/html/" target="_blank" rel="noopener noreferrer" title="复制问题与引用，打开 ChatECNU 后粘贴并手动发送" hidden>复制并去校园页</a>'+
+    '<button type="button" class="mt-campus-open" title="将问题和讲义带到 ChatECNU，确认后由你发送" hidden>去校园页提问</button>'+
     '<button class="mt-send" type="submit" aria-label="发送问题" disabled>↑</button></div></div></div>'+
     '<div class="mt-book" aria-live="polite"></div><label class="mt-image-option" hidden><input type="checkbox">附上教材图片 <small></small></label>'+
     '<p class="mt-google-terms" hidden>Google 在中国大陆不提供此服务。使用 Google 模型须年满 18 岁并符合其<a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">地区要求</a>和<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">使用条款</a>。</p><p class="mt-status" role="status"></p><div class="mt-foot"><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
@@ -66,7 +66,7 @@
   const attachmentMenu=el('.mt-attach');
   el('form').prepend(el('.mt-context'));
   const sendButton=el('.mt-send');
-  function syncSendButton(){sendButton.disabled=sendButton.hidden || busy || !field.value.trim();}
+  function syncSendButton(){sendButton.disabled=sendButton.hidden || busy || campusOpening || !field.value.trim();}
   // Some IMEs commit immediately before the Enter keydown that confirmed the candidate.
   let composing=false,justCommitted=false,commitTimer;
   field.addEventListener('compositionstart',()=>{composing=true;justCommitted=false;});
@@ -112,10 +112,10 @@
   const viewPdf=()=>Number(document.body.dataset.textbookPdfPage)||0;
   const place=()=>[document.title,document.querySelector('#location')?.textContent,location.search,location.hash].filter(Boolean).join(' · ').slice(0,250);
   const bookHref=new URL('../textbook/index.html',assets);
-  let books, bookLoading=null, preparedLink=null, previewTimer;
+  let books, bookLoading=null, previewTimer, campusOpening=false, quotedSection=null;
   let bookFocus=null, selectionRevision=0, previewRevision=0;
   function loadBooks(){
-    if(!bookLoading)bookLoading=import(new URL('book-pages.mjs',assets).href).then(module=>books=module).catch(()=>{bookLoading=null;throw new Error('教材页码索引加载失败，请刷新后重试。');});
+    if(!bookLoading)bookLoading=import(componentURL('book-pages.mjs').href).then(module=>books=module).catch(()=>{bookLoading=null;throw new Error('教材页码索引加载失败，请刷新后重试。');});
     return bookLoading;
   }
   function lessonExercise(){
@@ -127,7 +127,7 @@
   }
   function bookRequest(question,module){
     const explicit=module.parsePageNumbers(question),lesson=lessonExercise();
-    const last=chats[provider].at(-1);
+    const last=chats[provider].findLast(message=>message.role==='assistant');
     const reuse=!explicit.length && last?.sources?.length && last.scope===place() && last.selectionRevision===selectionRevision;
     const prior=reuse?last.sources.filter(s=>s.anchor!==false).map(s=>s.pdf):[];
     const current=selectionPdf||viewPdf()||lesson?.pdf;
@@ -181,18 +181,104 @@
       }
     }catch(err){node.textContent=err.message;}
   }
+  const campusUrl='https://chat.ecnu.edu.cn/html/#/chat';
+  const omitLecture='nav,footer,button,script,style,[hidden],.layered-note,.study-footer,.learning-guide,.source,.knowledge-source,.review-return,.back-reference';
+  function currentLecture(){
+    if(viewPdf())return null;
+    const content=reader();
+    if(quotedSection?.isConnected && content.contains(quotedSection))return quotedSection;
+    const sections=Array.from(content.querySelectorAll('.study-section'));
+    if(sections.length)return sections.find(node=>node.getBoundingClientRect().bottom>Math.min(180,innerHeight/3))||sections.at(-1);
+    return content.querySelector(':scope > article');
+  }
+  function lectureSnapshot(withImage){
+    const section=currentLecture();
+    if(!section)return {text:'',image:''};
+    let text='', focusAt=0, foundFocus=false;
+    const block='p,section,article,div,li,summary,h1,h2,h3,h4,h5,figure,tr,.equation,.math-block';
+    function visit(node){
+      if(node.nodeType===Node.TEXT_NODE){text+=node.data.replace(/\s+/g,' ');return;}
+      if(!(node instanceof HTMLElement)||node.matches(omitLecture)||!isLaidOut(node))return;
+      if(node.matches('.katex')){
+        const tex=node.querySelector('annotation[encoding="application/x-tex"]')?.textContent.replace(/\s+/g,' ');
+        if(tex){const mark=node.closest('.equation,.math-block,.katex-display,.prose-display')?'$$':'$';text+=mark+tex+mark;}
+        return;
+      }
+      if(node.matches('img')){
+        const src=node.currentSrc || node.src;
+        text+='\n[讲义插图'+(node.alt?'：'+node.alt:'')+(/^https?:/.test(src)?' '+src:'')+']\n';
+        return;
+      }
+      const separate=node.matches(block);
+      if(separate){
+        text+='\n';
+        if(!foundFocus && node.matches('p,h2,h3,.equation,.math-block') && node.getBoundingClientRect().bottom>Math.min(160,innerHeight/3)){
+          focusAt=text.length;foundFocus=true;
+        }
+      }
+      if(node.matches('details:not([open])'))return;
+      if(node.matches('br'))text+='\n';
+      if(node.matches('td,th') && node.previousElementSibling)text+=' | ';
+      for(const child of node.childNodes)visit(child);
+      if(separate)text+='\n';
+    }
+    visit(section);
+    const normalize=value=>value.replace(/ +/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim();
+    const max=6200, full=normalize(text);
+    if(full.length>max){
+      const exact=quote?full.indexOf(quote.slice(0,80)):-1;
+      const focus=exact>=0?exact:normalize(text.slice(0,focusAt)).length;
+      const start=Math.max(0,Math.min(focus-1200,full.length-4700));
+      const line=full.lastIndexOf('\n',start);
+      const from=line>=0?line+1:start, to=from>1450?from+4650:max;
+      text=(from>1450?full.slice(0,1450)+'\n［中间略］\n':'')+full.slice(from>1450?from:0,to)+(to<full.length?'\n［其余讲义略］':'');
+    }else text=full;
+    let photo='';
+    if(withImage && !image){
+      const figures=Array.from(section.querySelectorAll('img')).filter(node=>node.naturalWidth && isLaidOut(node));
+      const figure=figures.find(node=>{
+        const box=node.getBoundingClientRect();
+        return box.bottom>0 && box.top<innerHeight;
+      })||figures[0];
+      if(figure){try{photo=cropped(figure,figure.getBoundingClientRect());}catch{}}
+    }
+    return {text,image:photo};
+  }
+  function isLaidOut(node){return node.checkVisibility?.() ?? Boolean(node.getClientRects().length);}
   function payloadInput(question,withImage){
-    return {question,withImage,selectionText:quotedAnswer?'引用助教回答：\n'+quote:quote,selectionImage:withImage?image:''};
+    const lecture=lectureSnapshot(withImage);
+    const prior=chats[provider].filter(message=>!message.draft).slice(-2);
+    const priorTurn=prior[1]?.role==='assistant' && prior[1].scope===place() && !quotedAnswer ?
+      '最近一轮站内问答\n学生：'+prior[0].text.slice(0,600)+'\n助教：'+prior[1].text.slice(-2000):'';
+    return {question,withImage,lectureText:lecture.text,selectionText:quotedAnswer?'引用助教回答：\n'+quote:quote,
+      selectionImage:withImage?image||lecture.image:'',page:quote||image?contextPage:place(),priorTurn};
   }
   async function attachBook(input){
     const module=await loadBooks();
     return module.bookContext({...input,...bookRequest(input.question,module)});
   }
-  const plainMessage=(question,attached)=>[quote||image?contextPage:place(),attached.quote,(image||attached.sources.length)?'（文字提问不会附图。需要核对公式或图示时，请在对话中另附原图。）':'',question].filter(Boolean).join('\n\n');
+  function baseAttachment(input){
+    return {quote:[input.selectionText && '读者引用的内容\n'+input.selectionText,
+      input.lectureText && '当前讲义（题干及已展开的正文，公式用 LaTeX）\n'+input.lectureText].filter(Boolean).join('\n\n'),
+      image:input.selectionImage,sources:[],contextId:'',missing:true};
+  }
+  async function attachmentForSend(input){
+    try{return await attachBook(input);}
+    catch(error){
+      const fallback=baseAttachment(input);
+      if(!fallback.quote && !fallback.image)throw error;
+      return fallback;
+    }
+  }
+  function plainMessage(input,attached){
+    const pages=attached.sources.map(({pdf})=>books.pageLabel(pdf)+' '+books.pageLink(pdf)).join('\n');
+    return ['问题：'+input.question,'阅读位置：'+input.page,attached.quote,pages && '教材原页\n'+pages,input.priorTurn,
+      (image || pages)?'如需核对图片，可打开原页或另附截图。':''].filter(Boolean).join('\n\n');
+  }
   function previewBook(){
     syncSendButton();
     const revision=++previewRevision;
-    preparedLink=null;clearTimeout(previewTimer);
+    clearTimeout(previewTimer);
     if(panel.hidden)return;
     describeBooks();
     const question=field.value.trim(), signature=campusSignature();
@@ -204,10 +290,10 @@
     }
     previewTimer=setTimeout(async()=>{
       try{
-        const attached=await attachBook(payloadInput(question,false));
+        const input={question,selectionText:quote};
+        const attached=await attachBook(input);
         if(revision!==previewRevision || campusSignature()!==signature)return;
         describeBooks(attached);
-        if(question)preparedLink={signature,message:plainMessage(question,attached)};
       }catch(err){if(revision===previewRevision && campusSignature()===signature)el('.mt-book').textContent=err.message;}
     },260);
   }
@@ -284,6 +370,7 @@
     const showStudioLink=canOpenGoogle && !ready && !busy && !checking;
     const campusLink=el('.mt-campus-open');
     campusLink.hidden=!showCampusLink;
+    campusLink.disabled=campusOpening;
     campusLink.classList.toggle('mt-primary',showCampusLink && !busy && !ready && !checking && !personal && !showStudioLink);
     fallback.hidden=!showStudioLink;
     if(showStudioLink){
@@ -314,7 +401,7 @@
     let message='';
     if(busy)message='正在解答…';
     else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享模型…';
-    else if(offline)message=personal?'未连上本机阅读器。请保持阅读器开启后重新连接。':'当前网络连不上共享助教。可以重试，或点「复制并去校园页」。';
+    else if(offline)message=personal?'未连上本机阅读器。请保持阅读器开启后重新连接。':'当前网络连不上共享助教。可以重试，或点「去校园页提问」。';
     else if(!quota?.providers?.[provider]){
       message=personal?'请在本机设置添加接口。':config.campus?'共享模型暂未开通。华师大同学可用校园账号继续。':'站长尚未启用这个共享模型。';
     }else if(exhausted)message='当前共享服务的可用次数已用完。';
@@ -433,10 +520,10 @@
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden && !panel.hidden && !busy && api!==sharedApi)checkStatus();
   });
-  function setQuote(text,img='',page=place(),focus=null,answer=null){
+  function setQuote(text,img='',page=place(),focus=null,answer=null,section=null){
     clearCopyPreview();
     quote=clean(text); image=img; contextPage=page;
-    quotedAnswer=answer;
+    quotedAnswer=answer;quotedSection=section;
     selectionRevision++;bookFocus=focus;
     selectionPdf=quote||image?viewPdf():0;
     const card=el('.mt-context'); card.hidden=!quote&&!image;
@@ -487,8 +574,8 @@
     }
   }
   const renderedMessages=new WeakMap();
-  function drawChat(focusReply=false){
-    const fragment=document.createDocumentFragment();let lastReply=null;
+  function drawChat(scrollToLatest=false){
+    const fragment=document.createDocumentFragment();let latest=null;
     for(const m of chats[provider]){
       let row=renderedMessages.get(m);
       if(!row){
@@ -501,16 +588,25 @@
         const p=document.createElement('div');p.className='mt-'+m.role;
         if(m.role==='assistant'){answerRows.set(p,m);displayAnswer(p,m);}else p.textContent=m.text;
         row.append(p);
+        if(m.material){
+          const details=document.createElement('details'), label=document.createElement('summary');
+          details.className='mt-sent-context';
+          label.textContent=(m.draft?'校园页草稿材料':'本条提问的材料')+(m.material.missing?' · 教材页未附上':'');
+          details.append(label);
+          if(m.material.quote){const pre=document.createElement('pre');pre.textContent=m.material.quote;details.append(pre);}
+          if(m.material.image){const img=new Image();img.alt='发给助教的图片';img.src=m.material.image;details.append(img);}
+          row.append(details);
+        }
         if(m.sources?.length && books){
           const cited=document.createElement('small');cited.className='mt-cited';cited.append('教材依据：');
           for(const s of m.sources)cited.append(sourceAnchor(books,s.pdf),s.scan?'（图文） ':'（文字） ');
           row.append(cited);
         }
       }
-      fragment.append(row);if(m.role==='assistant')lastReply=row;
+      fragment.append(row);latest=row;
     }
     thread.replaceChildren(fragment);
-    if(focusReply && lastReply)requestAnimationFrame(()=>{scroll.scrollTop+=lastReply.getBoundingClientRect().top-scroll.getBoundingClientRect().top-8;});
+    if(scrollToLatest && latest)requestAnimationFrame(()=>{scroll.scrollTop+=latest.getBoundingClientRect().top-scroll.getBoundingClientRect().top-8;});
   }
   function bookFocusForRect(rect){
     const pdf=viewPdf();
@@ -537,7 +633,8 @@
     for(const block of container.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6,br'))block.after('\n');
     const whole=parent.closest('.katex')?.querySelector('annotation')?.textContent;
     const rect=r.getBoundingClientRect();
-    return {text:clean(whole||container.textContent||sel.toString()),rect,page:answer?.scope||place(),focus:answer?null:bookFocusForRect(rect),answer};
+    return {text:clean(whole?'$'+whole+'$':container.textContent||sel.toString()),rect,page:answer?.scope||place(),
+      focus:answer?null:bookFocusForRect(rect),answer,section:parent.closest('.study-section')};
   }
   function positionPick(){
     if(busy||!layer.hidden){pick.hidden=true;return;}
@@ -555,10 +652,10 @@
   pick.onpointerdown=e=>e.preventDefault();
   pick.onclick=()=>{
     if(!selection || busy)return;
-    setQuote(selection.text,'',selection.page,selection.focus,selection.answer);getSelection()?.removeAllRanges();pick.hidden=true;
+    setQuote(selection.text,'',selection.page,selection.focus,selection.answer,selection.section);getSelection()?.removeAllRanges();pick.hidden=true;
     if(panel.hidden)show();else field.focus({preventScroll:true});
   };
-  function openFromLauncher(){const s=withSelection();if(s && !busy)setQuote(s.text,'',s.page,s.focus,s.answer);show();}
+  function openFromLauncher(){const s=withSelection();if(s && !busy)setQuote(s.text,'',s.page,s.focus,s.answer,s.section);show();}
   root.addEventListener('mechanicsopen',openFromLauncher);
   el('.mt-show-reader').onclick=()=>showReader();
   el('.mt-show-tutor').onclick=show;
@@ -668,49 +765,59 @@
     if(result.text||result.image)setQuote(result.text,result.image,place(),result.focus);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
   layer.onpointercancel=()=>{if(start)finishBox();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && !e.isComposing && !composing && e.keyCode!==229){if(!layer.hidden)finishBox();else if(!wide.matches && mobileChat)showReader();}});
-  function copyQuestion(openCampus){
-    const question=field.value.trim(), signature=campusSignature();
-    if(openCampus && !question && !quote && !image)return true;
-    if(!question && !quote && !image && !viewPdf()){
-      status.textContent='先写下问题，或选中想问的讲义内容，再复制。';
-      field.focus();return false;
-    }
-    const visible=payloadInput(question,false);
-    const visibleDraft=[quote||image?contextPage:place(),visible.selectionText,'（仅附当时可见的文字。需要图示时请在对话中另附原图。）',question].filter(Boolean).join('\n\n');
-    const cached=preparedLink?.signature===signature && preparedLink;
-    const draft=cached?Promise.resolve(cached):attachBook(visible).then(attached=>
-      campusSignature()===signature
-        ? {message:plainMessage(question,attached)}
-        : {message:visibleDraft,visibleOnly:true}
-    ).catch(()=>({message:visibleDraft,visibleOnly:true}));
-
-    // Start the clipboard operation before the native link opens a new tab.
-    // ClipboardItem can receive the text once any adjacent pages have loaded.
+  function manualCopy(message,notice){
+    clearCopyPreview();
+    const box=document.createElement('textarea');box.className='mt-manual-copy';box.readOnly=true;
+    box.setAttribute('aria-label','可手动复制的问题与引用');box.value=message;
+    el('form').append(box);box.focus({preventScroll:true});box.select();
+    status.textContent=notice;
+  }
+  function clearDraft(){
+    field.value='';attachmentMenu.open=false;setQuote('');
+  }
+  function copyQuestion(){
+    if(busy || campusOpening)return;
+    const question=field.value.trim();
+    if(!question){field.focus();return;}
+    const signature=campusSignature(),input=payloadInput(question,false);
+    const draft=attachmentForSend(input).then(attached=>plainMessage(input,attached),()=>plainMessage(input,baseAttachment(input)));
     let write;
     try{
-      if(cached && navigator.clipboard?.writeText)write=navigator.clipboard.writeText(cached.message);
-      else if(navigator.clipboard?.write && typeof ClipboardItem==='function'){
-        const text=draft.then(({message})=>new Blob([message],{type:'text/plain'}));
-        write=navigator.clipboard.write([new ClipboardItem({'text/plain':text})]);
-      }else write=draft.then(({message})=>navigator.clipboard.writeText(message));
+      if(navigator.clipboard?.write && typeof ClipboardItem==='function'){
+        write=navigator.clipboard.write([new ClipboardItem({'text/plain':draft.then(text=>new Blob([text],{type:'text/plain'}))})]);
+      }else write=draft.then(text=>navigator.clipboard.writeText(text));
     }catch{write=Promise.reject();}
-    Promise.all([draft,write.then(()=>true,()=>false)]).then(([result,copied])=>{
+    Promise.all([draft,write.then(()=>true,()=>false)]).then(([message,copied])=>{
       if(signature!==campusSignature())return;
-      clearCopyPreview();
-      if(copied){
-        const what=result.visibleOnly?'已复制问题和可见文字，教材附页尚未载入。':'已复制问题和引用。';
-        status.textContent=what+(openCampus?'在校园页粘贴，选好思考档位后再发送。':'');
-        return;
-      }
-      const box=document.createElement('textarea');box.className='mt-manual-copy';box.readOnly=true;
-      box.setAttribute('aria-label','可手动复制的问题与引用');box.value=result.message;
-      el('form').append(box);box.focus({preventScroll:true});box.select();
-      status.textContent=openCampus?'浏览器未允许自动复制。请手动复制下方文字，回校园页粘贴后发送。':'浏览器未允许自动复制。请手动复制下方文字。';
+      if(copied){clearCopyPreview();status.textContent='已复制问题与材料。';}
+      else manualCopy(message,'浏览器未允许自动复制，请手动复制下方文字。');
     });
-    return true;
   }
-  el('.mt-copy').onclick=()=>copyQuestion(false);
-  el('.mt-campus-open').onclick=e=>{if(!copyQuestion(true))e.preventDefault();};
+  async function openCampusDraft(){
+    if(busy || campusOpening)return;
+    const question=field.value.trim();
+    if(!question && !quote && !image){window.open(campusUrl,'_blank','noopener,noreferrer');return;}
+    const signature=campusSignature(),input=payloadInput(question||'请讲解我引用的这一步。',false);
+    const target=window.open('about:blank','_blank');
+    if(target){target.opener=null;target.document.title='准备校园页草稿';target.document.body.textContent='正在整理问题和讲义…';}
+    campusOpening=true;refresh();status.textContent='正在准备校园页草稿…';
+    try{
+      const attached=await attachmentForSend(input);
+      if(signature!==campusSignature())throw new Error('问题或阅读位置有变化，请核对后再打开校园页。');
+      const message=plainMessage(input,attached);
+      if(!target || target.closed){manualCopy(message,'新标签页未打开。可复制下方草稿，或允许弹窗后再试。');return;}
+      // ChatECNU handles fill as editable input. Its submit command would send immediately.
+      target.location.replace(campusUrl+'?fill='+encodeURIComponent(message));
+      chats[provider].push({role:'user',text:input.question,draft:true,material:{quote:message,missing:attached.missing}});
+      clearDraft();drawChat(true);status.textContent='已在新标签页打开校园草稿，请确认后发送。';
+    }catch(error){
+      target?.close();status.textContent=error.message;
+    }finally{
+      campusOpening=false;el('.mt-campus-open').disabled=false;el('.mt-reset').hidden=!chats[provider].length;syncSendButton();
+    }
+  }
+  el('.mt-copy').onclick=copyQuestion;
+  el('.mt-campus-open').onclick=openCampusDraft;
   field.onkeydown=e=>{
     if(e.key!=='Enter' || e.defaultPrevented || composing || e.isComposing || e.keyCode===229 || e.altKey)return;
     if(justCommitted){e.preventDefault();return;}
@@ -734,22 +841,28 @@
   };
   el('form').onsubmit=async e=>{
     e.preventDefault();const question=field.value.trim();if(!question){field.focus();return;}
-    if(busy||el('.mt-send').disabled)return;
+    if(busy||campusOpening||el('.mt-send').disabled)return;
+    const conversation=chats[provider], originalQuote=[quote,image,contextPage,bookFocus,quotedAnswer,quotedSection];
+    let outgoing;
     busy=true;refresh();
     try{
-      const scope=place(),sentRevision=selectionRevision,selectedPlace=quote||image?contextPage:scope;
+      const scope=place(),sentRevision=selectionRevision;
       const settingsRevision=api!==sharedApi?quota?.settingsRevision:undefined;
       const sendImages=api===sharedApi || el('.mt-image-option input').checked;
-      const attached=await attachBook(payloadInput(question,sendImages));
+      const input=payloadInput(question,sendImages);
+      const attached=await attachmentForSend(input);
       if(place()!==scope || sentRevision!==selectionRevision)throw new Error('阅读位置已改变，请核对引用页码后再发送。');
-      const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.role==='assistant'?m.text.slice(-2400):m.text.slice(0,2400)}));
+      const history=conversation.filter(m=>!m.draft).slice(-4).map(m=>({role:m.role,text:m.role==='assistant'?m.text.slice(-2400):m.text.slice(0,2400)}));
       const thinkingLevel=el('.mt-thinking').hidden?undefined:el('.mt-thinking').value;
       const effortLabel=thinkingLevel?el('.mt-thinking').selectedOptions[0]?.text:'';
       const googleEligible=api===sharedApi && providers[provider].guide==='gemini'?true:undefined;
+      outgoing={role:'user',text:question,material:attached.quote || attached.image ? attached : null};
+      conversation.push(outgoing);
+      clearDraft();drawChat(true);
       let data,response;
       try{
         response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(200000),
-          body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision,thinkingLevel,googleEligible})});
+          body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:input.page,history,settingsRevision,thinkingLevel,googleEligible})});
         data=await response.json();
       }catch{
         connectionFailed();
@@ -764,8 +877,18 @@
         throw new Error(data.error||'问答服务暂时不可用。');
       }
       if(settingsRevision!==undefined && quota?.settingsRevision!==settingsRevision)throw new Error('个人接口设置已更新，请核对模型后再提问。');
-      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,effortLabel,truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';clearCopyPreview();drawChat(true);busy=false;refresh();previewBook();checkStatus();
-    }catch(err){busy=false;refresh();if(el('.mt-campus-open').hidden)el('.mt-copy').hidden=false;status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
+      conversation.push({role:'assistant',text:data.answer,effortLabel,
+        truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision,contextId:attached.contextId||'',
+        model:data.model||quota?.models?.[provider]||providers[provider].model});
+      drawChat(true);busy=false;refresh();previewBook();checkStatus();
+    }catch(err){
+      if(outgoing){
+        conversation.splice(conversation.indexOf(outgoing),1);
+        field.value=question;setQuote(...originalQuote);drawChat();
+      }
+      busy=false;refresh();if(el('.mt-campus-open').hidden)el('.mt-copy').hidden=false;
+      status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;
+    }
   };
   // Apply the remembered split before showing the panes or fetching the drag handler.
   if(wide.matches){
