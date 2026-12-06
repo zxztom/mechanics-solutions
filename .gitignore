@@ -1,0 +1,7 @@
+__pycache__/
+build/
+dist/
+lecture-baseline/
+*.spec
+*.zip
+*.zip.sha256
