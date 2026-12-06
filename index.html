@@ -269,7 +269,7 @@ p{line-height:1.85}
     display: table;
   }
 }
-</style></head>
+</style><style id="ch5-study-style">.ch5-study{border:1px solid #c7dcd2;border-radius:10px;background:#eff6ef;margin:1rem 0 1.3rem;padding:13px 16px;color:#243d37}.ch5-study div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ch5-study a{font-weight:650;color:#245848;padding:5px 12px;border:1px solid #b7d0c2;border-radius:6px;background:white}.ch5-study p{font-size:.9em;margin:8px 0 0}</style></head>
 <body>
 <header>
   <button class="menu" id="menu" aria-label="展开章节目录" aria-expanded="false">☰</button>
@@ -466,6 +466,10 @@ function open(id,{restoreY=null,target=null,stages=null}={}){
   else {
     const c=byId.get(id),list=continuous?cards.filter(x=>x.ch===c.ch):[c];
     reader.innerHTML=list.map((x,i)=>(i?'<hr class="chapter-divider">':'')+'<article id="card-'+x.id+'">'+formatMath(x.html)+'</article>').join('')+'<div class="article-end"><button data-step="-1">← 上一题</button><button class="primary" data-step="1">下一题 →</button></div>';
+    if(c.ch===5&&c.kind==='intro'){
+      const sectionIndex=document.querySelector('#card-5-intro .section-review-index');
+      if(sectionIndex) sectionIndex.insertAdjacentHTML('beforebegin','<nav class="ch5-study" aria-label="第五章学习与复习"><strong>第五章学习讲义</strong><div><a href="chapter-05/learn.html">从头学</a><a href="chapter-05/review.html">看复习版</a></div><p>用简单算例学会四节的基本方法，或做遮住答案的考前自检。</p></nav>');
+    }
     prepareReadingTables();
     if(c.kind==='problem')reviewReturn=null;
     if(c.kind==='intro'&&reviewReturn){
