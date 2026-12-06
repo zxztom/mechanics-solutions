@@ -20,7 +20,8 @@
     '<div class="mt-pair" hidden><label>本机阅读器显示的临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button></div>'+
     '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
     '<form><div class="mt-tools"><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
-    '<textarea rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="哪一步没看懂？"></textarea>'+
+    '<textarea rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="哪一步没看懂？也可以写“第243页附注为什么这样写？”"></textarea>'+
+    '<div class="mt-book" aria-live="polite"></div>'+
     '<p class="mt-status" role="status"></p><div class="mt-foot"><small class="mt-privacy"></small><button class="mt-send" type="submit">提问</button></div>'+
     '<div class="mt-fallback" hidden><button type="button" class="mt-copy">复制问题与引用</button><a target="_blank" rel="noopener noreferrer"></a></div></form>'+
     '<footer><a target="_blank" rel="noopener" href="https://github.com/Pal-AI-Lab/Coopanion">角色绘制 · Coopanion</a></footer></section>'+
@@ -28,10 +29,67 @@
   document.body.append(root);
   const el=s=>root.querySelector(s), panel=el('#mt-panel'), pet=el('.mt-pet'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
   const field=el('textarea'), status=el('.mt-status'), thread=el('.mt-thread'), scroll=el('.mt-scroll');
-  let provider='ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null, offline=false;
+  let provider='ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null, offline=false, selectionPdf=0;
   const chats={ecnu:[],gemini:[]};
   const reader=()=>document.querySelector('#reader')||document.querySelector('main')||document.body;
-  const place=()=>[document.title,document.querySelector('#location')?.textContent,location.hash].filter(Boolean).join(' · ').slice(0,250);
+  const viewPdf=()=>Number(document.body.dataset.textbookPdfPage)||0;
+  const place=()=>[document.title,document.querySelector('#location')?.textContent,location.search,location.hash].filter(Boolean).join(' · ').slice(0,250);
+  const bookHref=new URL('../textbook/index.html',assets);
+  let books, bookLoading=null, preparedLink=null, previewTimer;
+  function loadBooks(){
+    if(!bookLoading)bookLoading=import(new URL('book-pages.mjs',assets).href).then(module=>books=module).catch(()=>{bookLoading=null;throw new Error('教材页码索引加载失败，请刷新后重试。');});
+    return bookLoading;
+  }
+  function references(question,module){
+    const explicit=module.parsePageNumbers(question);
+    if(explicit.length)return explicit;
+    if(selectionPdf && (quote||image))return [selectionPdf];
+    if(viewPdf())return [viewPdf()];
+    if(quote||image)return [];
+    const last=chats[provider].at(-1);
+    return last?.scope===place()?(last.sources||[]).map(s=>s.pdf):[];
+  }
+  function sourceAnchor(module,pdf){
+    const a=document.createElement('a');a.href=module.pageLink(pdf);a.textContent=module.pageLabel(pdf);
+    a.target='_blank';a.rel='noopener';return a;
+  }
+  function describeBooks(){
+    const node=el('.mt-book');node.replaceChildren();
+    try{
+      const pdfs=books?references(field.value,books):[];
+      if(pdfs.length){
+        node.append('提问时附上 ');
+        for(const pdf of pdfs)node.append(sourceAnchor(books,pdf),' ');
+      }else{
+        const a=document.createElement('a');a.href=bookHref;a.target='_blank';a.rel='noopener';a.textContent='查看原书';
+        node.append('写“第243页”即可按页提问。',a);
+      }
+    }catch(err){node.textContent=err.message;}
+  }
+  function payloadInput(question,withImage){
+    return {question,withImage,selectionText:quote,selectionImage:image};
+  }
+  async function attachBook(input){
+    const module=await loadBooks();
+    const pdfs=references(input.question,module);
+    return module.bookContext({...input,pdfs});
+  }
+  const plainMessage=(question,attached)=>[quote||image?contextPage:place(),attached.quote,(image||attached.sources.length)?'（文字提问不会附图。需要核对公式或图示时，请在对话中另附原图。）':'',question].filter(Boolean).join('\n\n');
+  function previewBook(){
+    preparedLink=null;clearTimeout(previewTimer);describeBooks();
+    if(!books||!field.value.trim()||provider!=='ecnu')return;
+    const question=field.value.trim(), signature=campusSignature();
+    try{if(!references(question,books).length)return;}catch{return;}
+    previewTimer=setTimeout(async()=>{
+      try{
+        const attached=await attachBook(payloadInput(question,false));
+        if(campusSignature()===signature)preparedLink={signature,message:plainMessage(question,attached)};
+      }catch{}
+    },260);
+  }
+  function campusSignature(){return JSON.stringify([field.value.trim(),quote,!!image,contextPage,selectionPdf,place(),provider,chats[provider].length]);}
+  field.addEventListener('input',previewBook);
+  document.addEventListener('textbookpagechange',()=>{if(selectionPdf && selectionPdf!==viewPdf())setQuote('');previewBook();});
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
   function refresh() {
     const config=providers[provider];
@@ -81,7 +139,7 @@
   function show(){
     if(panel.hidden) returnFocus=document.activeElement;
     panel.hidden=false; pet.hidden=true; pet.setAttribute('aria-expanded','true'); pick.hidden=true;
-    refresh(); field.focus({preventScroll:true}); checkStatus();
+    refresh();previewBook();loadBooks().then(previewBook).catch(err=>el('.mt-book').textContent=err.message);field.focus({preventScroll:true});checkStatus();
   }
   function hide(){
     panel.hidden=true; pet.hidden=false; pet.setAttribute('aria-expanded','false');
@@ -89,9 +147,10 @@
   }
   function setQuote(text,img='',page=place()){
     quote=clean(text); image=img; contextPage=page;
+    selectionPdf=quote||image?viewPdf():0;
     const card=el('.mt-context'); card.hidden=!quote&&!image;
     card.querySelector('p').textContent=quote; const preview=card.querySelector('img');
-    preview.hidden=!image; if(image)preview.src=image; else preview.removeAttribute('src');
+    preview.hidden=!image; if(image)preview.src=image; else preview.removeAttribute('src');previewBook();
   }
   function loadMath(){
     if(window.katex) return Promise.resolve(window.katex);
@@ -121,6 +180,11 @@
       const p=document.createElement('div');p.className='mt-'+m.role;
       if(m.role==='assistant')renderText(p,m.text);else p.textContent=m.text;
       thread.append(p);
+      if(m.sources?.length && books){
+        const cited=document.createElement('small');cited.className='mt-cited';cited.append('随问题发送：');
+        for(const s of m.sources)cited.append(sourceAnchor(books,s.pdf),s.scan?'（图文） ':'（仅 OCR） ');
+        thread.append(cited);
+      }
     }
     scroll.scrollTop=scroll.scrollHeight;
   }
@@ -147,10 +211,10 @@
   pick.onclick=()=>{if(selection)setQuote(selection.text,'',selection.page);show();};
   pet.onclick=()=>{const s=withSelection();if(s)setQuote(s.text,'',s.page);show();};
   el('.mt-close').onclick=hide;
-  for(const btn of root.querySelectorAll('[data-provider]'))btn.onclick=()=>{provider=btn.dataset.provider;drawChat();refresh();};
+  for(const btn of root.querySelectorAll('[data-provider]'))btn.onclick=()=>{provider=btn.dataset.provider;drawChat();refresh();previewBook();};
   el('.mt-remove').onclick=()=>setQuote('');
   function switchAccount(endpoint,token=''){
-    api=endpoint;pair=token;quota=null;offline=false;chats.ecnu=[];chats.gemini=[];drawChat();el('.mt-pair').hidden=true;refresh();checkStatus();
+    api=endpoint;pair=token;quota=null;offline=false;chats.ecnu=[];chats.gemini=[];drawChat();el('.mt-pair').hidden=true;refresh();previewBook();checkStatus();
   }
   el('.mt-shared').onclick=()=>switchAccount(api===sharedApi?'':sharedApi);
   el('.mt-connect').onclick=()=>{
@@ -162,7 +226,7 @@
     if(!match||Number(match[1])>65535||Number(match[1])<1024){status.textContent='请粘贴本机阅读器显示的连接码。模型密钥应填在本机设置页。';input.value='';return;}
     input.value='';switchAccount('http://127.0.0.1:'+match[1],match[2]);
   };
-  el('.mt-reset').onclick=()=>{chats[provider]=[];setQuote('');field.value='';drawChat();refresh();field.focus();};
+  el('.mt-reset').onclick=()=>{chats[provider]=[];field.value='';setQuote('');drawChat();refresh();field.focus();};
   const overlap=(a,b)=>a.width>0&&a.height>0&&a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom;
   function cropped(img,b){
     const a=img.getBoundingClientRect(), x=Math.max(a.left,b.left), y=Math.max(a.top,b.top);
@@ -218,26 +282,44 @@
     if(result.text||result.image)setQuote(result.text,result.image);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
   layer.onpointercancel=()=>{if(start)finishBox();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!layer.hidden)finishBox();else if(!panel.hidden)hide();}});
-  const combined=()=>[contextPage||place(),quote,image?'（另含框选题图）':'',field.value.trim()].filter(Boolean).join('\n\n');
-  el('.mt-fallback a').onclick=e=>{
+  el('.mt-fallback a').onclick=async e=>{
     if(provider!=='ecnu')return;
     if(!field.value.trim()){e.preventDefault();status.textContent='先写下问题，再用校园账号发送。';field.focus();return;}
-    const message=[quote||image?contextPage:place(),quote,image?'（本次只发送文字，题图请在学校对话框内另行附上。）':'',field.value.trim()].filter(Boolean).join('\n\n');
-    e.currentTarget.href='https://chat.ecnu.edu.cn/html/#/chat?submit='+encodeURIComponent(message);
+    const question=field.value.trim(),signature=campusSignature();
+    try{
+      let message;
+      if(preparedLink?.signature===signature) message=preparedLink.message;
+      else if(books && !references(question,books).length) message=plainMessage(question,{quote,sources:[]});
+      else{
+        e.preventDefault();status.textContent='正在准备随问题发送的教材文字…';
+        const attached=await attachBook(payloadInput(question,false));
+        if(campusSignature()!==signature)return;
+        preparedLink={signature,message:plainMessage(question,attached)};
+        status.textContent='文字已就绪，再点一次“用校园账号发送文字提问”即可。';return;
+      }
+      e.currentTarget.href='https://chat.ecnu.edu.cn/html/#/chat?submit='+encodeURIComponent(message);
+    }catch(err){e.preventDefault();status.textContent=err.message;}
   };
-  el('.mt-copy').onclick=async()=>{try{await navigator.clipboard.writeText(combined());status.textContent=image?'已复制文字，题图可在官方对话里单独附上。':'已复制问题和引用。';}catch{status.textContent='浏览器无法复制，请手动选中文本复制。';}};
+  el('.mt-copy').onclick=async()=>{
+    const question=field.value.trim();let attached;
+    try{attached=await attachBook(payloadInput(question,false));}catch(err){status.textContent=err.message;return;}
+    try{await navigator.clipboard.writeText(plainMessage(question,attached));status.textContent='已复制问题和引用文字。';}
+    catch{status.textContent='浏览器无法复制，请手动选中文本复制。';}
+  };
   field.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!el('.mt-send').disabled)el('form').requestSubmit();}};
   el('form').onsubmit=async e=>{
     e.preventDefault();const question=field.value.trim();if(!question){field.focus();return;}
     if(busy||el('.mt-send').disabled)return;
     busy=true;refresh();
     try{
+      const scope=place(),selectedPlace=quote||image?contextPage:scope;
+      const attached=await attachBook(payloadInput(question,true));
       const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.text.slice(0,2400)}));
       const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(70000),
-        body:JSON.stringify({provider,question,quote,image,page:quote||image?contextPage:place(),history})});
+        body:JSON.stringify({provider,question,quote:attached.quote,image:attached.image,page:selectedPlace,history})});
       const data=await response.json();
       if(!response.ok||!data.answer)throw new Error(data.error||'问答服务暂时不可用。');
-      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer});field.value='';drawChat();busy=false;refresh();checkStatus();
+      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,sources:attached.sources,scope});field.value='';drawChat();busy=false;refresh();previewBook();checkStatus();
     }catch(err){busy=false;refresh();status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题到官方对话。':err.message;el('.mt-fallback').hidden=false;}
   };
   refresh();

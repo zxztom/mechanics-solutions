@@ -37,6 +37,8 @@
 #mechanics-tutor form {background:white;display:block;margin:0;padding:4px 14px 9px}
 #mechanics-tutor textarea {display:block;resize:vertical;min-height:49px;max-height:120px;width:100%;margin:5px 0;border:1px solid #9eb8c9;border-radius:8px;padding:7px;color:var(--ink);background:#fff}
 #mechanics-tutor .mt-status {font-size:13px;color:#4a6171;margin:4px 0;line-height:1.5}
+#mechanics-tutor .mt-book,#mechanics-tutor .mt-cited {display:block;font-size:13px;line-height:1.5;color:#425d70}
+#mechanics-tutor .mt-book a,#mechanics-tutor .mt-cited a {margin-left:3px}
 #mechanics-tutor .mt-foot {justify-content:space-between}
 #mechanics-tutor .mt-send {flex:none;color:white;background:var(--blue);border:0;padding:7px 16px}
 #mechanics-tutor .mt-fallback {justify-content:space-between;flex-wrap:wrap;margin-top:5px;font-size:13px}

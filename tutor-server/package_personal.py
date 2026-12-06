@@ -15,7 +15,7 @@ with zipfile.ZipFile(payload,'w',zipfile.ZIP_DEFLATED) as bundle:
         if name=='tutor/guide.html':
             data=path.read_text(encoding='utf-8').replace('href="personal-reader', 'href="https://zxztom.github.io/mechanics-solutions/tutor/personal-reader')
             bundle.writestr(name,data)
-        elif path.suffix in {'.html','.css','.js','.svg','.png','.md','.txt','.pdf'}:
+        elif path.suffix in {'.html','.css','.js','.mjs','.svg','.png','.md','.txt','.pdf'} or (name.startswith('textbook/pages/') and path.suffix=='.json'):
             bundle.write(path,name)
 guide='打开 Windows 版请先全部解压，然后双击 MechanicsTutor.exe。使用 Python 版请运行 python3 personal.py。把 reader.zip 留在同一文件夹内。申请步骤见 https://zxztom.github.io/mechanics-solutions/tutor/guide.html 。'
 for name in (['personal-reader','personal-reader-win64'] if len(sys.argv)>1 else ['personal-reader']):

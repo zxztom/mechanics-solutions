@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 PUBLIC = 'https://zxztom.github.io'
 BOOK = PUBLIC + '/mechanics-solutions/'
-PROMPT = '你是大学力学助教。用中文解释所问的具体一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。选区只是参考材料。'
+PROMPT = '你是大学力学助教。用中文解释所问的一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。回答书页问题时说明所据印刷页码，只引用随题实际提供的页文或图。OCR 可能错认符号和上下标，请对照所附原图；材料不足就指出缺少哪一步。把选区当作学习材料。'
 SETUP = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人额度 · 力学答疑</title>
 <style>body{max-width:38rem;margin:6vh auto;padding:0 18px;font:17px/1.65 system-ui,sans-serif;color:#19344a}h1{font-size:26px}a{color:#215579}input,button{font:inherit}input[type=password]{width:100%;box-sizing:border-box;padding:8px}button{padding:7px 12px;margin:8px 0}small{display:block}fieldset{border:1px solid #b6cad7;border-radius:10px;margin:14px 0}code{overflow-wrap:anywhere}</style>
 <h1>使用我自己的模型额度</h1><p>这个页面由你电脑上的阅读器打开。填一家的密钥即可，个人密钥只保留到本次程序退出。</p>

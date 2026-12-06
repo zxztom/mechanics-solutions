@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>舒幼生《力学（物理类）（第二版）》原书</title>
+  <link rel="stylesheet" href="../chapter-05/study.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <main class="book">
+    <header class="book-header">
+      <nav class="backlinks" aria-label="相关内容">
+        <a href="../index.html">习题讲义</a><a href="?pdf=7" data-jump="7">原书目录</a>
+      </nav>
+      <h1>力学（物理类）<span>第二版</span></h1>
+      <p class="byline">舒幼生 编著</p>
+    </header>
+    <div class="book-controls">
+      <form id="jump" novalidate>
+        <select id="number-kind" aria-label="页码类型"><option value="print">印刷页</option><option value="scan">扫描页</option></select>
+        <input id="number" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="目标页码" aria-describedby="jump-error">
+        <button type="submit">跳转</button>
+      </form>
+      <nav class="paging" aria-label="翻页">
+        <a id="previous">上一页</a><a id="next">下一页</a>
+      </nav>
+    </div>
+    <p id="jump-error" class="error" role="alert" hidden></p>
+    <div class="page-bar">
+      <h2 id="location" aria-live="polite">正在打开原书</h2>
+      <div class="views" role="group" aria-label="阅读方式">
+        <button type="button" id="view-scan" aria-pressed="true">原页</button><button type="button" id="view-text" aria-pressed="false">文字</button>
+      </div>
+    </div>
+    <p class="instructions">选中文字可直接问助教。公式与图示请对照原页，用助教里的「框选讲义」截取。</p>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <button id="retry" type="button" hidden>重新加载本页</button>
+    <article id="reader" aria-label="教材正文" aria-busy="true">
+      <div id="sheet" hidden></div>
+      <div id="transcript" hidden></div>
+      <aside id="verified" hidden><strong>本页校对摘要</strong><p></p></aside>
+    </article>
+    <nav class="page-end" aria-label="页末翻页" hidden>
+      <a id="previous-end">上一页</a><a id="next-end">下一页</a>
+    </nav>
+    <noscript>打开浏览器的 JavaScript 功能后，即可逐页翻阅和选取文字。</noscript>
+  </main>
+  <script type="module" src="reader.mjs"></script>
+  <script defer src="../tutor/assistant.js"></script>
+</body>
+</html>
