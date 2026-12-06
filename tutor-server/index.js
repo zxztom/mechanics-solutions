@@ -4,19 +4,22 @@ const campusUrl = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions';
 const providers = {
   ecnu: {model:'ecnu-max', key:'ECNU_API_KEY', url:campusUrl},
   ecnuplus: {model:'ecnu-plus', key:'ECNU_API_KEY', url:campusUrl},
-  gemini: {model:'gemini-4-hydrogen', key:'GEMINI_API_KEY'},
-  deepseek: {model:'deepseek-flash', key:'DEEPSEEK_API_KEY', url:'https://api.deepseek.com/chat/completions'},
-  bailian: {model:'qwen3.7-plus', key:'DASHSCOPE_API_KEY', url:'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'}
+  gemini: {model:'gemini-4-hydrogen', key:'GEMINI_API_KEY'}
 };
 function modelId(provider,env) {
   return (provider==='gemini' && env.GEMINI_MODEL) || providers[provider].model;
 }
+// Country codes from Google's Gemini API supported regions list, 2026-12-06.
+// Only use runtime-provided visitor geography. Browser settings are not location evidence.
+const googleRegions = new Set((
+  'AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BE BZ BJ BM BT BO BA BW BR IO BN BG BF BI CV KH CM CA BQ KY CF TD CL CX CC CO KM CK CR CI HR CW CZ CD DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF TF GA GM GE DE GH GI GR GL GD GU GT GG GN GW GY HT HM HN HU IS IN ID IQ IE IM IL IT JM JP JE JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NE NG NU NF MP MK NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA CY CG RO RW RE BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TK TO TT TN TM TC TV TR UG UA AE GB US UM UY VI UZ VU VA VE VN WF EH YE ZM ZW AX'
+).split(' '));
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
     'Access-Control-Allow-Origin':origin,'Vary':'Origin','X-Content-Type-Options':'nosniff'}
 });
 
-async function readBody(request) {
+async function readBody(request, maximumBytes = 640000) {
   const reader = request.body?.getReader();
   if (!reader) return null;
   const decoder = new TextDecoder();
@@ -25,7 +28,7 @@ async function readBody(request) {
     const {done,value} = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > 640000) { await reader.cancel(); return null; }
+    if (size > maximumBytes) { await reader.cancel(); return null; }
     input += decoder.decode(value, {stream:true});
   }
   return JSON.parse(input + decoder.decode());
@@ -47,8 +50,6 @@ async function answer(x,env) {
     const content = x.image ? [{type:'text',text:prompt},{type:'image_url',image_url:{url:x.image}}] : prompt;
     const messages=[{role:'system',content:system},...x.history.map(m=>({role:m.role,content:m.text})),{role:'user',content}];
     const body={model,max_tokens:1800,messages};
-    if(x.provider==='deepseek') body.thinking={type:'disabled'};
-    if(x.provider==='bailian') body.enable_thinking=false;
     response = await fetch(provider.url, {
       method:'POST',signal,redirect:'manual', headers:{'Content-Type':'application/json',Authorization:'Bearer '+env[provider.key]},
       body:JSON.stringify(body)
@@ -85,15 +86,60 @@ async function answer(x,env) {
   }
   return typeof result === 'string' && result.trim() ? json({answer:result.slice(0,20000),model}) : json({error:'这次没有返回解答，可以换个问法。'},502);
 }
+const feedbackColumns = 'id, body, created_at AS createdAt';
+function positiveId(value) {
+  return typeof value === 'string' && /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
+}
+async function feedback(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === '/feedback/hide' && request.method === 'POST') {
+    // The private moderation tool authenticates separately from the public reader.
+    if (!env.FEEDBACK_ADMIN_KEY || request.headers.get('Authorization') !== 'Bearer ' + env.FEEDBACK_ADMIN_KEY) {
+      return json({error:'需要站长权限。'},403);
+    }
+    const id = url.searchParams.get('id');
+    if (!positiveId(id)) return json({error:'留言编号无效。'},400);
+    const item = await env.DB.prepare('UPDATE site_feedback SET hidden = 1 WHERE id = ? RETURNING id').bind(Number(id)).first();
+    return item ? json({hidden:item.id}) : json({error:'没有这个编号的留言。'},404);
+  }
+  if (url.pathname !== '/feedback') return json({error:'没有这个地址。'},404);
+  if (request.method === 'GET') {
+    const before = url.searchParams.get('before');
+    if (before !== null && !positiveId(before)) return json({error:'分页位置无效。'},400);
+    const query = 'SELECT ' + feedbackColumns + ' FROM site_feedback WHERE hidden = 0';
+    const clause = ' ORDER BY id DESC LIMIT 21';
+    const statement = before === null ? env.DB.prepare(query + clause) : env.DB.prepare(query + ' AND id < ?' + clause).bind(Number(before));
+    const {results} = await statement.all();
+    const items = results.slice(0,20);
+    return json({items,nextBefore:results.length > items.length ? items.at(-1).id : null});
+  }
+  if (request.method !== 'POST') return json({error:'请使用网页上的匿名发布按钮。'},405);
+  if (request.headers.get('Origin') !== origin || request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
+    return json({error:'请从网站建议页提交。'},403);
+  }
+  let data;
+  try { data = await readBody(request,10000); } catch { return json({error:'留言格式有误。'},400); }
+  const body = typeof data?.body === 'string' ? data.body.trim() : '';
+  const length = [...body].length;
+  if (length < 2 || length > 1000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(body)) return json({error:'请填写 2–1000 个字的公开建议。'},400);
+  if (typeof data?.requestId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(data.requestId)) return json({error:'请刷新页面再发布。'},400);
+  const key = data.requestId.toLowerCase();
+  const inserted = await env.DB.prepare('INSERT INTO site_feedback (request_id, body, created_at) VALUES (?, ?, ?) ON CONFLICT(request_id) DO NOTHING RETURNING ' + feedbackColumns)
+    .bind(key, body, new Date().toISOString()).first();
+  if (inserted) return json({item:inserted},201);
+  const previous = await env.DB.prepare('SELECT ' + feedbackColumns + ' FROM site_feedback WHERE request_id = ? AND hidden = 0').bind(key).first();
+  return previous?.body === body ? json({item:previous}) : json({error:'这次提交已处理，请刷新留言列表。'},409);
+}
 export default {async fetch(request,env) {
   const path = new URL(request.url).pathname;
   const country=request.cf?.country;
   const geminiRegion=!country || ['XX','T1'].includes(country) ? 'unknown'
-    : ['CN','HK','MO'].includes(country) ? 'unavailable' : 'eligible-for-check';
+    : googleRegions.has(country) ? 'eligible-for-check' : 'unavailable';
   const geminiRestricted=geminiRegion!=='eligible-for-check';
   if (request.headers.get('Origin') && request.headers.get('Origin')!==origin) return json({error:'请从力学讲义提问。'},403);
   if(request.method==='OPTIONS') return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600','Vary':'Origin'}});
   try {
+    if (path === '/feedback' || path.startsWith('/feedback/')) return await feedback(request,env);
     if (request.method==='GET' && path==='/status') {
       const available={}, models={};
       for(const [id,provider] of Object.entries(providers)){
@@ -116,6 +162,7 @@ export default {async fetch(request,env) {
     const kind=/redirect/i.test(message)?'redirect':/time.?out|abort/i.test(message)?'timeout':
       /fetch|network|connect|socket|dns|tls/i.test(message)?'network':/not a function|not defined|not implemented/i.test(message)?'runtime':'other';
     console.warn('Tutor request failed',kind);
+    if (path.startsWith('/feedback')) return json({error:'暂时无法读写网站建议，请稍后重试。'},503);
     return json({error:kind==='timeout'?'模型响应超时，请稍后再试。':'问答服务暂时无法连接模型，可以稍后重试或使用校园账号提问。'},503);
   }
 }};

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网站使用建议｜舒幼生《力学》学习讲义</title>
+  <link rel="stylesheet" href="../ui/reader.css">
+  <link rel="stylesheet" href="feedback.css">
+</head>
+<body class="ui-library suggestions">
+<header class="ui-mast">
+  <div class="ui-wrap">
+    <a class="ui-wordmark" href="../index.html#home">舒幼生《力学》学习讲义</a>
+    <nav class="ui-nav" aria-label="学习网站导航">
+      <a href="../index.html?find=1#home">找习题</a><a href="../textbook/index.html">读原书</a><a href="../downloads.html">下载</a><a href="../tutor/guide.html">助教指南</a><a href="index.html" aria-current="page">使用建议</a>
+    </nav>
+  </div>
+</header>
+<main class="ui-wrap">
+  <header class="suggestion-intro">
+    <h1>网站使用建议</h1>
+    <p>哪个入口难找？哪一步最费劲？把你的使用体验或想要的功能写在这里。</p>
+    <nav class="ui-stops" aria-label="本页跳转"><a href="#write">写建议</a><a href="#public">看公开建议</a></nav>
+  </header>
+  <section id="open-online" class="ui-section ui-panel" hidden>
+    <h2>在线建议区</h2>
+    <p>这份讲义在本机打开。到网站的公开建议区，即可查看留言、匿名发布。</p>
+    <a class="ui-action primary" href="https://zxztom.github.io/mechanics-solutions/feedback/index.html">打开在线建议区</a>
+  </section>
+  <div class="suggestion-columns" id="discussion">
+    <section class="suggestion-compose ui-panel" aria-labelledby="write">
+      <h2 id="write" tabindex="-1">写建议</h2>
+      <p id="privacy-note">无需登录，发布后所有人都能看到。请勿填写姓名、联系方式或 API 密钥。</p>
+      <form id="suggestion-form" novalidate>
+        <label for="suggestion-body">建议内容</label>
+        <textarea id="suggestion-body" name="body" rows="6" required aria-describedby="privacy-note write-hint" placeholder="例如：手机上翻完一页原书后，我想直接跳到指定页。"></textarea>
+        <div class="compose-meta"><span id="write-hint">2–1000 字</span><span id="char-count" aria-hidden="true">0 / 1000</span></div>
+        <p class="form-message problem" id="send-error" role="alert" hidden></p>
+        <button id="submit-suggestion" class="ui-action primary" type="submit" disabled>匿名发布</button>
+        <p class="form-message" id="sent" role="status" aria-live="polite"></p>
+      </form>
+      <noscript>请开启 JavaScript，以便查看和发布公开建议。</noscript>
+    </section>
+    <section class="suggestion-feed" aria-labelledby="public">
+      <div class="feed-heading"><div><h2 id="public" tabindex="-1">公开建议</h2><p>最新发布在前</p></div><button class="ui-action" id="reload" type="button">刷新</button></div>
+      <p class="list-message" id="list-status" role="status" aria-live="polite">正在加载…</p>
+      <ol id="suggestions" class="public-list" aria-label="公开建议列表"></ol>
+      <button id="more" class="ui-action" type="button" hidden>加载更早的建议</button>
+    </section>
+  </div>
+</main>
+<script defer src="feedback.js"></script>
+</body>
+</html>

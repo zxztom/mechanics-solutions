@@ -7,13 +7,25 @@
   const prefKey='mechanics-tutor-v1:';
   function preference(name){try{return sessionStorage.getItem(prefKey+name);}catch{return null;}}
   function remember(name,value){try{sessionStorage.setItem(prefKey+name,value);}catch{}}
-  let api=localReader?location.origin:(preference('account')==='personal'?'':sharedApi), pair='';
+  function parsePair(value){
+    const match=/^(\d{1,5})\.([A-Za-z0-9_-]{32})$/.exec(value);
+    if(!match || Number(match[1])<1024 || Number(match[1])>65535)return null;
+    return {endpoint:'http://127.0.0.1:'+match[1],token:match[2]};
+  }
+  let api=localReader?location.origin:sharedApi, pair='';
+  if(location.origin==='https://zxztom.github.io' && location.pathname.startsWith('/mechanics-solutions/') && location.hash.startsWith('#tutor-pair=')){
+    const pairing=parsePair(location.hash.slice('#tutor-pair='.length));
+    history.replaceState(history.state,'',location.pathname+location.search);
+    if(pairing){api=pairing.endpoint;pair=pairing.token;}
+  }
+  const sharedIds=['ecnu','ecnuplus','gemini'];
   const providers = {
     ecnu:{name:'DeepSeek',service:'华师大 ChatECNU',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'ecnu-max',avatar:'ecnu',campus:true,guide:'ecnu'},
     ecnuplus:{name:'千问',service:'华师大 ChatECNU',label:'Qwen3.8-Flash-Next',model:'ecnu-plus',avatar:'qwen',campus:true,guide:'ecnu'},
     deepseek:{name:'DeepSeek',service:'DeepSeek 开放平台',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'deepseek-flash',avatar:'ecnu',guide:'deepseek'},
     bailian:{name:'千问',service:'阿里云百炼（北京）',label:'Qwen3.7-Plus',model:'qwen3.7-plus',avatar:'qwen',guide:'bailian'},
-    gemini:{name:'Gemini',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'}
+    gemini:{name:'Gemini',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'},
+    custom:{name:'个人助教',service:'自定义接口',label:'自定义模型',model:'',avatar:'',guide:'custom'}
   };
   const style = document.createElement('link');
   style.rel='stylesheet'; style.href=new URL('assistant.css',assets); document.head.append(style);
@@ -21,38 +33,32 @@
   root.innerHTML='<button type="button" class="mt-pet" aria-controls="mt-panel" aria-expanded="false"><img alt=""><span></span></button>'+
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
     '<section id="mt-panel" role="dialog" aria-label="力学答疑" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-close" aria-label="收起问答">×</button></header>'+
-    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">模型与接口</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><small class="mt-model-id"></small>'+
-    '<p class="mt-intro" hidden>共享额度由站长提供，点击发送时才会把问题和引用交给模型。</p>'+
-    '<details class="mt-account-options"><summary>额度与连接设置</summary><div class="mt-account"><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button><a class="mt-guide" target="_blank" rel="noopener">个人接口指南</a></div>'+
+    '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select>'+
+    '<details class="mt-account-options"><summary>使用自己的接口</summary><p class="mt-account-note"></p><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">下载与设置阅读器</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
     '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，再点「框选讲义」把图一起带上。</dd>'+
-    '<dt>选择回答方式</dt><dd>校园账号会在 ChatECNU 新页面回答文字问题。想在这里看图、追问，可连接自己的个人阅读器，或使用已启用的站长额度。</dd></dl></div>'+
+    '<dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
     '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
-    '<form><div class="mt-tools"><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
-    '<textarea rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="哪一步没看懂？也可以写“第243页附注为什么这样写？”"></textarea>'+
-    '<div class="mt-book" aria-live="polite"></div>'+
-    '<p class="mt-status" role="status"></p><div class="mt-foot"><button class="mt-send" type="submit">提问</button><a class="mt-setup" target="_blank" rel="noopener" hidden>设置个人接口</a><button type="button" class="mt-use-campus" hidden>改用华师大</button>'+
-    '<div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div><small class="mt-privacy"></small></form>'+
-    '<footer><a target="_blank" rel="noopener" href="https://github.com/Pal-AI-Lab/Coopanion">角色绘制 · Coopanion</a></footer></section>'+
+    '<form><div class="mt-tools"><label for="mt-question">你的问题</label><button type="button" class="mt-area">框选讲义</button><button type="button" class="mt-reset">新对话</button></div>'+
+    '<textarea id="mt-question" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="例如：第 243 页附注为什么这样写？"></textarea>'+
+    '<div class="mt-book" aria-live="polite"></div><label class="mt-image-option" hidden><input type="checkbox">附上教材图片 <small></small></label>'+
+    '<p class="mt-status" role="status"></p><div class="mt-foot"><button class="mt-send" type="submit">提问</button><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
+    '<div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div></form>'+
+    '</section>'+
     '<div class="mt-layer" hidden><button type="button" class="mt-cancel">拖出选区 · 点此取消</button><div class="mt-rect" hidden></div></div>';
   document.body.append(root);
   const el=s=>root.querySelector(s), panel=el('#mt-panel'), pet=el('.mt-pet'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
   const field=el('textarea'), status=el('.mt-status'), thread=el('.mt-thread'), scroll=el('.mt-scroll');
   const picker=el('.mt-model');
-  for(const campus of [true,false]){
-    const group=document.createElement('optgroup');
-    group.label=campus?'华东师范大学':'模型开放平台';
-    for(const [id,config] of Object.entries(providers)){
-      if(Boolean(config.campus)===campus)group.append(new Option(config.service+' · '+config.label,id));
-    }
-    picker.append(group);
-  }
-  const preferredProvider=preference('provider');
-  let manualProvider=Object.hasOwn(providers,preferredProvider);
+  const scopeKey=()=>api===sharedApi?'shared-provider':'personal-provider';
+  const allowedIds=()=>api===sharedApi?sharedIds:Object.keys(providers);
+  const preferredProvider=preference(scopeKey()) || preference('provider');
+  let manualProvider=allowedIds().includes(preferredProvider);
   let provider=manualProvider?preferredProvider:'ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null, offline=false, selectionPdf=0;
-  let initialModel=!manualProvider,statusSequence=0;
-  el('.mt-account-options').open=!api;
+  let initialModel=api===sharedApi || !manualProvider,statusSequence=0;
+  let googleSetup=false;
+  const imageChoices=new Map();
   function emptyChats(){return Object.fromEntries(Object.keys(providers).map(id=>[id,[]]));}
   const sharedChats=emptyChats();
   let chats=api===sharedApi?sharedChats:emptyChats();
@@ -114,12 +120,12 @@
         }
       }else{
         const a=document.createElement('a');a.href=bookHref;a.target='_blank';a.rel='noopener';a.textContent='查看原书';
-        node.append('写“第243页”即可按页提问。',a);
+        node.append(a);
       }
     }catch(err){node.textContent=err.message;}
   }
   function payloadInput(question,withImage){
-    return {question,withImage,selectionText:quote,selectionImage:image};
+    return {question,withImage,selectionText:quote,selectionImage:withImage?image:''};
   }
   async function attachBook(input){
     const module=await loadBooks();
@@ -146,89 +152,105 @@
   document.addEventListener('textbookpagechange',()=>{if(selectionPdf && selectionPdf!==viewPdf())setQuote('');previewBook();});
   window.addEventListener('hashchange',()=>{if((quote||image) && contextPage!==place())setQuote('');previewBook();});
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
+  function modelIds(q){
+    if(api===sharedApi)return sharedIds;
+    if(!q)return [provider];
+    // A local reader advertises only the accounts that the reader configured.
+    const configured=allowedIds().filter(id=>q.providers[id]);
+    if(manualProvider && !configured.includes(provider))configured.push(provider);
+    return configured.length?configured:[provider];
+  }
   function refresh() {
-    const config=providers[provider];
-    const personal=api && api!==sharedApi;
+    const config=providers[provider], personal=api!==sharedApi;
     const effectiveModel=quota?.models?.[provider] || config.model;
-    const available=Boolean(quota?.providers?.[provider]);
-    const restricted=provider==='gemini' && quota?.geminiRestricted;
-    const unknownRegion=provider==='gemini' && api===sharedApi && quota?.geminiRegion==='unknown';
-    const exhausted=quota?.unlimited!==true && quota?.remaining===0;
-    const ready=Boolean(api && available && !offline && !restricted && !exhausted);
-    const oldReader=personal && quota && !Object.hasOwn(quota.providers,provider);
-    const checking=Boolean(api && !quota && !offline);
-    const guide=el('.mt-guide');
-    const guideUrl=new URL('guide.html#'+config.guide,assets);
-    guide.href=localReader && !oldReader?'/setup':guideUrl;
-    guide.textContent=localReader && !oldReader?'管理我的个人密钥':'个人接口指南';
-    el('.mt-connect').hidden=localReader;
+    const restricted=!personal && provider==='gemini' && Boolean(quota?.geminiRestricted);
+    const unknownRegion=restricted && quota?.geminiRegion==='unknown';
+    const exhausted=!personal && quota?.unlimited!==true && quota?.remaining===0;
+    const ready=Boolean(quota?.providers?.[provider] && !offline && !restricted && !exhausted);
+    const checking=!quota && !offline;
+    const canOpenGoogle=provider==='gemini' && (!restricted || unknownRegion);
+    const options=el('.mt-account-options'),guide=el('.mt-guide');
+    options.querySelector('summary').textContent=personal?'管理我的接口':'使用自己的接口';
+    const setupSection=provider==='custom'?'custom':provider==='gemini'?'google':'';
+    const localSetup=personal?new URL('/setup'+(setupSection?'#'+setupSection:''),api).href:'';
+    guide.href=personal?localSetup:new URL('guide.html#'+(googleSetup?'google-personal':'install'),assets);
+    guide.textContent=personal?'打开本机接口设置':googleSetup?'Google 密钥与阅读器设置':'下载与设置阅读器';
+    el('.mt-account-note').textContent=personal?'在本机设置中添加接口或修改模型，保存后回到这里。':
+      googleSetup?'在电脑的个人阅读器填入 Google 密钥，确认年满 18 岁并身处支持地区，再连接本机。':
+      '用个人阅读器连接校园、DeepSeek 官方、百炼、Google 或自定义模型。已有阅读器可直接连接。';
+    el('.mt-connect').hidden=localReader || Boolean(pair);
+    el('.mt-connect').disabled=el('.mt-shared').disabled=busy;
     el('.mt-connect').setAttribute('aria-expanded',String(!el('.mt-pair').hidden));
-    el('.mt-connect').textContent=pair?'断开本机':'连接本机';
-    el('.mt-shared').hidden=localReader;
-    el('.mt-shared').textContent=api===sharedApi?'改用个人额度':'使用站长额度';
-    el('.mt-intro').hidden=api!==sharedApi || chats[provider].length>0 || (quota && !ready) || offline;
-    el('.mt-shared').disabled=el('.mt-connect').disabled=busy;
-    for (const img of [pet.querySelector('img'),el('.mt-head img')]) img.src=new URL(config.avatar+'.png',assets);
+    el('.mt-shared').hidden=!pair;
+    for(const img of [pet.querySelector('img'),el('.mt-head img')]){
+      img.hidden=!config.avatar;
+      if(config.avatar)img.src=new URL(config.avatar+'.png',assets);
+      else img.removeAttribute('src');
+    }
     pet.querySelector('span').textContent='问'+config.name;
     pet.setAttribute('aria-label','向'+config.name+'提问');
+    pet.setAttribute('aria-expanded',String(!panel.hidden));
     el('.mt-head small').textContent=config.name;
-    picker.value=provider;picker.disabled=busy;
+    const ids=modelIds(quota);
+    if(ids.join(',')!==Array.from(picker.options,o=>o.value).join(','))picker.replaceChildren(...ids.map(id=>new Option('',id)));
     for(const option of picker.options){
       const item=providers[option.value],actual=quota?.models?.[option.value];
-      const text=item.service+' · '+(actual && actual!==item.model?actual:item.label);
+      const compactService=item.campus?'华师大':option.value==='gemini'?'Google':item.service;
+      const unavailable=!personal && quota && (!quota.providers[option.value] || (option.value==='gemini' && quota.geminiRestricted));
+      const text=(actual && actual!==item.model?actual:item.label)+' · '+compactService+(unavailable?'（共享暂不可用）':'');
       if(option.textContent!==text)option.textContent=text;
     }
-    const shownVersion=effectiveModel===config.model?config.version:'';
-    el('.mt-model-id').textContent='API 模型 '+effectiveModel+(shownVersion?' · '+shownVersion:'');
-    const hint=el('.mt-privacy');
-    hint.textContent=config.campus && !ready?'校园入口发送文字，回答及最终模型以 ChatECNU 页面为准。':
-      ready?'发送到'+config.service+'的内容包括问题及所引用的材料。':'';
-    hint.hidden=!hint.textContent;
+    picker.value=provider;picker.disabled=busy;
+    const imageOption=el('.mt-image-option');
+    imageOption.hidden=!personal;
+    const imageInput=imageOption.querySelector('input');
+    imageInput.checked=imageChoices.get(provider) ?? provider!=='custom';
+    imageInput.disabled=busy;
+    imageOption.querySelector('small').textContent=imageInput.checked?'':'仅发送引用文字';
+    el('.mt-model-id').textContent=config.service+' · '+(effectiveModel||'请先配置模型')+(effectiveModel===config.model && config.version?' · '+config.version:'');
     const fallback=el('.mt-fallback a');
-    fallback.hidden=busy || !config.campus;
-    fallback.classList.toggle('mt-primary',!ready);
-    if(config.campus){
+    const showCampusLink=config.campus && !busy;
+    const showStudioLink=canOpenGoogle && !ready && !busy && !checking;
+    fallback.hidden=!showCampusLink && !showStudioLink;
+    fallback.classList.toggle('mt-primary',Boolean(showCampusLink && !ready));
+    if(showCampusLink){
       fallback.href='https://chat.ecnu.edu.cn/html/';
       fallback.textContent='用校园账号发送文字提问';
-      fallback.title='使用自己的校园账号在 ChatECNU 新页面发送文字。模型由学校页面决定。';
-    }else if(provider==='gemini' && (!restricted || unknownRegion) && !ready && !busy && !checking){
-      fallback.hidden=false;fallback.classList.toggle('mt-primary',unknownRegion);
+      fallback.title='在 ChatECNU 新页面用自己的校园账号回答';
+    }else if(showStudioLink){
       fallback.href='https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen';
       fallback.textContent='在 Google AI Studio 打开 Hydrogen';
       fallback.title='在新标签页打开 Google 官方模型，手动粘贴问题';
     }
+    el('.mt-copy').hidden=busy || ready || checking || (!showCampusLink && !showStudioLink && !offline);
+    el('.mt-personal-google').hidden=personal || !showStudioLink;
     const setup=el('.mt-setup');
-    setup.href=oldReader?new URL('guide.html#install',assets):guide.href;
-    setup.textContent=oldReader?'更新个人阅读器':'配置'+(provider==='gemini'?' Gemini':provider==='deepseek'?' DeepSeek':'百炼')+' 接口';
-    setup.hidden=busy || ready || Boolean(config.campus) || Boolean(restricted);
-    const useCampus=el('.mt-use-campus');
-    useCampus.hidden=busy || ready || Boolean(config.campus);
-    useCampus.classList.toggle('mt-primary',Boolean(restricted && !unknownRegion));
+    setup.hidden=busy || !personal || ready || checking;
+    setup.href=localSetup || guide.href;
+    setup.textContent=provider==='gemini'?'在本机设置 Google 密钥':'打开本机接口设置';
+    el('.mt-use-campus').hidden=busy || ready || Boolean(config.campus) || checking || personal;
+    el('.mt-use-campus').classList.toggle('mt-primary',Boolean(restricted || (!personal && !ready && !config.campus)));
     const send=el('.mt-send');
-    send.hidden=!busy && !ready;
-    send.disabled=busy||!ready;
+    send.hidden=!busy && !ready;send.disabled=busy || !ready;
     send.textContent=busy?'正在解答…':'提问';
-    el('.mt-area').disabled=el('.mt-reset').disabled=busy;
-    el('.mt-remove').disabled=busy;field.readOnly=busy;
+    el('.mt-reset').hidden=!chats[provider].length;
+    el('.mt-area').disabled=el('.mt-reset').disabled=el('.mt-remove').disabled=busy;
+    field.readOnly=busy;
     let message='';
-    if(busy)message='正在为你查阅材料并解答。';
-    else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享额度…';
-    else if(offline)message=personal?'未连上本机。请保持个人阅读器开启，或直接在本机讲义中提问。':'当前网络连不上站内答疑。';
+    if(busy)message='正在准备引用并解答…';
+    else if(checking)message=personal?'正在连接本机阅读器…':'正在检查共享模型…';
+    else if(offline)message=personal?'未连上本机。请保持阅读器开启，再重新打开助教。':'当前网络连不上共享助教。';
     else if(restricted){
-      message=unknownRegion?'共享服务无法确认访问地区，站内 Gemini 暂时不可用。可以复制问题与引用，到 AI Studio 粘贴。能否使用由 Google 根据你的地区和账号权限判断。':'当前访问地区未开放 Gemini 站内答疑。';
-      if(!unknownRegion && !quota.models && !available)message='共享 Gemini 暂时不可用。';
-      if(quota.configured?.gemini===false)message+=' 站长也尚未设置 Gemini 密钥。';
-    }
-    else if(oldReader)message='这台电脑的阅读器版本较早。请从个人接口指南下载新版，再连接此模型。';
-    else if(api && !available)message=personal?'这个接口尚未设置个人密钥，请在本机设置中填写。':'站长尚未启用这个接口。';
-    else if(exhausted)message='当前共享服务的可用次数已用完，可以选择个人接口或校园线路。';
+      message=unknownRegion?'共享服务无法确认访问地区。可改用华师大；要使用 Gemini，可用个人密钥或前往 AI Studio，由 Google 核验地区和账号。':'当前访问地区未开放 Gemini 站内答疑。';
+    }else if(!quota?.providers?.[provider]){
+      message=personal?'请在本机设置添加接口。':config.campus?'共享模型暂未开通。华师大同学可用校园账号继续。':'站长尚未启用这个共享模型。';
+    }else if(exhausted)message='当前共享服务的可用次数已用完。';
     else if(ready){
       if(personal)message='使用我的个人额度，由本机直接发送。';
       else if(quota.unlimited===true)message='站长共享额度 · 本站不限次数';
       else if(Number.isFinite(quota.remaining) && Number.isFinite(quota.limit))message='站长共享额度 · '+quota.remaining+' / '+quota.limit+' 次';
       else message='站长共享额度';
     }
-    else if(!config.campus)message='先配置这个平台的密钥，或选择已有额度的回答方式。';
     status.textContent=message;
   }
   async function checkStatus(){
@@ -241,12 +263,15 @@
       if(!r.ok) throw new Error();
       const q=await r.json(); if(!q.providers) throw new Error();
       if(sequence!==statusSequence)return;
+      if(target!==sharedApi && Number.isInteger(quota?.settingsRevision) && quota.settingsRevision!==q.settingsRevision){
+        chats=emptyChats();imageChoices.clear();drawChat();previewBook();
+      }
       quota=q;offline=false;
-      if(initialModel && !manualProvider){
+      if((initialModel && (target===sharedApi || !manualProvider)) || !modelIds(q).includes(provider)){
         initialModel=false;
         const canUse=id=>q.providers[id] && !(id==='gemini' && q.geminiRestricted);
         if((q.unlimited===true || q.remaining!==0) && !canUse(provider)){
-          const first=Object.keys(providers).find(canUse);
+          const first=modelIds(q).find(canUse);
           if(first){provider=first;drawChat();previewBook();}
         }
       }
@@ -263,6 +288,9 @@
     panel.hidden=true; pet.hidden=false; pet.setAttribute('aria-expanded','false');
     (returnFocus?.isConnected && !returnFocus.hidden && returnFocus!==document.body ? returnFocus:pet).focus({preventScroll:true});
   }
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && !panel.hidden && !busy && api!==sharedApi)checkStatus();
+  });
   function setQuote(text,img='',page=place(),focus=null){
     quote=clean(text); image=img; contextPage=page;
     selectionRevision++;bookFocus=focus;
@@ -347,8 +375,9 @@
   pick.onclick=()=>{if(selection)setQuote(selection.text,'',selection.page,selection.focus);show();};
   pet.onclick=()=>{const s=withSelection();if(s)setQuote(s.text,'',s.page,s.focus);show();};
   el('.mt-close').onclick=hide;
-  picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember('provider',provider);drawChat();refresh();previewBook();};
-  el('.mt-use-campus').onclick=()=>{picker.value='ecnu';picker.onchange();field.focus({preventScroll:true});};
+  picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember(scopeKey(),provider);drawChat();refresh();previewBook();};
+  el('.mt-image-option input').onchange=e=>{imageChoices.set(provider,e.currentTarget.checked);refresh();};
+  el('.mt-use-campus').onclick=()=>{picker.value=sharedIds.find(id=>providers[id].campus && quota?.providers?.[id]) || 'ecnu';picker.onchange();field.focus({preventScroll:true});};
   el('.mt-help').onclick=()=>{
     const help=el('.mt-help-content');help.hidden=!help.hidden;
     el('.mt-help').setAttribute('aria-expanded',String(!help.hidden));
@@ -357,23 +386,32 @@
   el('.mt-remove').onclick=()=>setQuote('');
   function switchAccount(endpoint,token=''){
     api=endpoint;pair=token;quota=null;offline=false;
-    if(!localReader)remember('account',endpoint===sharedApi?'shared':'personal');
-    initialModel=!manualProvider;
-    chats=endpoint===sharedApi?sharedChats:emptyChats();
-    drawChat();el('.mt-pair').hidden=true;el('.mt-account-options').open=!endpoint;refresh();previewBook();checkStatus();
+    // A pairing code stays in this tab's memory; a reload starts on the shared account.
+    const saved=googleSetup && token?'gemini':preference(scopeKey());
+    manualProvider=allowedIds().includes(saved);
+    provider=manualProvider?saved:'ecnu';initialModel=endpoint===sharedApi || !manualProvider;
+    chats=endpoint===sharedApi?sharedChats:emptyChats();imageChoices.clear();
+    googleSetup=false;
+    drawChat();el('.mt-pair').hidden=true;el('.mt-account-options').open=false;refresh();previewBook();checkStatus();
   }
-  el('.mt-shared').onclick=()=>switchAccount(api===sharedApi?'':sharedApi);
-  el('.mt-connect').onclick=()=>{
-    if(pair){switchAccount('');return;}
-    if(api===sharedApi)switchAccount('');
-    el('.mt-pair').hidden=!el('.mt-pair').hidden;
-    el('.mt-connect').setAttribute('aria-expanded',String(!el('.mt-pair').hidden));
-    if(!el('.mt-pair').hidden)el('.mt-pair input').focus();
+  el('.mt-shared').onclick=()=>{switchAccount(sharedApi);field.focus({preventScroll:true});};
+  el('.mt-personal-google').onclick=()=>{
+    googleSetup=true;const options=el('.mt-account-options');
+    options.open=true;refresh();el('.mt-guide').focus();
   };
+  el('.mt-account-options').ontoggle=()=>{
+    if(!el('.mt-account-options').open){googleSetup=false;el('.mt-pair').hidden=true;refresh();}
+  };
+  el('.mt-connect').onclick=()=>{
+    const box=el('.mt-pair');box.hidden=!box.hidden;
+    el('.mt-connect').setAttribute('aria-expanded',String(!box.hidden));
+    if(!box.hidden)box.querySelector('input').focus();
+  };
+  el('.mt-pair input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el('.mt-pair button').click();}};
   el('.mt-pair button').onclick=()=>{
-    const input=el('.mt-pair input'),match=/^(\d{1,5})\.([A-Za-z0-9_-]{32})$/.exec(input.value.trim());
-    if(!match||Number(match[1])>65535||Number(match[1])<1024){status.textContent='请粘贴本机阅读器显示的连接码。模型密钥应填在本机设置页。';input.value='';return;}
-    input.value='';switchAccount('http://127.0.0.1:'+match[1],match[2]);
+    const input=el('.mt-pair input'),connection=parsePair(input.value.trim());
+    if(!connection){status.textContent='请粘贴本机阅读器显示的连接码。模型密钥应填在本机设置页。';input.value='';input.focus();return;}
+    input.value='';switchAccount(connection.endpoint,connection.token);field.focus({preventScroll:true});
   };
   el('.mt-reset').onclick=()=>{chats[provider]=[];field.value='';setQuote('');drawChat();refresh();field.focus();};
   const overlap=(a,b)=>a.width>0&&a.height>0&&a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom;
@@ -475,15 +513,22 @@
     busy=true;refresh();
     try{
       const scope=place(),sentRevision=selectionRevision,selectedPlace=quote||image?contextPage:scope;
-      const attached=await attachBook(payloadInput(question,true));
+      const settingsRevision=api!==sharedApi?quota?.settingsRevision:undefined;
+      const sendImages=api===sharedApi || el('.mt-image-option input').checked;
+      const attached=await attachBook(payloadInput(question,sendImages));
       if(place()!==scope || sentRevision!==selectionRevision)throw new Error('阅读位置已改变，请核对引用页码后再发送。');
       const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.text.slice(0,2400)}));
       const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(70000),
-        body:JSON.stringify({provider,question,quote:attached.quote,image:attached.image,page:selectedPlace,history})});
+        body:JSON.stringify({provider,question,quote:attached.quote,image:sendImages?attached.image:'',page:selectedPlace,history,settingsRevision})});
       const data=await response.json();
+      if(response.status===409 && api!==sharedApi){
+        await checkStatus();
+        throw new Error('个人接口设置已更新。请核对回答模型，再次点「提问」。');
+      }
       if(!response.ok||!data.answer)throw new Error(data.error||'问答服务暂时不可用。');
+      if(settingsRevision!==undefined && quota?.settingsRevision!==settingsRevision)throw new Error('个人接口设置已更新，请核对模型后再提问。');
       chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat();busy=false;refresh();previewBook();checkStatus();
-    }catch(err){busy=false;refresh();status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
+    }catch(err){busy=false;refresh();el('.mt-copy').hidden=false;status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
   };
-  refresh();
+  if(pair)show();else refresh();
 })();

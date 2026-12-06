@@ -8,7 +8,11 @@
 
 将本目录的 index.js 作为 Cloudflare Workers 兼容的 ES module 入口。前端 tutor/assistant.js 中的 sharedApi 为问答接口地址。默认允许的网页来源是 https://zxztom.github.io。
 
-在服务端按需配置华师大的 ECNU_API_KEY、DeepSeek 开放平台的 DEEPSEEK_API_KEY、阿里云百炼北京地域的 DASHSCOPE_API_KEY 或 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。网站不限制每天的提问次数。共享调用的速率、可用额度和费用由对应的平台项目决定。
+共享服务读取华师大的 ECNU_API_KEY 和 Google 的 GEMINI_API_KEY。华师大两条模型线路共用一枚校园令牌。Google 共享线路还需要宿主提供可核验且符合 Google 要求的访问地区。网站不限制每天的提问次数，平台自身的配额和频率限制仍然适用。读者的其他接口配置在个人阅读器中。
+
+### 网站建议
+
+公开建议页可匿名发布并按时间翻阅。D1 绑定为 DB，表结构见 0001_site_feedback.sql。站长可使用独立的 FEEDBACK_ADMIN_KEY 通过 POST /feedback/hide?id=编号 隐藏一条留言，用 Authorization Bearer 请求头验证权限。管理凭据仅供站长在自己的设备上使用。
 
 ### 校园账号入口
 

@@ -2,7 +2,9 @@
 
 **分层学习版 · 全部 349 题**
 
-点讲义右下角助教，可以选中一段话、框出一道公式，或直接写原书印刷页码提问。选好模型，看到「站长共享额度 · 本站不限次数」就可以直接提问。各模型平台仍有自己的余额、配额和频率限制。华师大同学也可以用校园账号在 ChatECNU 接着问。使用自己的华师大、DeepSeek、阿里云百炼或 Google Gemini 接口，请看[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)。
+在讲义或原书点「问助教」，输入问题即可使用华师大共享线路。也可以先选中文字、框出公式，或在问题里写原书印刷页码。自带密钥的读者可以配置 Google、华师大或其他兼容接口。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
+
+想改善网站的导航、手机操作或功能，可以匿名留言，也可以查看其他读者的建议。[网站建议](https://zxztom.github.io/mechanics-solutions/feedback/index.html)
 
 [打开舒幼生《力学（物理类）（第二版）》原书图文阅读页](https://zxztom.github.io/mechanics-solutions/textbook/index.html)。可按印刷页码跳转、框选文字和图片，也可在提问中写出页码。扫描卷共 513 页，含 9 页前置材料和印刷第 1–504 页。机器识别文字可供检索，公式和图形可与同页扫描图核对。
 

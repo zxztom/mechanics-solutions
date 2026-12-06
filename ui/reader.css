@@ -101,3 +101,30 @@ body.ui-library {
 }
 @media(prefers-reduced-motion:reduce){.ui-nav a,.ui-action,.ui-format{transition:none}}
 @media print{.ui-mast,.ui-stops{display:none}body.ui-library{background:white}.ui-hero,.ui-panel,.ui-card,.ui-details{background:white;box-shadow:none}}
+
+/* Task links shared by the exercise reader, the original pages and chapter handouts. */
+.reader-shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px}
+.reader-shortcuts a,.reader-shortcuts button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;box-sizing:border-box;
+  border:1px solid transparent;border-radius:7px;padding:6px 9px;background:transparent;
+  color:var(--ui-accent,#14675f);font:600 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;
+  text-decoration:none;white-space:nowrap;cursor:pointer
+}
+.reader-shortcuts a:hover,.reader-shortcuts button:hover {background:#e2eee7;color:#174d46;text-decoration:none}
+.reader-shortcuts :is(a,button):focus-visible {outline:3px solid #308b81;outline-offset:1px}
+.study-resources .reader-shortcuts {align-self:center}
+.book-header .page-shortcuts {grid-column:1/-1;grid-row:3;justify-content:flex-start;margin:7px 0 -7px}
+.chapter-study .page-shortcuts {margin:9px 0 -7px}
+.lecture-app .menu-caption {display:none}
+@media(max-width:800px) {
+ .lecture-app.on-home .menu-caption {display:inline;margin-left:4px;font-size:14px;vertical-align:2px}
+}
+@media(max-width:680px) {
+ .book-header .page-shortcuts {grid-row:4;gap:1px;justify-content:flex-start}
+}
+@media(max-width:520px) {
+ .study-resources .reader-shortcuts {grid-column:1/-1}
+ .reader-shortcuts a,.reader-shortcuts button {min-height:44px}
+ .ui-mast .ui-nav a {min-height:44px;padding-inline:7px}
+}
+@media print {.reader-shortcuts{display:none!important}}
