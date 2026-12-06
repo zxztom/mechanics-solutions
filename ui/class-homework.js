@@ -5,9 +5,6 @@
   const items = document.getElementById('class-homework-items');
   if (!panel || !status || !items) return;
   const cards = new Map(JSON.parse(document.getElementById('reader-catalog').textContent).cards.filter(c => c.kind === 'problem').map(c => [c.id, c.title]));
-  const isHome = () => { panel.hidden = !['', '#', '#home', '#class-homework'].includes(location.hash); };
-  addEventListener('hashchange', isHome);
-  isHome();
   (async () => {
     try {
       const response = await fetch('./class-homework.json', {cache:'no-store', credentials:'omit'});
