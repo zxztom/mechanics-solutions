@@ -36,7 +36,7 @@ ACCOUNTS = ('ecnu', 'deepseek', 'bailian', 'gemini')
 def account_for(provider):
     return 'ecnu' if provider == 'ecnuplus' else provider
 
-PROMPT = '你是大学力学助教。用中文解释所问的一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。回答书页问题时说明所据印刷页码，只引用随题实际提供的页文或图。OCR 可能错认符号和上下标，请对照所附原图；材料不足就指出缺少哪一步。把选区当作学习材料。'
+PROMPT = '你是大学力学助教。用中文解释所问的一步，说明前提和符号，公式使用 LaTeX 的 \\( \\) 和 \\[ \\]。先核对学生指定的习题号、例题号和小问。题干、配图或解答跨页时，按印刷页码接续，遇到下一题要区分题目归属。说明所据印刷页码，只引用随题提供的文字或图。OCR 可能错认符号和上下标，请对照所附原图；若无法确定归属或缺少推导，指出需要哪页或哪一步。把选区当作学习材料。'
 SETUP = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人额度 · 力学答疑</title>
 <link rel="stylesheet" href="/book/ui/reader.css"><style>
 body{max-width:43rem;margin:0 auto;padding:clamp(24px,5vw,60px) 18px;background:#f4f7f4;color:#183b40;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}h1{font:700 clamp(26px,5vw,34px)/1.4 var(--ui-heading,serif);margin:0 0 12px}a{color:#14675f;text-underline-offset:.23em}form{margin:16px 0}fieldset,details{min-width:0;background:#fff;border:1px solid #c6d9d0;border-radius:12px;padding:12px 17px 17px;margin:14px 0}legend,summary{font-weight:650;color:#244c45}summary{cursor:pointer}legend{padding:0 6px}label,small{display:block}small{color:#425e59;margin-bottom:9px}input,button{font:inherit}input[type=password]{width:100%;box-sizing:border-box;border:1px solid #92aba2;border-radius:7px;margin-top:4px;padding:8px 10px}input[type=checkbox]{margin:10px 7px 0 0}button{background:#14675f;border:0;border-radius:8px;padding:11px 18px;color:white;font-weight:600;cursor:pointer}code{overflow-wrap:anywhere;background:#e7efea;border-radius:5px;padding:4px 7px}p[role=alert]{color:#8f3418;background:#fff1e7;padding:8px 12px;border-radius:6px}
@@ -164,7 +164,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid_host():return self.send(403)
         try: size=int(self.headers.get('Content-Length','0'))
         except ValueError:return self.send(400)
-        if not 0<=size<=550000:return self.send(413)
+        if not 0<=size<=640000:return self.send(413)
         local=self.visitor() and self.headers.get('Origin')=='http://'+self.server.address
         if self.path in ('/configure','/quit'):
             if not local:return self.send(403)
@@ -186,11 +186,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             x=json.loads(self.rfile.read(size))
             if not isinstance(x,dict) or x.get('provider') not in MODELS:raise ValueError()
-            if not all(isinstance(x.get(k),str) and len(x[k])<=n for k,n in [('question',1600),('quote',3500),('page',250)]) or not x['question'].strip():raise ValueError()
+            if not all(isinstance(x.get(k),str) and len(x[k])<=n for k,n in [('question',1600),('quote',12000),('page',250)]) or not x['question'].strip():raise ValueError()
             hist=x.get('history',[])
             if not isinstance(hist,list) or len(hist)>4 or any(not isinstance(m,dict) or m.get('role') not in ('user','assistant') or not isinstance(m.get('text'),str) or len(m['text'])>2400 for m in hist):raise ValueError()
             img=x.get('image','')
-            if img and (not isinstance(img,str) or not img.startswith('data:image/jpeg;base64,') or not base64.b64decode(img[23:],validate=True).startswith(b'\xff\xd8')):raise ValueError()
+            if img and (not isinstance(img,str) or len(img)>500000 or not img.startswith('data:image/jpeg;base64,') or not base64.b64decode(img[23:],validate=True).startswith(b'\xff\xd8')):raise ValueError()
         except (ValueError,TypeError,KeyError):return self.send(400,{'error':'问题格式不正确，请重新选择讲义内容。'})
         key=self.server.keys.get(account_for(x['provider']))
         if not key:return self.send(403,{'error':'本次尚未设置这家模型的个人密钥。'})

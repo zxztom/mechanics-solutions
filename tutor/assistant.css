@@ -60,6 +60,7 @@
 #mechanics-tutor .mt-status:empty {display:none}
 #mechanics-tutor .mt-book,#mechanics-tutor .mt-cited {display:block;font-size:13px;line-height:1.55;color:var(--mt-muted)}
 #mechanics-tutor .mt-book a,#mechanics-tutor .mt-cited a {display:inline-block;margin:0 3px;padding:1px 5px;border-radius:4px;background:var(--mt-pale);font-weight:600}
+#mechanics-tutor .mt-book .mt-topic {display:inline-block;margin:3px 0;padding:3px 8px;font:inherit;color:var(--mt-ink);background:var(--mt-pale);border:1px solid var(--mt-line);border-radius:5px;cursor:pointer}
 #mechanics-tutor .mt-foot {flex-wrap:wrap;margin:8px 0 3px;gap:5px 8px}
 #mechanics-tutor .mt-fallback {display:contents}
 #mechanics-tutor .mt-foot :is(button,a) {display:inline-block;padding:6px 8px;border:1px solid var(--mt-line);border-radius:8px;background:white;color:var(--mt-accent);font-size:13px;line-height:1.4}

@@ -12,4 +12,4 @@
 
 ### 校园账号入口
 
-在 DeepSeek 娘面板中点击「用校园账号发送文字提问」，GitHub Pages 会在新标签页打开学校对话。问题、引用的文字和公式通过 URL 片段传递，登录后由学校发送。图片需另行附上。这个入口独立于共享额度后端。[学校接口说明](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)
+在助教面板选择华师大 ChatECNU 的 DeepSeek 或千问，点击「用校园账号发送文字提问」，GitHub Pages 会在新标签页打开学校对话。问题、引用的文字和公式通过 URL 片段传递，登录后由学校发送。图片需另行附上。这个入口独立于共享额度后端。[学校接口说明](https://developer.ecnu.edu.cn/vitepress/llm/api/urlchat.html)

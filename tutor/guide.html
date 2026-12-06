@@ -13,11 +13,11 @@
 <li><strong>想用自己的模型额度</strong>，选下面对应的平台，申请密钥、打开个人阅读器。已有个人密钥可以直接跳到<a href="#install">阅读器设置</a>。</li></ul>
 <p>遇到图形或难辨的上下标，切到原书的「原页」，点助教里的「框选讲义」，拖出一个包含公式和符号说明的方框。发送前可以检查或移除引用。</p></section>
 <section class="ui-section ui-panel ui-prose" id="ecnu"><header><img src="ecnu.png" alt=""><h2>华师大 ChatECNU</h2></header>
-<p><strong>只想马上问一道题，手机也可以。</strong> 回到讲义，点右下角「问 DeepSeek 娘」，选中文字或点「框选讲义」，写下问题，点「用校园账号发送文字提问」。在学校网页完成统一身份认证后，学校会在新会话发送这段文字。图形需要另外附上。此入口使用你自己的校园账号，免申请 API Key。最终对话模型由校园平台选择。</p>
+<p><strong>只想马上问一道题，手机也可以。</strong> 回到讲义，点右下角助教，在「模型与接口」选择「华师大 ChatECNU」的 DeepSeek 或千问。选中文字或点「框选讲义」，写下问题，点「用校园账号发送文字提问」。在学校网页完成统一身份认证后，学校会在新会话发送这段文字。图形需要另外附上。此入口使用你自己的校园账号，免申请 API Key。最终对话模型由校园平台选择。</p>
 <h3>用自己的校园额度在讲义里看回答</h3>
-<ol><li>打开学校的 <a href="https://chat.ecnu.edu.cn/html/" target="_blank" rel="noreferrer">ChatECNU</a>，用自己的学校账号登录。</li>
-<li>点<strong>左下角个人头像 → 我的令牌</strong>。已有可用令牌就点复制；还没有时按页面提示申请或生成。</li>
-<li>复制<strong>完整的令牌值</strong>。下一步把它粘贴到本机阅读器的「华师大 · DeepSeek 娘」输入框。阅读器已选好学校的 <code>ecnu-max</code> 模型。</li></ol>
+<ol><li>打开学校的 <a href="https://aiconsole.ecnu.edu.cn/#/api-key" target="_blank" rel="noreferrer">ChatECNU 开放平台密钥管理页</a>，用自己的学校账号登录。</li>
+<li>点<strong>密钥管理 → 个人 API Key</strong>。已有有效令牌就点「复制个人令牌」，需要新令牌时点「新增令牌」。</li>
+<li>复制<strong>完整的令牌值</strong>。下一步把它粘贴到本机阅读器「华师大 ChatECNU」下的「校园令牌」输入框。回到讲义可选 DeepSeek（<code>ecnu-max</code>）或千问（<code>ecnu-plus</code>）。</li></ol>
 <p><a href="#install">我已复制华师大令牌，下一步</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/authorization.html">学校令牌说明</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/limit.html">学校额度说明</a></p></section>
 <section class="ui-section ui-panel ui-prose" id="deepseek"><header><img src="ecnu.png" alt=""><h2>DeepSeek 开放平台</h2></header>
 <p>已有 DeepSeek 官方 API 额度时可以选择这条线路。它调用 DeepSeek‑V4.1‑Flash‑1017，接口标识为 <code>deepseek-flash</code>。校园渠道和官方渠道的密钥、余额分别管理。</p>
@@ -38,7 +38,8 @@
 <li><strong>在本机填密钥。</strong> 浏览器会自动打开以 <code>http://127.0.0.1:</code> 开头的页面，这个地址表示你自己的电脑。把密钥贴到对应平台的框里，点「保存到本次会话」。如果浏览器没有弹出，复制启动窗口显示的本机网址，在自己的浏览器打开。</li>
 <li><strong>点「打开本机讲义」</strong>，进入任意题目，点右下角角色，选择你刚设置的助教。面板会显示「使用我的个人额度」。在你点「提问」时，阅读器才向所选平台发送问题、引用和必要的最近对话。你的密钥从自己的电脑直达对应平台。</li>
 <li><strong>试一次。</strong> 框出讲义里一个公式，输入「这个式子里每个字母表示什么？为什么能在这里用？」点「提问」。看到助教的回答就成功了。这一次会使用你的个人模型额度。</li></ol>
-<p><strong>问书上的某一步</strong>：可以直接输入「第 243 页附注为什么说 P 点加速度沿半径向外？」助教会查找对应印刷页，并在材料可用时随问题附上。想指定某行时，打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，选中那句话再问。OCR 容易错认公式，可用框选的原图核对。</p>
+<p><strong>问书上的某一步</strong>　可以输入「第 243 页附注为什么说 P 点加速度沿半径向外？」也可以打开<a href="../textbook/index.html?p=243">原书第 243 页</a>，选中那句话再问。OCR 容易错认公式，可用框选的原图核对。</p>
+<p><strong>一道题横跨几页时</strong>　在原书或习题讲义里写题号，或选中题干中的一句。输入框下方会列出随问题发送的页码，包含找到的题头和续页。若同页有几道题，可以点候选题号，也可以写「例 5 第二问」。想比较几页的推导时，直接写一个范围，如「第 206–208 页」，一次最多指定五页。</p>
 <details><summary>已经在 GitHub 网页上看到一半，想留在原题</summary><p>在本机保存密钥后的页面，展开「我想继续用已经打开的 GitHub 讲义」，复制显示的<strong>临时连接码</strong>。回到原网页，点右下角助教，展开「额度与连接设置」，点「连接本机」，粘贴连接码并点「连接」。浏览器询问本地网络权限时，仅在你正连接自己的阅读器时允许。浏览器若不支持，请点「打开本机讲义」，用原题号跳转。临时连接码只在这次运行有效，请自己保管。</p></details>
 <details><summary>macOS 或 Linux 怎么打开</summary><p>下载 <a href="personal-reader.zip" download>个人阅读器源码包（ZIP）</a>，解压。需要 Python 3，尚未安装可从 <a href="https://www.python.org/downloads/">Python 官网</a>获取。打开终端，输入 <code>python3</code> 和一个空格，把解压目录里的 <code>personal.py</code> 拖入终端，再按回车。准备好后按上面的第 2 步填写。Windows ARM 或已有 Python 的 Windows 电脑也能用源码包，在解压目录执行 <code>py -3 personal.py</code>。</p></details>
 <p>读完后可在助教面板点「管理我的个人密钥」，或回到设置完成页，点「清除密钥并退出」。直接关闭程序窗口也会清除本次密钥。各平台的模型密钥都只填在本机设置页，请勿贴进题目、截图或临时连接码一栏。</p></section>

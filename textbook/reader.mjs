@@ -137,6 +137,8 @@ function renderText(data) {
     band.lines.sort((a,b)=>a.b[0]-b.b[0]);
     const p = document.createElement('p');
     p.textContent = band.lines.map(l=>l.t).join('　');
+    p.dataset.bookTop = String(Math.min(...band.lines.map(l=>l.b[1]))/data.h);
+    p.dataset.bookBottom = String(Math.max(...band.lines.map(l=>l.b[1]+l.b[3]))/data.h);
     prose.append(p);
     for (const {t,b:[x,y,w,h]} of band.lines) {
       if (!(h > 0 && w > 0)) continue;

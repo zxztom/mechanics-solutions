@@ -9,11 +9,11 @@
   function remember(name,value){try{sessionStorage.setItem(prefKey+name,value);}catch{}}
   let api=localReader?location.origin:(preference('account')==='personal'?'':sharedApi), pair='';
   const providers = {
-    ecnu:{name:'DeepSeek 娘',service:'华师大 ChatECNU',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'ecnu-max',avatar:'ecnu',campus:true,guide:'ecnu'},
-    ecnuplus:{name:'千问娘',service:'华师大 ChatECNU',label:'Qwen3.8-Flash-Next',model:'ecnu-plus',avatar:'qwen',campus:true,guide:'ecnu'},
-    deepseek:{name:'DeepSeek 娘',service:'DeepSeek 开放平台',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'deepseek-flash',avatar:'ecnu',guide:'deepseek'},
-    bailian:{name:'千问娘',service:'阿里云百炼（北京）',label:'Qwen3.7-Plus',model:'qwen3.7-plus',avatar:'qwen',guide:'bailian'},
-    gemini:{name:'Gemini 娘',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'}
+    ecnu:{name:'DeepSeek',service:'华师大 ChatECNU',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'ecnu-max',avatar:'ecnu',campus:true,guide:'ecnu'},
+    ecnuplus:{name:'千问',service:'华师大 ChatECNU',label:'Qwen3.8-Flash-Next',model:'ecnu-plus',avatar:'qwen',campus:true,guide:'ecnu'},
+    deepseek:{name:'DeepSeek',service:'DeepSeek 开放平台',label:'DeepSeek V4.1 Flash',version:'DeepSeek-V4.1-Flash-1017',model:'deepseek-flash',avatar:'ecnu',guide:'deepseek'},
+    bailian:{name:'千问',service:'阿里云百炼（北京）',label:'Qwen3.7-Plus',model:'qwen3.7-plus',avatar:'qwen',guide:'bailian'},
+    gemini:{name:'Gemini',service:'Google AI Studio',label:'Gemini 4 Hydrogen',model:'gemini-4-hydrogen',avatar:'gemini',guide:'gemini'}
   };
   const style = document.createElement('link');
   style.rel='stylesheet'; style.href=new URL('assistant.css',assets); document.head.append(style);
@@ -25,7 +25,7 @@
     '<p class="mt-intro" hidden>共享额度由站长提供，点击发送时才会把问题和引用交给模型。</p>'+
     '<details class="mt-account-options"><summary>额度与连接设置</summary><div class="mt-account"><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button><a class="mt-guide" target="_blank" rel="noopener">个人接口指南</a></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
-    '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问某一页</dt><dd>在问题中写「第 243 页」，助教会附上这一页的材料。一次可引用两页；在原书页直接问「这句话是什么意思」就会引用当前页。</dd>'+
+    '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，再点「框选讲义」把图一起带上。</dd>'+
     '<dt>选择回答方式</dt><dd>校园账号会在 ChatECNU 新页面回答文字问题。想在这里看图、追问，可连接自己的个人阅读器，或使用已启用的站长额度。</dd></dl></div>'+
     '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
@@ -61,30 +61,57 @@
   const place=()=>[document.title,document.querySelector('#location')?.textContent,location.search,location.hash].filter(Boolean).join(' · ').slice(0,250);
   const bookHref=new URL('../textbook/index.html',assets);
   let books, bookLoading=null, preparedLink=null, previewTimer;
+  let bookFocus=null, selectionRevision=0, previewRevision=0;
   function loadBooks(){
     if(!bookLoading)bookLoading=import(new URL('book-pages.mjs',assets).href).then(module=>books=module).catch(()=>{bookLoading=null;throw new Error('教材页码索引加载失败，请刷新后重试。');});
     return bookLoading;
   }
-  function references(question,module){
-    const explicit=module.parsePageNumbers(question);
-    if(explicit.length)return explicit;
-    if(selectionPdf && (quote||image))return [selectionPdf];
-    if(viewPdf())return [viewPdf()];
-    if(quote||image)return [];
+  function lessonExercise(){
+    const link=document.getElementById('open-source-book');
+    if(!link || !/^#\d+-\d+$/.test(location.hash))return null;
+    const url=new URL(link.href);
+    const id=location.hash.slice(1), page=Number(url.searchParams.get('p'));
+    return url.searchParams.get('from')===id ? {id,pdf:page>=1 && page<=504?page+9:0}:null;
+  }
+  function bookRequest(question,module){
+    const explicit=module.parsePageNumbers(question),lesson=lessonExercise();
     const last=chats[provider].at(-1);
-    return last?.scope===place()?(last.sources||[]).map(s=>s.pdf):[];
+    const reuse=!explicit.length && last?.sources?.length && last.scope===place() && last.selectionRevision===selectionRevision;
+    const prior=reuse?last.sources.filter(s=>s.anchor!==false).map(s=>s.pdf):[];
+    const current=selectionPdf||viewPdf()||lesson?.pdf;
+    const pdfs=explicit.length?explicit:prior.length?prior:current?[current]:[];
+    const originId=viewPdf()?new URLSearchParams(location.search).get('from'):'';
+    return {pdfs,exerciseId:lesson && (!explicit.length || pdfs.includes(lesson.pdf)) ? lesson.id : '',
+      originExerciseId:!explicit.length && /^\d+-\d+$/.test(originId||'')?originId:'',
+      focus:bookFocus && pdfs.includes(bookFocus.pdf)?bookFocus:null,contextId:reuse?last.contextId:''};
+  }
+  function references(question,module){
+    return bookRequest(question,module).pdfs;
   }
   function sourceAnchor(module,pdf){
     const a=document.createElement('a');a.href=module.pageLink(pdf);a.textContent=module.pageLabel(pdf);
     a.target='_blank';a.rel='noopener';return a;
   }
-  function describeBooks(){
+  function describeBooks(attached){
     const node=el('.mt-book');node.replaceChildren();
     try{
-      const pdfs=books?references(field.value,books):[];
+      const pdfs=attached?attached.sources.map(s=>s.pdf):books?references(field.value,books):[];
       if(pdfs.length){
-        node.append('提问时附上 ');
+        node.append(attached?'随问题附上 ':'正在核对教材范围 ');
         for(const pdf of pdfs)node.append(sourceAnchor(books,pdf),' ');
+        if(attached?.ambiguity){
+          node.append(document.createElement('br'),attached.ambiguity);
+          for(const label of attached.choices||[]){
+            const button=document.createElement('button');
+            button.type='button';button.textContent=label;button.className='mt-topic';
+            button.onclick=()=>{
+              if(busy)return;
+              field.value=(label+' '+field.value.trim()).trim().slice(0,field.maxLength);
+              field.focus();previewBook();
+            };
+            node.append(' ',button);
+          }
+        }
       }else{
         const a=document.createElement('a');a.href=bookHref;a.target='_blank';a.rel='noopener';a.textContent='查看原书';
         node.append('写“第243页”即可按页提问。',a);
@@ -96,25 +123,28 @@
   }
   async function attachBook(input){
     const module=await loadBooks();
-    const pdfs=references(input.question,module);
-    return module.bookContext({...input,pdfs});
+    return module.bookContext({...input,...bookRequest(input.question,module)});
   }
   const plainMessage=(question,attached)=>[quote||image?contextPage:place(),attached.quote,(image||attached.sources.length)?'（文字提问不会附图。需要核对公式或图示时，请在对话中另附原图。）':'',question].filter(Boolean).join('\n\n');
   function previewBook(){
+    const revision=++previewRevision;
     preparedLink=null;clearTimeout(previewTimer);describeBooks();
-    if(!books||!field.value.trim()||!providers[provider].campus)return;
+    if(!books||panel.hidden)return;
     const question=field.value.trim(), signature=campusSignature();
-    try{if(!references(question,books).length)return;}catch{return;}
+    if(!question && !viewPdf() && !lessonExercise() && !selectionPdf)return;
     previewTimer=setTimeout(async()=>{
       try{
         const attached=await attachBook(payloadInput(question,false));
-        if(campusSignature()===signature)preparedLink={signature,message:plainMessage(question,attached)};
-      }catch{}
+        if(revision!==previewRevision || campusSignature()!==signature)return;
+        describeBooks(attached);
+        if(providers[provider].campus && question)preparedLink={signature,message:plainMessage(question,attached)};
+      }catch(err){if(revision===previewRevision && campusSignature()===signature)el('.mt-book').textContent=err.message;}
     },260);
   }
-  function campusSignature(){return JSON.stringify([field.value.trim(),quote,!!image,contextPage,selectionPdf,place(),provider,chats[provider].length]);}
+  function campusSignature(){return JSON.stringify([field.value.trim(),selectionRevision,place(),provider,chats[provider].length]);}
   field.addEventListener('input',previewBook);
   document.addEventListener('textbookpagechange',()=>{if(selectionPdf && selectionPdf!==viewPdf())setQuote('');previewBook();});
+  window.addEventListener('hashchange',()=>{if((quote||image) && contextPage!==place())setQuote('');previewBook();});
   const clean=text=>text.replace(/[\t \u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,3500);
   function refresh() {
     const config=providers[provider];
@@ -233,8 +263,9 @@
     panel.hidden=true; pet.hidden=false; pet.setAttribute('aria-expanded','false');
     (returnFocus?.isConnected && !returnFocus.hidden && returnFocus!==document.body ? returnFocus:pet).focus({preventScroll:true});
   }
-  function setQuote(text,img='',page=place()){
+  function setQuote(text,img='',page=place(),focus=null){
     quote=clean(text); image=img; contextPage=page;
+    selectionRevision++;bookFocus=focus;
     selectionPdf=quote||image?viewPdf():0;
     const card=el('.mt-context'); card.hidden=!quote&&!image;
     card.querySelector('p').textContent=quote; const preview=card.querySelector('img');
@@ -280,6 +311,18 @@
     }
     scroll.scrollTop=scroll.scrollHeight;
   }
+  function bookFocusForRect(rect){
+    const pdf=viewPdf();
+    if(!pdf)return null;
+    const scan=document.querySelector('#sheet img')?.getBoundingClientRect();
+    if(scan?.height && overlap(scan,rect)){
+      return {pdf,top:Math.max(0,(rect.top-scan.top)/scan.height),bottom:Math.min(1,(rect.bottom-scan.top)/scan.height),
+        left:Math.max(0,(rect.left-scan.left)/scan.width),right:Math.min(1,(rect.right-scan.left)/scan.width)};
+    }
+    const lines=Array.from(document.querySelectorAll('#transcript:not([hidden]) [data-book-top]')).filter(p=>overlap(p.getBoundingClientRect(),rect));
+    if(!lines.length)return null;
+    return {pdf,top:Number(lines[0].dataset.bookTop),bottom:Number(lines.at(-1).dataset.bookBottom)};
+  }
   function withSelection(){
     const sel=getSelection();
     if(!sel?.rangeCount||sel.isCollapsed) return null;
@@ -290,7 +333,8 @@
     for(const k of container.querySelectorAll('.katex-mathml,script,style'))k.remove();
     const parent=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
     const whole=parent.closest('.katex')?.querySelector('annotation')?.textContent;
-    return {text:clean(whole||container.textContent||sel.toString()),rect:r.getBoundingClientRect(),page:place()};
+    const rect=r.getBoundingClientRect();
+    return {text:clean(whole||container.textContent||sel.toString()),rect,page:place(),focus:bookFocusForRect(rect)};
   }
   function positionPick(){
     if(!panel.hidden||!layer.hidden){pick.hidden=true;return;}
@@ -300,8 +344,8 @@
   document.addEventListener('selectionchange',positionPick);
   window.addEventListener('scroll',()=>{pick.hidden=true;},{passive:true});
   pick.onpointerdown=e=>e.preventDefault();
-  pick.onclick=()=>{if(selection)setQuote(selection.text,'',selection.page);show();};
-  pet.onclick=()=>{const s=withSelection();if(s)setQuote(s.text,'',s.page);show();};
+  pick.onclick=()=>{if(selection)setQuote(selection.text,'',selection.page,selection.focus);show();};
+  pet.onclick=()=>{const s=withSelection();if(s)setQuote(s.text,'',s.page,s.focus);show();};
   el('.mt-close').onclick=hide;
   picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember('provider',provider);drawChat();refresh();previewBook();};
   el('.mt-use-campus').onclick=()=>{picker.value='ecnu';picker.onchange();field.focus({preventScroll:true});};
@@ -370,7 +414,7 @@
       if(!chunk)continue;const block=node.closest('p,li,td,th,h1,h2,h3,h4,figure');
       if(block!==lastBlock)parts.push('\n');parts.push(chunk);lastBlock=block;size+=chunk.length;
     }
-    return {text:clean(parts.join('')),image:photo};
+    return {text:clean(parts.join('')),image:photo,focus:bookFocusForRect(b)};
   }
   function finishBox(){layer.hidden=true;rect.hidden=true;start=null;show();}
   el('.mt-area').onclick=()=>{panel.hidden=true;layer.hidden=false;el('.mt-cancel').focus();};
@@ -384,7 +428,7 @@
   }
   layer.onpointermove=e=>{if(start)box(e);};
   layer.onpointerup=e=>{if(!start)return;const result=extractBox(box(e));finishBox();
-    if(result.text||result.image)setQuote(result.text,result.image);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
+    if(result.text||result.image)setQuote(result.text,result.image,place(),result.focus);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
   layer.onpointercancel=()=>{if(start)finishBox();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!layer.hidden)finishBox();else if(!panel.hidden)hide();}});
   el('.mt-fallback a').onclick=async e=>{
@@ -395,7 +439,7 @@
     try{
       let message;
       if(preparedLink?.signature===signature) message=preparedLink.message;
-      else if(books && !references(question,books).length) message=plainMessage(question,{quote,sources:[]});
+      else if(books && !references(question,books).length && !lessonExercise() && !/\d/.test(question.normalize('NFKC')))message=plainMessage(question,{quote,sources:[]});
       else{
         e.preventDefault();status.textContent='正在准备随问题发送的教材文字…';
         popup=window.open('about:blank','_blank');
@@ -430,14 +474,15 @@
     if(busy||el('.mt-send').disabled)return;
     busy=true;refresh();
     try{
-      const scope=place(),selectedPlace=quote||image?contextPage:scope;
+      const scope=place(),sentRevision=selectionRevision,selectedPlace=quote||image?contextPage:scope;
       const attached=await attachBook(payloadInput(question,true));
+      if(place()!==scope || sentRevision!==selectionRevision)throw new Error('阅读位置已改变，请核对引用页码后再发送。');
       const history=chats[provider].slice(-4).map(m=>({role:m.role,text:m.text.slice(0,2400)}));
       const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json',...(pair?{'X-Reader-Session':pair}:{})},signal:AbortSignal.timeout(70000),
         body:JSON.stringify({provider,question,quote:attached.quote,image:attached.image,page:selectedPlace,history})});
       const data=await response.json();
       if(!response.ok||!data.answer)throw new Error(data.error||'问答服务暂时不可用。');
-      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,sources:attached.sources,scope,model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat();busy=false;refresh();previewBook();checkStatus();
+      chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';drawChat();busy=false;refresh();previewBook();checkStatus();
     }catch(err){busy=false;refresh();status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
   };
   refresh();
