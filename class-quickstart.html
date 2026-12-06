@@ -1,23 +1,67 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>班级力学 · 快速上手</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>班级力学 · 离线答疑与作业上手</title>
 <style>
-:root{color:#142f29;background:#f0f3e9;font:16px system-ui;line-height:1.7}
-*{box-sizing:border-box}body{margin:0}main{max-width:820px;margin:auto;padding:40px 20px}
-header{border-bottom:1px solid #cdd9c9;margin-bottom:24px;padding-bottom:20px}
-header p:first-child{color:#43695a;font-size:.85rem;font-weight:700;letter-spacing:.12em}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.14;margin:.4em 0}h2{margin:0 0 .4em}
-section{background:#fcfdf8;border:1px solid #ccd9ca;border-radius:16px;padding:20px 24px;margin:16px 0}
-a{color:#1a5743;font-weight:700;text-underline-offset:.2em}code{background:#e4ebde;border-radius:5px;padding:.12em .3em;overflow-wrap:anywhere}
-small{color:#425f54}ul,ol{padding-left:1.35em}li{margin:.3em 0}
+:root{color:#1c352d;background:#f1f3e9;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:880px;margin:auto;padding:clamp(18px,5vw,46px) 18px 55px}
+header,section{padding:clamp(16px,4vw,28px);border-radius:17px;margin:0 0 16px;border:1px solid #d1ded0;background:#fffdf6}
+header{background:#184638;color:#fffef6;border-color:#184638}
+.kicker{margin:0;color:#4b6b5c;font-size:.84rem;font-weight:700;letter-spacing:.09em}
+header .kicker{color:#dcecca}h1,h2,h3{line-height:1.25;margin:.3em 0 .5em}h1{font-size:clamp(1.85rem,5vw,2.9rem)}
+h2{font-size:clamp(1.27rem,3vw,1.55rem)}h3{font-size:1.03rem;margin-top:1.15em}p{margin:.4em 0 .65em}ol{padding-left:1.5em}li{margin:.45em 0}
+a{color:#1a604b;font-weight:650;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible{outline:3px solid #8fb879;outline-offset:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0}
+.action{display:inline-flex;align-items:center;padding:.42rem .67rem;border:1px solid #bdcfbc;border-radius:8px;background:#e9f0e3;text-decoration:none}
+.action:hover{background:#dae9d1}.primary{background:#dfeaa9;color:#223c27;border-color:#dfeaa9}
+code{background:#e9f0e4;border-radius:5px;padding:.08em .25em;word-break:break-word}small{color:#4b6b5c}
+.feature{border-inline-start:4px solid #619378;padding:.48em .7em;background:#eef4e9}
 </style>
-<main><header><p>班级力学 / WINDOWS 64 位</p><h1>一键上手</h1><p>在线查作业，离线翻讲义。课讯清单可以独立使用，不是讲义的一部分。</p>
-<p><a href="https://zxztom.github.io/mechanics-solutions/#home">打开在线讲义</a>　<a href="https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition">班级下载、宣传片和视频教程</a></p></header>
-<section><h2>01　只想看讲义和题号</h2><p>在线版不用安装。点开「今日作业」，点击题号进入讲解。「往期作业」也在同一页。</p>
-<p>需要断网阅读：下载 Windows ZIP，先完整解压，再双击 <code>Start-Classroom.cmd</code>。它只开讲义，不安装、不登录课讯清单也能用。使用时保留讲义启动窗口。</p></section>
-<section><h2>02　可选：从班级网站更新</h2><ol><li>讲义首页 →「今日作业」→「从班级网站同步作业」。默认关闭。</li>
-<li>开启后不需要账号或令牌。可点「立即同步」，也会于上海时间周一和周五 00:30 左右检查；如果没开讲义，下次启动补查。</li>
-<li>断网时不能取新题，之前保存的作业不会丢。关掉开关后不发网站请求，网站缓存也不再参与显示。</li></ol></section>
-<section><h2>03　可选：读取这台电脑上的清单</h2><p>要用课讯清单时，从班级整包单独双击 <code>Start-Checklist.cmd</code>。在清单里登录自己的学习通，打开课程通知详情并采集题号；回到讲义点「刷新作业」。只有本机存在已保存的题号时，讲义才需要读取它。</p><p>只有使用 AI 整理通知时才需自己的 ChatECNU 令牌。视频教程里保留了申请令牌的实拍。普通看讲义、网站同步或手动采集题号都不用令牌。不要把令牌发到群里。</p></section>
-<small>在线版省安装但需要联网。离线版能断网读，想拿到更新仍需选择网站同步，或使用已有的本机清单。</small></main>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">班级力学 · Windows 使用指南</p>
+<h1>读讲义，问 AI，核对作业</h1>
+<p>想问一道力学题，下载带助教的个人阅读器。想读班级讲义和看作业，选班级版 RC3。它们是不同的下载包。</p>
+<div class="actions">
+<a class="action primary" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-offline-ai-tutorial-voiced-v3.mp4">看原声视频教程</a>
+<a class="action" href="https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition">返回班级下载区</a>
+<a class="action" href="https://zxztom.github.io/mechanics-solutions/#home">打开在线讲义</a>
+</div>
+</header>
+
+<section aria-labelledby="tutor">
+<p class="kicker">01 · 想用 AI 问力学题</p>
+<h2 id="tutor">带 AI 答疑的个人阅读器</h2>
+<p class="feature">讲义在本机，读题可以断网。本教程演示的华师大 ChatECNU 模型在云端，回答需要联网及你自己的个人令牌。RC3 班级版不内置这个答疑助手。</p>
+<div class="actions"><a class="action primary" href="https://zxztom.github.io/mechanics-solutions/tutor/personal-reader-win64.zip">下载带 AI 的 Windows 个人阅读器</a></div>
+<ol>
+<li>下载后解压整个 ZIP，双击 <code>MechanicsTutor.exe</code>。把 <code>reader.zip</code> 留在同一目录，使用时保留启动窗口。</li>
+<li>按<a href="https://developer.ecnu.edu.cn/vitepress/llm/authorization.html">华师大官方说明</a>登录 ChatECNU，在「我的令牌」获得个人 API Key。在阅读器的「使用自己的 API」页，把它粘贴到「华师大 ChatECNU」的「校园令牌」栏。</li>
+<li>滚到底部点「保存到本次会话」，再点「打开本机讲义」。令牌保留在本次进程内，退出程序后清除。</li>
+<li>比方说，打开第 3-3 题。选中卡住的段落，点「问助教」，然后在右侧输入「为什么在斜面参考系里支持力不做功？」。也可以直接粘贴截图，或从「＋ 附件」添加图片。核对引用和模型后发送。</li>
+</ol>
+<small>视频使用真实阅读器界面和模拟回答，没有使用真实校园令牌或发出模型请求。需要从校园账号获取令牌时，只使用本机输入栏，不要分享令牌。</small>
+</section>
+
+<section aria-labelledby="classroom">
+<p class="kicker">02 · 只想看班级讲义和题号</p>
+<h2 id="classroom">Windows 班级版 RC3</h2>
+<p>只读讲义可下载独立讲义包，完整解压后双击 <code>MechanicsClass.exe</code>。如果还想用课讯清单，就下载班级整包。整包中 <code>Start-Classroom.cmd</code> 只开讲义，<code>Start-Checklist.cmd</code> 才开课讯清单。</p>
+<div class="actions">
+<a class="action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-reader-win64-rc3.zip">下载独立讲义</a>
+<a class="action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-classroom-split-win64-rc3.zip">下载班级整包</a>
+<a class="action" href="https://wwauq.lanzoub.com/iXKHJ4iqznhe">蓝奏云整包 · 提取码 geb2</a>
+</div>
+<h3>可选一 · 从官网核对新作业</h3>
+<p>讲义首页「今日作业」下的「从班级网站同步作业」默认关闭。打开后可点「立即同步」，也会在上海时间周一、周五 00:30 左右核对，错过就下次启动补查。断网时仍能看讲义和之前保存的作业，不能获取网站更新。</p>
+<h3>可选二 · 读取本机课讯清单</h3>
+<p>打开课讯清单，在学习通打开作业通知详情并手动采集题号。保存成功后，回讲义点「刷新作业」。它不依赖官网同步开关。只有在课讯清单用 AI 整理通知时，才需要在清单自己的设置里配置令牌，那和个人阅读器里的力学答疑不同。</p>
+</section>
+</main>
+</body>
 </html>

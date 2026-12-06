@@ -8,12 +8,13 @@
 
 [班级下载与教程](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [在线讲义和今日作业](https://zxztom.github.io/mechanics-solutions/#home)
 
+- **带 AI 的个人阅读器**：完整解压后双击 `MechanicsTutor.exe`。讲义可断网阅读，华师大 ChatECNU 答疑需要联网及自己的校园令牌。它不在下面的 RC3 整包里。[下载个人阅读器](https://zxztom.github.io/mechanics-solutions/tutor/personal-reader-win64.zip)
 - **班级整包**：完整解压后，`Start-Classroom.cmd` 只开讲义。`Start-Checklist.cmd` 另开可选的课讯清单。[GitHub 下载](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-classroom-split-win64-rc3.zip) · [蓝奏云下载](https://wwauq.lanzoub.com/iXKHJ4iqznhe)（提取码 `geb2`）
 - **独立讲义**：只读讲义，下载这一份即可。解压后运行 `MechanicsClass.exe`。不需要安装或登录课讯清单。[GitHub 下载](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-reader-win64-rc3.zip)
 
 讲义首页「今日作业」里的「从班级网站同步作业」默认关闭。开启后可点「立即同步」，也会在上海时间周一、周五 00:30 左右核对。错过时下次启动补查。此功能只读取公开作业数据，与课程清单的本机联动各自独立。清单采集作业需手动操作，ChatECNU 仅用于可选的 AI 整理。
 
-[快速上手图文](https://zxztom.github.io/mechanics-solutions/class-quickstart.html) · [原声宣传片（58 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-promo-rc3-original-voice.mp4) · [视频教程（1 分 38 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-oneclick-rc3-tutorial.mp4) · [RC3 源码](https://github.com/zxztom/mechanics-solutions/tree/caa14434ddf7517110d2ad84ff1417668a2eff0f/rc3)
+[快速上手图文](https://zxztom.github.io/mechanics-solutions/class-quickstart.html) · [原声宣传片（58 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-promo-rc3-original-voice.mp4) · [原声视频教程 · 离线 AI 答疑](https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-offline-ai-tutorial-voiced-v3.mp4) · [RC3 源码](https://github.com/zxztom/mechanics-solutions/tree/caa14434ddf7517110d2ad84ff1417668a2eff0f/rc3)
 
 ## 界面实拍
 
