@@ -1,0 +1,108 @@
+/* The tutor adds mt-workspace-active after it mounts. Reading remains independent
+   of the tutor when opening the standalone HTML without its supporting files. */
+@media screen and (min-width:1000px) {
+  body.mt-workspace-active {
+    margin-inline-end:var(--mt-side-width,clamp(360px,36vw,600px));
+  }
+  body.lecture-app.mt-workspace-active > header {
+    right:var(--mt-side-width,clamp(360px,36vw,600px));
+    padding-inline:clamp(10px,1.5vw,24px);
+    gap:12px;
+  }
+  .lecture-app.mt-workspace-active .main {
+    container:lecture-reading / inline-size;
+    padding-inline:clamp(12px,1.5vw,30px);
+  }
+  .lecture-app.mt-workspace-active .reader {
+    padding-inline:clamp(16px,4cqi,46px);
+  }
+  .lecture-app.mt-workspace-active .chapter-jump {min-width:0;flex-wrap:nowrap}
+  .lecture-app.mt-workspace-active .chapter-jump label {min-width:0;white-space:nowrap}
+  .lecture-app.mt-workspace-active .chapter-jump input {max-width:64px}
+  .lecture-app.mt-workspace-active .chapter-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+  }
+  .mt-workspace-active > main.book {
+    container:original-reading / inline-size;
+    padding-inline:clamp(14px,2vw,28px);
+  }
+  .mt-workspace-active .book :is(#sheet,#transcript,#reader) {min-width:0;max-width:100%}
+  .mt-workspace-active .book #sheet > img {display:block;width:100%;height:auto}
+  .chapter-study.mt-workspace-active .layout {
+    container:study-reading / inline-size;
+    grid-template-columns:minmax(145px,185px) minmax(0,1fr);
+    gap:22px;
+    padding-inline:clamp(14px,2vw,30px);
+  }
+  .chapter-study.mt-workspace-active .layout main {min-width:0}
+  .chapter-study.mt-workspace-active :is(.topbar,.hero-content,footer) {padding-inline:clamp(14px,2vw,30px)}
+  .chapter-study.mt-workspace-active .study-section {
+    container:study-section / inline-size;
+    padding:clamp(15px,2vw,28px);
+  }
+  .chapter-study.mt-workspace-active .study-section :is(img,figure,table){max-width:100%}
+}
+
+@container lecture-reading (max-width:740px) {
+  .lecture-app.mt-workspace-active .location {display:grid;justify-content:stretch;gap:5px}
+  .lecture-app.mt-workspace-active .location #reading-resources {
+    width:100%;margin-left:0;grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .lecture-app.mt-workspace-active .location #reading-resources .book-short {display:inline}
+  .lecture-app.mt-workspace-active .location #reading-resources .book-full {display:none}
+}
+@container lecture-reading (max-width:490px) {
+  .lecture-app.mt-workspace-active #reading-resources .study-resource {padding-inline:8px}
+  .lecture-app.mt-workspace-active #reading-resources small {font-size:11px}
+  .lecture-app.mt-workspace-active .resource-home #reading-resources {width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lecture-app.mt-workspace-active .resource-home .book-open {grid-column:1 / -1}
+  .lecture-app.mt-workspace-active .resource-home .book-open > span {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px}
+}
+
+@container original-reading (max-width:690px) {
+  .mt-workspace-active .book-header {grid-template-columns:minmax(0,1fr);gap:0}
+  .mt-workspace-active .book-header .backlinks {grid-column:1;grid-row:1;justify-content:flex-start;margin-bottom:12px}
+  .mt-workspace-active .book-header h1 {grid-row:2}
+  .mt-workspace-active .book-header .byline {grid-row:3}
+  .mt-workspace-active .book-header .page-shortcuts {grid-row:4}
+  .mt-workspace-active .book-controls {justify-content:flex-start}
+}
+@container study-reading (max-width:790px) {
+  .chapter-study.mt-workspace-active .layout > :is(.toc,main) {grid-column:1 / -1}
+  .chapter-study.mt-workspace-active .toc {position:static;border:0;padding:0}
+  .chapter-study.mt-workspace-active .toc ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .chapter-study.mt-workspace-active .toc li+li {border:0;margin:0}
+  .chapter-study.mt-workspace-active .toc a {
+    height:100%;padding:8px;grid-template-columns:2.75rem minmax(0,1fr);gap:4px;
+    background:#eaf0e8;border-radius:7px;
+  }
+}
+@container study-section (max-width:555px) {
+  .chapter-study.mt-workspace-active .math-block {--math-size:.92em}
+  .chapter-study.mt-workspace-active .formulas,
+  .chapter-study.mt-workspace-active .formulas :is(tbody,tr,td) {display:block}
+  .chapter-study.mt-workspace-active .formulas thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .chapter-study.mt-workspace-active .formulas tr {border:1px solid var(--rule);border-radius:8px;margin:.55rem 0;padding:7px 9px}
+  .chapter-study.mt-workspace-active .formulas td {border:0;padding:2px 0}
+  .chapter-study.mt-workspace-active .formulas td:first-child {font-weight:700;color:var(--teal)}
+}
+
+@media screen and (max-width:999.98px) {
+  body.mt-workspace-active {padding-top:44px}
+  body.lecture-app.mt-workspace-active > header {top:44px}
+  body.chapter-study.mt-workspace-active .toc {top:58px}
+  html:has(>body.mt-workspace-active) {scroll-padding-top:60px}
+  html:has(>body.lecture-app.mt-workspace-active) {scroll-padding-top:118px}
+  /* Keep the original document height and scroll position while viewing chat.
+     The interaction controller also makes these reading elements inert. */
+  .mt-workspace-active.mt-mobile-chat > :is(
+    main.book, .main, .directory-dock, #backdrop, header, .hero, .layout, footer
+  ) {visibility:hidden;pointer-events:none}
+}
+@media screen and (min-width:801px) and (max-width:999.98px) {
+  .lecture-app.mt-workspace-active .directory-dock {top:110px}
+}
+@media screen and (max-width:800px) {
+  .lecture-app.mt-workspace-active .directory-dock .sidebar {top:102px}
+  .lecture-app.mt-workspace-active #backdrop.show {inset:102px 0 0}
+}

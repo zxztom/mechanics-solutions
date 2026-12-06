@@ -30,19 +30,21 @@
     geminiflash:{name:'Gemini',service:'Google AI Studio',label:'Gemini 3.8 Flash',model:'gemini-3.8-flash',avatar:'gemini',guide:'gemini'},
     custom:{name:'个人助教',service:'自定义接口',label:'自定义模型',model:'',avatar:'',guide:'custom'}
   };
-  const style = document.createElement('link');
-  style.rel='stylesheet'; style.href=componentURL('assistant.css'); document.head.append(style);
+  if(!document.querySelector('link[data-mt-style]')){
+    const style=document.createElement('link');style.rel='stylesheet';style.dataset.mtStyle='';
+    style.href=componentURL('assistant.css');document.head.append(style);
+  }
   const root=document.createElement('div'); root.id='mechanics-tutor';
-  root.innerHTML='<button type="button" class="mt-pet" aria-controls="mt-panel" aria-expanded="false"><img alt=""><span></span></button>'+
+  root.innerHTML='<div class="mt-view-switch" role="group" aria-label="学习视图" hidden><button class="mt-show-reader" type="button" aria-pressed="true">讲解</button><button class="mt-show-tutor" type="button" aria-controls="mt-panel" aria-pressed="false">AI 助教</button></div>'+
     '<button type="button" class="mt-pick" hidden>问助教</button>'+
-    '<section id="mt-panel" role="dialog" aria-label="力学答疑" tabindex="-1" hidden><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-reset" hidden>新对话</button><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button><button type="button" class="mt-size-reset" hidden>恢复尺寸</button></header>'+
+    '<aside id="mt-panel" aria-label="力学答疑" tabindex="-1" hidden><div class="mt-panel-body"><header class="mt-head"><img alt=""><div><strong>力学答疑</strong><small></small></div><button type="button" class="mt-reset" hidden>新对话</button><button type="button" class="mt-help" aria-expanded="false" aria-controls="mt-help-content">怎么用</button></header>'+
     '<div class="mt-scroll"><div class="mt-config"><label for="mt-model">回答模型</label><select id="mt-model" class="mt-model" aria-label="选择模型和接口"></select><label for="mt-thinking" class="mt-thinking-label" hidden>思考强度</label><select id="mt-thinking" class="mt-thinking" hidden></select>'+
     '<details class="mt-account-options"><summary>使用自己的接口</summary><p class="mt-account-note"></p><div class="mt-account"><a class="mt-guide" target="_blank" rel="noopener">下载与设置阅读器</a><button type="button" class="mt-connect">连接本机</button><button type="button" class="mt-shared">使用站长额度</button></div>'+
     '<div class="mt-pair" hidden><label>临时连接码<input type="password" aria-label="临时连接码" autocomplete="off" maxlength="55" placeholder="端口.连接码"></label><button type="button">连接</button><small>从电脑的个人阅读器复制连接码。平台密钥填在阅读器的本机设置页。</small></div></details></div>'+
     '<div id="mt-help-content" class="mt-help-content" hidden><dl><dt>问跨页题</dt><dd>选中题号或题干，助教会查找相邻页上的题头和续文。发送前可核对下方页码；也可以写「第 206–208 页例 5」指定范围。若同页有几道题，请写出题号或框出想问的一段。</dd>'+
     '<dt>问某个公式</dt><dd>选中一句话后点「问助教」。遇到图形、上下标或识别错误，切换原书的「原页」，打开「＋ 引用」并选「框选讲义」把图一起带上。</dd>'+
-    '<dt>追问讲解中的一步</dt><dd>选中回答或原书中的文字，再点「引用选段」。在「＋ 引用」中点「去正文选段」可暂时收起面板，返回时保留当前对话。</dd><dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a class="mt-full-guide">完整使用指南</a> <a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
-    '<div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
+    '<dt>追问讲解中的一步</dt><dd>选中讲义里的文字，点「问助教」。也可选中助教的回答，再点「引用选段」。手机可在页顶切换「讲解」与「AI 助教」，保留问题和对话。</dd><dt>选择回答方式</dt><dd>站内提问会发送问题和引用。校园账号在 ChatECNU 新页面回答文字问题，图片请在校园页面另附。</dd><dt>当前 API 模型</dt><dd class="mt-model-id"></dd></dl><a class="mt-full-guide">完整使用指南</a> <a href="https://github.com/Pal-AI-Lab/Coopanion" target="_blank" rel="noopener">角色绘制 · Coopanion</a></div>'+
+    '<p class="mt-empty-tip">选中讲解里的文字，点「问助教」，就能带着原文提问。</p><div class="mt-thread"></div><div class="mt-context" hidden><div><strong>引用讲义</strong><button type="button" class="mt-remove">移除</button></div><p></p><img hidden alt="框选的题图"></div></div>'+
     '<form><div class="mt-composer"><textarea id="mt-question" enterkeyhint="send" aria-describedby="mt-shortcuts" rows="2" maxlength="1600" aria-label="你的力学问题" placeholder="想问哪一步？例如：第 243 页附注为什么这样写？"></textarea>'+
     '<div class="mt-composer-bar"><details class="mt-attach"><summary><span aria-hidden="true">＋</span> 引用</summary><div class="mt-tools"><button type="button" class="mt-to-reader">去正文选段</button><button type="button" class="mt-area">框选讲义</button></div></details>'+
     '<span class="mt-shortcuts" id="mt-shortcuts">Enter 发送 · Shift / Ctrl + Enter 换行</span>'+
@@ -53,10 +55,11 @@
     '<p class="mt-google-terms" hidden>Google 在中国大陆不提供此服务。使用 Google 模型须年满 18 岁并符合其<a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">地区要求</a>和<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">使用条款</a>。</p><p class="mt-status" role="status"></p><div class="mt-foot"><button type="button" class="mt-use-campus" hidden>改用华师大</button><button type="button" class="mt-personal-google" hidden>使用我的 Google 密钥</button><a class="mt-setup" target="_blank" rel="noopener" hidden>添加个人接口</a>'+
     '<button type="button" class="mt-retry" hidden>重新连接</button><div class="mt-fallback"><a target="_blank" rel="noopener noreferrer"></a><button type="button" class="mt-copy">复制问题与引用</button></div></div>'+
     '</form>'+
-    '</section>'+
+    '</div></aside><div class="mt-divider" role="separator" aria-orientation="vertical" aria-controls="mt-panel" aria-label="调整讲解与助教栏宽度" title="左右拖动或按方向键调宽；双击或按 Enter 恢复默认" tabindex="0" hidden></div>'+
     '<div class="mt-layer" hidden><button type="button" class="mt-cancel">拖出选区 · 点此取消</button><div class="mt-rect" hidden></div></div>';
   document.body.append(root);
-  const el=s=>root.querySelector(s), panel=el('#mt-panel'), pet=el('.mt-pet'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
+  const el=s=>root.querySelector(s), panel=el('#mt-panel'), pick=el('.mt-pick'), layer=el('.mt-layer'), rect=el('.mt-rect');
+  const wide=matchMedia('(min-width: 1000px)');
   const field=el('textarea'), status=el('.mt-status'), thread=el('.mt-thread'), scroll=el('.mt-scroll');
   el('.mt-full-guide').href=new URL('guide.html',assets);
   el('.mt-full-guide').target='_blank';el('.mt-full-guide').rel='noopener';
@@ -89,7 +92,7 @@
   const allowedIds=()=>api===sharedApi?sharedIds:Object.keys(providers);
   const preferredProvider=preference(scopeKey()) || preference('provider');
   let manualProvider=allowedIds().includes(preferredProvider);
-  let provider=manualProvider?preferredProvider:'ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', returnFocus=null, offline=false, selectionPdf=0;
+  let provider=manualProvider?preferredProvider:'ecnu', quote='', image='', selection=null, quota=null, busy=false, start=null, mathReady, contextPage='', offline=false, selectionPdf=0;
   let initialModel=api===sharedApi || !manualProvider,statusSequence=0;
   let googleSetup=false;
   const imageChoices=new Map();
@@ -100,7 +103,7 @@
   function thinkingPreference(model){
     return scopeKey()+'-'+(providers[provider].campus && campusLevels[model]?'campus':provider+'-'+model)+'-effort';
   }
-  let selectingText=false, quotedAnswer=null, renderer;
+  let quotedAnswer=null, renderer;
   const answerRows=new WeakMap();
   function emptyChats(){return Object.fromEntries(Object.keys(providers).map(id=>[id,[]]));}
   const sharedChats=emptyChats();
@@ -145,6 +148,16 @@
   function describeBooks(attached){
     const node=el('.mt-book');node.replaceChildren();
     try{
+      if(!attached && !field.value.trim() && !quote && !image){
+        const pdf=viewPdf()||lessonExercise()?.pdf||0;
+        if(pdf){
+          const page=document.createElement('a');
+          page.href=bookHref.href+'?'+(pdf>9?'p='+(pdf-9):'pdf='+pdf);
+          page.textContent=pdf>9?'教材第 '+(pdf-9)+' 页':'书前第 '+pdf+' 张';
+          page.target='_blank';page.rel='noopener';node.append(page);
+        }
+        return;
+      }
       const pdfs=attached?attached.sources.map(s=>s.pdf):books?references(field.value,books):[];
       if(pdfs.length){
         node.append(attached?'随问题附上 ':'正在核对教材范围 ');
@@ -179,10 +192,11 @@
   function previewBook(){
     syncSendButton();
     const revision=++previewRevision;
-    preparedLink=null;clearTimeout(previewTimer);describeBooks();
+    preparedLink=null;clearTimeout(previewTimer);
     if(panel.hidden)return;
+    describeBooks();
     const question=field.value.trim(), signature=campusSignature();
-    if(!question && !viewPdf() && !lessonExercise() && !selectionPdf)return;
+    if(!question && !quote && !image)return;
     if(!books){
       if(viewPdf() || lessonExercise() || selectionPdf || /\d/.test(question.normalize('NFKC')))
         loadBooks().then(()=>{if(revision===previewRevision)previewBook();}).catch(err=>{if(revision===previewRevision)el('.mt-book').textContent=err.message;});
@@ -234,15 +248,11 @@
     el('.mt-connect').disabled=el('.mt-shared').disabled=busy;
     el('.mt-connect').setAttribute('aria-expanded',String(!el('.mt-pair').hidden));
     el('.mt-shared').hidden=!pair;
-    for(const img of [pet.querySelector('img'),el('.mt-head img')]){
-      img.hidden=!config.avatar;
-      if(config.avatar)img.src=new URL(config.avatar+'.png',assets);
-      else img.removeAttribute('src');
-    }
-    pet.querySelector('span').textContent=!panel.hidden?'收起答疑':selectingText?'返回答疑':'问'+config.name;
-    pet.setAttribute('aria-label',!panel.hidden?'收起答疑':selectingText?'返回原来的答疑面板':'向'+config.name+'提问');
-    pet.setAttribute('aria-expanded',String(!panel.hidden));
+    const portrait=el('.mt-head img');portrait.hidden=!config.avatar;
+    if(config.avatar && !panel.hidden)portrait.src=new URL(config.avatar+'.png',assets);
+    else if(!config.avatar)portrait.removeAttribute('src');
     el('.mt-head small').textContent=config.name;
+    el('.mt-empty-tip').hidden=busy || chats[provider].length>0;
     const ids=modelIds(quota);
     if(ids.join(',')!==Array.from(picker.options,o=>o.value).join(','))picker.replaceChildren(...ids.map(id=>new Option('',id)));
     for(const option of picker.options){
@@ -346,17 +356,81 @@
     ++statusSequence;offline=true;quota=null;refresh();
   }
   el('.mt-retry').onclick=()=>{offline=false;quota=null;refresh();checkStatus();};
+  let mobileChat=Boolean(pair),savedReadingPosition=null,splitLoading=false,statusRequested=false;
+  const inactiveReadingNodes=new Set();
+  function makeInactive(node){
+    if(node instanceof HTMLElement && node!==root && !node.inert && !node.matches('script,style,link,template,noscript')){
+      node.inert=true;inactiveReadingNodes.add(node);
+    }
+  }
+  const readingChanges=new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes)makeInactive(node);
+  });
+  function viewport(){
+    const screen=window.visualViewport;
+    if(!wide.matches){
+      document.body.style.setProperty('--mt-visual-top',(screen?.offsetTop||0)+'px');
+      document.body.style.setProperty('--mt-visual-height',Math.floor(screen?.height||window.innerHeight)+'px');
+    }else{
+      document.body.style.removeProperty('--mt-visual-top');
+      document.body.style.removeProperty('--mt-visual-height');
+    }
+  }
+  function compactPanel(){
+    if(!panel.hidden)panel.classList.toggle('mt-size-compact',
+      panel.clientHeight<el('.mt-head').offsetHeight+el('form').offsetHeight+118);
+  }
+  const paneObserver=new ResizeObserver(compactPanel);
+  for(const node of [panel,el('.mt-head'),el('form')])paneObserver.observe(node);
+  function workspace(){
+    const single=!wide.matches,cover=single && mobileChat;
+    if(cover && !savedReadingPosition){
+      savedReadingPosition=[window.scrollX,window.scrollY];
+      for(const node of document.body.children)makeInactive(node);
+      readingChanges.observe(document.body,{childList:true});
+    }
+    document.body.classList.toggle('mt-mobile-chat',cover);
+    panel.hidden=single && !mobileChat;
+    el('.mt-view-switch').hidden=!single;
+    el('.mt-divider').hidden=single;
+    el('.mt-show-reader').setAttribute('aria-pressed',String(!cover));
+    el('.mt-show-tutor').setAttribute('aria-pressed',String(cover));
+    if(!cover && savedReadingPosition){
+      readingChanges.disconnect();
+      for(const node of inactiveReadingNodes)node.inert=false;
+      inactiveReadingNodes.clear();
+      window.scrollTo({left:savedReadingPosition[0],top:savedReadingPosition[1],behavior:'instant'});
+      savedReadingPosition=null;
+    }
+    pick.hidden=true;viewport();refresh();previewBook();
+    if(!single && !splitLoading){
+      splitLoading=true;
+      const script=document.createElement('script');script.src=componentURL('panel-size.js');
+      script.onerror=()=>{script.remove();splitLoading=false;};
+      document.head.append(script);
+    }
+    if(!panel.hidden && !statusRequested){statusRequested=true;checkStatus();}
+  }
   function show(){
-    if(panel.hidden) returnFocus=document.activeElement;
-    selectingText=false;
-    panel.hidden=false;pet.hidden=false;pick.hidden=true;
-    refresh();previewBook();
-    (matchMedia('(pointer:fine)').matches?field:panel).focus({preventScroll:true});checkStatus();
+    if(!wide.matches)mobileChat=true;
+    workspace();
+    (wide.matches && matchMedia('(pointer:fine)').matches?field:panel).focus({preventScroll:true});
   }
-  function hide(){
-    panel.hidden=true;pet.hidden=false;pick.hidden=true;refresh();
-    (returnFocus?.isConnected && !returnFocus.closest('[hidden]') && returnFocus!==document.body ? returnFocus:pet).focus({preventScroll:true});
+  function showReader(focusText=false){
+    mobileChat=false;workspace();
+    if(focusText){
+      const target=reader();
+      if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+      target.focus({preventScroll:true});
+    }else if(!wide.matches)el('.mt-show-reader').focus({preventScroll:true});
   }
+  wide.addEventListener('change',()=>{
+    if(!wide.matches && panel.contains(document.activeElement) && layer.hidden)mobileChat=true;
+    workspace();
+  });
+  window.addEventListener('resize',viewport,{passive:true});
+  window.visualViewport?.addEventListener('resize',viewport,{passive:true});
+  window.visualViewport?.addEventListener('scroll',viewport,{passive:true});
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden && !panel.hidden && !busy && api!==sharedApi)checkStatus();
   });
@@ -470,13 +544,14 @@
     if(busy||!layer.hidden){pick.hidden=true;return;}
     selection=withSelection();pick.hidden=!selection?.text;
     if(!pick.hidden){
-      pick.textContent=selectingText?'引用并返回':panel.hidden?'问助教':'引用选段';
+      pick.textContent=selection.answer?'引用选段':'问助教';
       pick.style.left=Math.max(4,Math.min(innerWidth-pick.offsetWidth-4,selection.rect.left))+'px';
       const top=selection.rect.top>54?selection.rect.top-pick.offsetHeight-6:selection.rect.bottom+6;
       pick.style.top=Math.max(3,Math.min(innerHeight-pick.offsetHeight-4,top))+'px';
     }
   }
   document.addEventListener('selectionchange',positionPick);
+  document.addEventListener('scroll',()=>{pick.hidden=true;},{passive:true,capture:true});
   window.addEventListener('scroll',()=>{pick.hidden=true;},{passive:true});
   pick.onpointerdown=e=>e.preventDefault();
   pick.onclick=()=>{
@@ -485,17 +560,16 @@
     if(panel.hidden)show();else field.focus({preventScroll:true});
   };
   function openFromLauncher(){const s=withSelection();if(s && !busy)setQuote(s.text,'',s.page,s.focus,s.answer);show();}
-  pet.onclick=()=>{if(panel.hidden)openFromLauncher();else{hide();pet.focus({preventScroll:true});}};
-  pet.addEventListener('mechanicsopen',openFromLauncher);
-  el('.mt-to-reader').onclick=()=>{selectingText=true;hide();refresh();pet.focus({preventScroll:true});};
-  const sizingReady=new MutationObserver(()=>{
-    if(panel.hidden)return;
-    sizingReady.disconnect();
-    const script=document.createElement('script');script.src=componentURL('panel-size.js');
-    script.onerror=()=>{script.remove();sizingReady.observe(panel,{attributes:true,attributeFilter:['hidden']});};
-    document.head.append(script);
-  });
-  sizingReady.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  root.addEventListener('mechanicsopen',openFromLauncher);
+  el('.mt-show-reader').onclick=()=>showReader();
+  el('.mt-show-tutor').onclick=show;
+  el('.mt-to-reader').onclick=()=>showReader(true);
+  document.addEventListener('keydown',e=>{
+    if(!wide.matches && mobileChat && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k' &&
+      !e.isComposing && !composing && document.getElementById('chapter-jump') && document.getElementById('search')){
+      showReader(); // The reader's shortcut can now focus its search field.
+    }
+  },true);
   picker.onchange=()=>{provider=picker.value;manualProvider=true;initialModel=false;remember(scopeKey(),provider);drawChat();refresh();previewBook();};
   el('.mt-thinking').onchange=e=>{
     const model=quota?.models?.[provider] || providers[provider].model;
@@ -581,7 +655,7 @@
     return {text:clean(parts.join('')),image:photo,focus:bookFocusForRect(b)};
   }
   function finishBox(){layer.hidden=true;rect.hidden=true;start=null;show();}
-  el('.mt-area').onclick=()=>{panel.hidden=true;pet.hidden=true;layer.hidden=false;el('.mt-cancel').focus();};
+  el('.mt-area').onclick=()=>{showReader();layer.hidden=false;el('.mt-cancel').focus({preventScroll:true});};
   el('.mt-cancel').onclick=finishBox;
   layer.onpointerdown=e=>{if(e.target.closest('button')||!e.isPrimary||e.button!==0)return;
     start={x:e.clientX,y:e.clientY};layer.setPointerCapture(e.pointerId);rect.hidden=false;box(e);};
@@ -594,7 +668,7 @@
   layer.onpointerup=e=>{if(!start)return;const result=extractBox(box(e));finishBox();
     if(result.text||result.image)setQuote(result.text,result.image,place(),result.focus);else status.textContent='选区里没有可引用的内容，再框一次正文或题图。';};
   layer.onpointercancel=()=>{if(start)finishBox();};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape' && !e.isComposing && !composing && e.keyCode!==229){if(!layer.hidden)finishBox();else if(!panel.hidden)hide();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && !e.isComposing && !composing && e.keyCode!==229){if(!layer.hidden)finishBox();else if(!wide.matches && mobileChat)showReader();}});
   function copyQuestion(openCampus){
     const question=field.value.trim(), signature=campusSignature();
     if(openCampus && !question && !quote && !image)return true;
@@ -694,5 +768,14 @@
       chats[provider].push({role:'user',text:question},{role:'assistant',text:data.answer,effortLabel,truncated:data.truncated===true,sources:attached.sources,scope,selectionRevision:sentRevision,contextId:attached.contextId||'',model:data.model||quota?.models?.[provider]||providers[provider].model});field.value='';clearCopyPreview();drawChat(true);busy=false;refresh();previewBook();checkStatus();
     }catch(err){busy=false;refresh();if(el('.mt-campus-open').hidden)el('.mt-copy').hidden=false;status.textContent=err instanceof TypeError?'无法连接问答服务，可以复制问题与引用后再试。':err.message;}
   };
-  if(pair)show();else refresh();
+  // Apply the remembered split before showing the panes or fetching the drag handler.
+  if(wide.matches){
+    try{
+      const stored=Number(localStorage.getItem('mechanics-tutor-v1:side-width'));
+      if(Number.isFinite(stored) && stored>=320)
+        document.body.style.setProperty('--mt-side-width','clamp(320px,'+Math.round(stored)+'px,min(56vw,calc(100vw - 540px)))');
+    }catch{}
+  }
+  document.body.classList.add('mt-workspace-active');
+  workspace();
 })();

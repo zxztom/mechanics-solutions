@@ -4,7 +4,9 @@
 
 [在线讲义](https://zxztom.github.io/mechanics-solutions/)按题加载。想在没有网络时看完整讲义，可在[下载页](https://zxztom.github.io/mechanics-solutions/downloads.html)保存单文件 HTML。维护者修改 offline.html 的教材数据后，可运行 `python tools/build_reader.py` 重建在线目录和分题文件。
 
-在讲义或原书点「问助教」，可以选中文字、框出公式，或在问题里写教材印刷页码。用华师大共享模型时，在「思考强度」选「中」「高」或「超高」，按 Enter 或点右下发送箭头即可按该档位在本页看回答。Shift + Enter、Ctrl + Enter 都可换行。「＋ 引用」可以选文字或框选题图。点右下角角色打开或收起助教，拖面板左上角可调整大小。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
+宽屏上左边读讲解，右边问 AI。拖动中间的分隔线可以调整两栏宽度，用键盘也可以先聚焦分隔线，再按左右方向键调整。窄屏用顶部的「讲解」「AI 助教」切换，切回讲解会保留阅读位置。
+
+读到卡住的一句时，选中文字，点「问助教」。问图或公式时，可从「＋ 引用」选择「框选讲义」，也可以直接在问题里写原书印刷页码。使用华师大共享模型时，在「思考强度」选好档位，按 Enter 或点发送箭头即可在本页看回答。Shift + Enter 和 Ctrl + Enter 都可换行。[助教使用指南](https://zxztom.github.io/mechanics-solutions/tutor/guide.html)
 
 共享服务连不上时可重试。华师大同学也可以点「复制并去校园页」，在新打开的 ChatECNU 中粘贴问题和引用，选择模型和档位，再自行发送。自带密钥的读者可以用个人阅读器配置 Google、华师大或其他兼容接口。[校园账号与档位说明](https://zxztom.github.io/mechanics-solutions/tutor/guide.html#ecnu)
 

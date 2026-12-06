@@ -330,7 +330,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200,setup_html(self.server.settings),'text/html; charset=utf-8')
         if path=='/ready':
             pairing=str(self.server.server_port)+'.'+self.server.pair
-            body=HEAD+f'''<main><h1>已保存到本机</h1><p>打开讲义，点右下角助教，选择刚刚设置的模型，试问「质量和重量有什么区别？」</p><p><a class="action" href="/book/index.html">打开本机讲义</a></p>
+            body=HEAD+f'''<main><h1>已保存到本机</h1><p>打开讲义，在 AI 助教中选择刚刚设置的模型，试问「质量和重量有什么区别？」</p><p><a class="action" href="/book/index.html">打开本机讲义</a></p>
 <p><a href="{BOOK}index.html#tutor-pair={pairing}" target="_blank" rel="noreferrer">在公开讲义使用我的接口</a>。若浏览器询问是否允许访问本地网络，请选择允许。也可以直接用上面的本机讲义。</p>
 <details class="box"><summary>在已经打开的讲义中手动连接</summary><p>在讲义的助教设置中点「连接本机」，粘贴这次启动的连接码。请只在自己的浏览器使用。</p><div class="pair"><code>{pairing}</code><button class="secondary" type="button" id="copy">复制连接码</button></div></details>
 <p><a href="/setup">更改接口与密钥</a></p><form method="post" action="/quit"><button class="secondary">清除密钥并退出</button></form></main>
