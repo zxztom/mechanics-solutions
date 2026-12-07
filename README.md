@@ -4,7 +4,19 @@
 
 [打开在线讲义](https://zxztom.github.io/mechanics-solutions/) · [下载资料](https://zxztom.github.io/mechanics-solutions/downloads.html)
 
+## Windows 独立离线阅读器 v2.0.0
+
+[官网班级入口](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [GitHub 下载新版](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip) · [蓝奏云备选镜像](https://wwauq.lanzoub.com/iiXpw4irdfzi)（提取码 `aywi`） · [SHA-256](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip.sha256)
+
+解压后运行 `Start-Reader.cmd` 或 `MechanicsStudyReader.exe`。讲义免 Key、可断网阅读。华师大 ChatECNU 快捷入口只需填自己的校园 Key，自定义可接入 OpenAI Chat Completions 兼容平台或本机服务。云端答疑要联网。实测使用的是模拟模型接口，没有调用真实校园账号的模型额度。
+
+新版默认只从班级网站同步公开作业，可关闭，也可手动点「立即同步」。不读取本机课讯清单，不接学习通。
+
+[新版上手图文](https://zxztom.github.io/mechanics-solutions/offline-reader-ai-guide.html) · [新版宣传片（52 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-promo.mp4) · [新版使用教程（2 分 10 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-tutorial.mp4)
+
 ## 班级版 · Windows RC3
+
+> 历史版。下面的 RC3 默认关闭和「通用个人阅读器」不适用于新 v2，旧下载与教程链接保留。
 
 [班级下载与教程](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [在线讲义和今日作业](https://zxztom.github.io/mechanics-solutions/#home)
 

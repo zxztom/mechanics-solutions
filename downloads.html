@@ -25,52 +25,71 @@
         <div><h3 id="class-online-title">在线讲义</h3><small>看今日作业和往期，点题号直接进讲解。</small></div>
         <div class="ui-formats"><a class="ui-action" href="./#home">打开在线讲义</a></div>
       </article>
-      <article class="ui-row" aria-labelledby="class-tutor-pc-title">
-        <div><h3 id="class-tutor-pc-title">带 AI 答疑的离线个人阅读器</h3><small>Windows。解压后双击 <code>MechanicsTutor.exe</code>。读讲义可断网，华师大 ChatECNU 回答需联网和个人令牌。此阅读器不包含在 RC3 整包内。</small></div>
-        <div class="ui-formats"><a class="ui-action" href="https://zxztom.github.io/mechanics-solutions/tutor/personal-reader-win64.zip">下载带 AI 的个人阅读器</a></div>
-      </article>
-      <article class="ui-row" aria-labelledby="class-rc3-combined-title">
-        <div><h3 id="class-rc3-combined-title">Windows 班级整包 · RC3</h3><small>两个程序分开启动。<code>Start-Classroom.cmd</code> 只开讲义，<code>Start-Checklist.cmd</code> 单独开课讯清单。</small></div>
+      <article class="ui-row" id="offline-reader-ai-v2" aria-labelledby="class-reader-ai-v2-title">
+        <div><h3 id="class-reader-ai-v2-title">新版 · Windows 独立离线阅读器 v2.0.0</h3><small>讲义免 Key、断网可读。集成 AI 答疑，华师大快捷入口填个人 Key，也可配置 OpenAI Chat Completions 兼容接口。云端答疑需要联网。</small></div>
         <div class="ui-formats">
-          <a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-classroom-split-win64-rc3.zip">GitHub 下载班级整包</a>
-          <a class="ui-action" href="https://wwauq.lanzoub.com/iXKHJ4iqznhe" target="_blank" rel="noopener noreferrer">蓝奏云 · 提取码 <code>geb2</code></a>
+          <a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip">GitHub 下载新版</a>
+          <a class="ui-action" href="https://wwauq.lanzoub.com/iiXpw4irdfzi" target="_blank" rel="noopener noreferrer">蓝奏云 · 提取码 <code>aywi</code></a>
         </div>
       </article>
-      <article class="ui-row" aria-labelledby="class-rc3-reader-title">
-        <div><h3 id="class-rc3-reader-title">Windows 独立讲义 · RC3</h3><small>只读讲义，选这个就够了。解压后双击 <code>MechanicsClass.exe</code>，不需要课讯清单。</small></div>
-        <div class="ui-formats"><a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-reader-win64-rc3.zip">GitHub 下载独立讲义</a></div>
-      </article>
     </div>
-    <p class="ui-fine">想在离线讲义里核对新作业，可在首页「今日作业」勾选「从班级网站同步作业」。默认关闭。开启后在上海时间周一、周五 00:30 左右核对，错过时下次打开补查，也可点「立即同步」。清单手动采集和网站同步互不依赖。</p>
-    <div class="ui-actions" aria-label="RC3 使用指南">
-      <a class="ui-format" href="class-quickstart.html">快速上手图文</a>
-      <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-offline-ai-tutorial-voiced-v3.mp4">原声视频教程 · 离线 AI 答疑</a>
-      <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-promo-rc3-original-voice.mp4">原声宣传片（58 秒）</a>
+    <p class="ui-fine">新版只同步班级网站公开作业，默认开启，可关闭或点「立即同步」。不读取课讯清单，不接学习通。已验证模拟接口，未用真实校园 Key 实测。</p>
+    <div class="ui-actions" aria-label="新版阅读器资料">
+      <a class="ui-format" href="offline-reader-ai-guide.html">新版上手图文</a>
+      <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-tutorial.mp4">新版使用教程（2 分 10 秒）</a>
+      <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-promo.mp4">新版宣传片（52 秒）</a>
+      <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip.sha256">SHA-256 校验值</a>
     </div>
-    <details class="utility-fold" id="class-separate-downloads">
-      <summary>拆分下载（历史版）</summary>
+    <details class="utility-fold" id="class-legacy-downloads">
+      <summary>历史版本 · RC3、旧通用个人阅读器与旧教程</summary>
       <div class="ui-chapters">
-        <article class="ui-row" aria-labelledby="class-offline-title">
-          <div><h3 id="class-offline-title">力学离线讲义</h3><small>Windows 64 位。解压后双击 <code>MechanicsClass.exe</code>，断网也能读 349 道习题。</small></div>
+        <article class="ui-row" aria-labelledby="class-tutor-pc-title">
+          <div><h3 id="class-tutor-pc-title">旧版 · 通用个人阅读器</h3><small>Windows。解压后双击 <code>MechanicsTutor.exe</code>。读讲义可断网，华师大 ChatECNU 回答需联网和个人令牌。这是旧的个人阅读器，不是上面的独立离线阅读器 v2。</small></div>
+          <div class="ui-formats"><a class="ui-action" href="https://zxztom.github.io/mechanics-solutions/tutor/personal-reader-win64.zip">下载旧通用个人阅读器</a></div>
+        </article>
+        <article class="ui-row" aria-labelledby="class-rc3-combined-title">
+          <div><h3 id="class-rc3-combined-title">Windows 班级整包 · RC3</h3><small>两个程序分开启动。<code>Start-Classroom.cmd</code> 只开讲义，<code>Start-Checklist.cmd</code> 单独开课讯清单。</small></div>
           <div class="ui-formats">
-            <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-offline-win64.zip" aria-label="GitHub 下载力学离线讲义">GitHub 下载</a>
-            <a class="ui-format" href="https://wwauq.lanzoub.com/ibFdp4iq7oqb" target="_blank" rel="noopener noreferrer" aria-label="蓝奏云下载力学离线讲义，提取码 cdag">蓝奏云 · <code>cdag</code></a>
+            <a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-classroom-split-win64-rc3.zip">GitHub 下载班级整包</a>
+            <a class="ui-action" href="https://wwauq.lanzoub.com/iXKHJ4iqznhe" target="_blank" rel="noopener noreferrer">蓝奏云 · 提取码 <code>geb2</code></a>
           </div>
         </article>
-        <article class="ui-row" aria-labelledby="class-checklist-title">
-          <div><h3 id="class-checklist-title">课讯清单 · 力学联动 RC1</h3><small>Windows 测试版，手动采集。只读讲义不用装。</small></div>
-          <div class="ui-formats">
-            <a class="ui-format" href="https://github.com/zxztom/course-notice-checklist/releases/tag/mechanics-v1.0.0-rc1" aria-label="在 GitHub 打开课讯清单力学联动 RC1 发布页">GitHub 发布页</a>
-            <a class="ui-format" href="https://wwauq.lanzoub.com/i6dHM4iq98ne" target="_blank" rel="noopener noreferrer" aria-label="蓝奏云下载课讯清单力学联动 RC1，提取码 2zis">蓝奏云 · <code>2zis</code></a>
-          </div>
+        <article class="ui-row" aria-labelledby="class-rc3-reader-title">
+          <div><h3 id="class-rc3-reader-title">Windows 独立讲义 · RC3</h3><small>只读讲义，选这个就够了。解压后双击 <code>MechanicsClass.exe</code>，不需要课讯清单。</small></div>
+          <div class="ui-formats"><a class="ui-action" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-reader-win64-rc3.zip">GitHub 下载独立讲义</a></div>
         </article>
       </div>
-      <p class="ui-fine">蓝奏云按钮上的四位字符是提取码。这些是历史拆分包，不包含 RC3 的网站同步开关。</p>
-      <div class="ui-actions" aria-label="拆分下载说明">
-        <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-oneclick-rc3-tutorial.mp4">上一版 RC3 视频教程</a>
-        <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-oneclick-rc3-quickstart.html">上一版 RC3 图文</a>
-        <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-quickstart-lanzou.html">拆分版图文教程</a>
+      <p class="ui-fine">仅旧 RC3 的官网作业同步默认关闭，可在「今日作业」勾选。这和新版 v2 的默认开启无关。开启后在上海时间周一、周五 00:30 左右核对，错过时下次打开补查，也可点「立即同步」。清单手动采集和网站同步互不依赖。</p>
+      <div class="ui-actions" aria-label="RC3 使用指南">
+        <a class="ui-format" href="class-quickstart.html">旧版图文</a>
+        <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-offline-ai-tutorial-voiced-v3.mp4">旧版原声视频教程</a>
+        <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-promo-rc3-original-voice.mp4">旧版原声宣传片（58 秒）</a>
       </div>
+      <details class="utility-fold" id="class-separate-downloads">
+        <summary>拆分下载（历史版）</summary>
+        <div class="ui-chapters">
+          <article class="ui-row" aria-labelledby="class-offline-title">
+            <div><h3 id="class-offline-title">力学离线讲义</h3><small>Windows 64 位。解压后双击 <code>MechanicsClass.exe</code>，断网也能读 349 道习题。</small></div>
+            <div class="ui-formats">
+              <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-offline-win64.zip" aria-label="GitHub 下载力学离线讲义">GitHub 下载</a>
+              <a class="ui-format" href="https://wwauq.lanzoub.com/ibFdp4iq7oqb" target="_blank" rel="noopener noreferrer" aria-label="蓝奏云下载力学离线讲义，提取码 cdag">蓝奏云 · <code>cdag</code></a>
+            </div>
+          </article>
+          <article class="ui-row" aria-labelledby="class-checklist-title">
+            <div><h3 id="class-checklist-title">课讯清单 · 力学联动 RC1</h3><small>Windows 测试版，手动采集。只读讲义不用装。</small></div>
+            <div class="ui-formats">
+              <a class="ui-format" href="https://github.com/zxztom/course-notice-checklist/releases/tag/mechanics-v1.0.0-rc1" aria-label="在 GitHub 打开课讯清单力学联动 RC1 发布页">GitHub 发布页</a>
+              <a class="ui-format" href="https://wwauq.lanzoub.com/i6dHM4iq98ne" target="_blank" rel="noopener noreferrer" aria-label="蓝奏云下载课讯清单力学联动 RC1，提取码 2zis">蓝奏云 · <code>2zis</code></a>
+            </div>
+          </article>
+        </div>
+        <p class="ui-fine">蓝奏云按钮上的四位字符是提取码。这些是历史拆分包，不包含 RC3 的网站同步开关。</p>
+        <div class="ui-actions" aria-label="拆分下载说明">
+          <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-oneclick-rc3-tutorial.mp4">上一版 RC3 视频教程</a>
+          <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-oneclick-rc3-quickstart.html">上一版 RC3 图文</a>
+          <a class="ui-format" href="https://github.com/zxztom/mechanics-solutions/releases/download/class-offline-v1.0.0/mechanics-class-quickstart-lanzou.html">拆分版图文教程</a>
+        </div>
+      </details>
     </details>
   </section>
   <section class="ui-section" id="complete" aria-labelledby="complete-title">

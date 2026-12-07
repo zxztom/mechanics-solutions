@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>班级力学 · 离线阅读与 AI 答疑</title>
+<style>
+:root{color:#17352f;background:#edf3ed;font:16px/1.7 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:830px;padding:clamp(22px,5vw,55px) 17px;margin:auto}h1{font-size:clamp(2rem,6vw,3.35rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 20px}h2{margin:0;font-size:1.3rem}.label{color:#2d6155;font-size:.8rem;letter-spacing:.12em;font-weight:800}a{color:#1d644e}section{margin:15px 0;background:#fcfdf8;border:1px solid #cedbd3;border-radius:16px;padding:clamp(15px,4vw,24px)}code{background:#e5eee4;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}nav{display:flex;gap:10px;flex-wrap:wrap}nav a{padding:4px 10px;border:1px solid #b9ccc2;border-radius:8px}ol{padding-left:1.45rem}.callout{border-left:4px solid #7ba68d;padding:4px 14px;background:#e9f2e9}.fine{font-size:.9rem;color:#466358}
+</style>
+<main><header><p class="label">班级力学 / Windows 10、11 · 64 位</p><h1>离线阅读与 AI 答疑</h1><p class="label">独立离线阅读器 v2.0.0</p><p>不上网也能翻讲义；想问其中一步，再用自己的 AI 接口。</p><nav><a href="https://zxztom.github.io/mechanics-solutions/#home">在线讲义和作业</a><a href="https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition">班级下载区</a><a href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-tutorial.mp4">新版使用教程</a><a href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-promo.mp4">新版宣传片</a></nav></header>
+<section><h2>01　先打开讲义</h2><nav aria-label="新版阅读器下载">
+<a href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip">GitHub 下载 Windows 版</a>
+<a href="https://wwauq.lanzoub.com/iiXpw4irdfzi">蓝奏云下载 · 提取码 <code>aywi</code></a>
+<a href="https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip.sha256">SHA-256 校验值</a>
+</nav><ol><li>下载 Windows ZIP，完整解压，不要在压缩包里运行。</li><li>双击 <code>Start-Reader.cmd</code> 或 <code>MechanicsStudyReader.exe</code>。保留启动窗口；浏览器没自动打开时，复制窗口里的本机网址。</li><li>不用登录、不需要密钥，断网可读讲义和已保存的作业。</li></ol></section>
+<section><h2>02　把讲义里的某一步问明白</h2><p>点顶部的「AI 接口设置」。选好接口后回讲义，选择一段题干或公式，点「问助教」。发送前，核对选区、页码和附图。</p>
+<p><strong>华师大快捷入口</strong>　登录 <a href="https://chat.ecnu.edu.cn/">ChatECNU</a>，点左下角头像，进入「我的令牌」。把自己的 API Key 填到阅读器「华师大」一栏。接口地址和模型已经填好。</p>
+<p class="fine"><strong>遇到 401</strong>，检查 Key 是否漏填、贴错或失效。<strong>遇到 429</strong>，先等当前请求结束再试，或去 ChatECNU「开放平台」查看账号配额，不用连续点发送。</p>
+<p class="fine">学校官方说明 · <a href="https://developer.ecnu.edu.cn/vitepress/llm/authorization.html#我的令牌">我的令牌</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/limit.html">配额限制</a> · <a href="https://developer.ecnu.edu.cn/vitepress/llm/error.html">401、429 等错误码</a></p>
+<p><strong>其他模型：</strong>用适合的预设，或在自定义里填写 OpenAI Chat Completions 兼容的 Base URL、模型 ID 和密钥。远端接口用 HTTPS，本机兼容接口可以用回环 HTTP。此处仅接入 OpenAI Chat Completions 兼容接口。读图能力、用量和价格以服务及模型为准。</p><p class="callout">保存不调用模型；只有主动发送才把选中内容交给该接口。云端模型需要联网。密钥只在本次运行中有效，不会写入讲义或下载包。</p></section>
+<section><h2>03　作业只同步班级网站</h2><p>「今日作业」默认开启网站同步。可以点「立即同步」，也可取消勾选。上海时间周一、周五约 00:30 核对，错过核对时点则下次打开补查。断网保留已有记录，不登录学习通，也不读取本机消息清单。</p></section>
+<p class="fine">这是新版独立阅读器。RC3 的默认关闭和清单联动属于旧版，旧「个人阅读器」下载也不是这个新版。</p>
+<p class="fine">验收使用模拟模型接口，未使用真实校园 Key 调用 ChatECNU。</p>
+<p class="fine">班级在线作业仍在原网站。这里的 AI 助手负责讲解题目，和作业同步是两回事。</p></main></html>
