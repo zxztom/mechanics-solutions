@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-folio="web" data-surface="lecture" lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -349,7 +349,7 @@ p{line-height:1.85}
 </style><link data-mt-style rel="stylesheet" href="tutor/assistant.css?v=photo-1">
 <link rel="stylesheet" href="tutor/reading-layout.css?v=context-1">
 <link rel="stylesheet" href="ui/study-card.css?v=context-1">
-</head>
+<!-- Mechanics Folio | UI 1.0 --><link rel="stylesheet" href="ui/folio.css"></head>
 <body class="lecture-app">
 <header>
   <button class="menu" id="menu" aria-label="章节目录和习题搜索" aria-controls="sidebar" aria-expanded="false">☰<span class="menu-caption">目录</span></button>
@@ -402,7 +402,7 @@ addEventListener('DOMContentLoaded', async () => {
       if(qs.length)links(text(section,'ul',''),qs,false);if(work.note)text(section,'p',work.note);
     }
     if(historyGrid.children.length){count.textContent='共 '+historyGrid.children.length+' 次';archive.hidden=false;
-      const showByRoute=()=>{archive.open=['','#','#home','#class-homework'].includes(window.location.hash);};showByRoute();addEventListener('hashchange',showByRoute);}
+      const showByRoute=()=>{archive.open=window.location.hash==='#class-homework';};showByRoute();addEventListener('hashchange',showByRoute);}
   }catch{status.textContent='暂时读不到最新作业，请以学习通通知为准。';}
 });
 </script><div class="reader" id="reader" tabindex="-1">正在打开讲义…</div></main><script defer src="tutor/assistant.js?v=photo-1"></script>
@@ -905,5 +905,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
-</body>
+<script defer src="ui/folio.js"></script></body>
 </html>

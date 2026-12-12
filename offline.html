@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-folio="web" data-surface="lecture" lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -746,7 +746,322 @@ async function findStudyCheck(readCard, cardId, targetId) {
   return answer;
 }
 </script>
-</head>
+<!-- Mechanics Folio | UI 1.0 --><style>/* Mechanics Folio | 墨绿与赭石。使用本机字库，离线、打印与公式仍由阅读器控制。 */
+@media screen {
+html[data-folio]{
+  --paper:#f8f6ee;--sheet:#fffef9;--ink:#1d332f;--pine:#20544b;--leaf:#e4ece4;
+  --bronze:#9c4428;--fine:#d8d9cd;--muted:#58665e;--sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --title:Georgia,"Source Han Serif SC","Songti SC","STSong","SimSun",serif;--mono:"Cascadia Mono",Consolas,monospace;
+  --bg:var(--paper);--line:var(--fine);--accent:var(--pine);--green:var(--pine);--ui-paper:var(--paper);--ui-ink:var(--ink);
+}
+html[data-folio] body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html[data-folio] ::selection{background:#eed4ae;color:#122421}
+html[data-folio] :where(button,a,summary,input,textarea,select,[tabindex]):focus-visible{outline:2px solid #a14a28;outline-offset:3px}
+html[data-folio] :is(button,a,summary){touch-action:manipulation}
+html[data-folio] a{color:var(--pine);text-underline-offset:.22em}
+html[data-folio] button{cursor:pointer}
+html[data-folio] :is(.folio-cover,.folio-prompts,#folio-lesson-nav)[hidden]{display:none!important}
+body.lecture-app{--sheet-max:900px;--outer:clamp(18px,3vw,50px)}
+body.lecture-app>header{padding-inline:19px;gap:12px;background:var(--sheet);border:0;border-bottom:1px solid var(--fine);box-shadow:none;color:var(--ink)}
+body.lecture-app #brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:700 18px/1.3 var(--title);letter-spacing:.04em;white-space:nowrap;min-width:0}
+body.lecture-app #brand svg{color:var(--bronze);height:23px;width:23px}
+body.lecture-app #brand span{display:none}
+body.lecture-app .directory-rail{background:#f0efe6;border-color:var(--fine)}
+body.lecture-app #directory-toggle{background:transparent;color:var(--pine);font:600 13px/1.8 var(--sans);padding-block:18px}
+body.lecture-app #directory-toggle:hover,body.lecture-app #directory-toggle[aria-expanded=true]{background:var(--pine);color:white}
+body.lecture-app #sidebar{background:var(--sheet);border-color:var(--fine)}
+body.lecture-app #sidebar :is(.search-area,.search-box,.sidebar-head,summary){background:var(--sheet);border-color:var(--fine);color:var(--ink)}
+body.lecture-app #sidebar :is(.nav-item,.nav-home):is(:hover,.active){background:var(--leaf);color:var(--pine)}
+body.lecture-app #sidebar input{background:var(--sheet);color:var(--ink);border-color:#b7bead}
+body.lecture-app #jump-number{color:var(--ink);background:#fff;border-color:#b7bba9;border-radius:5px}
+body.lecture-app #jump-submit{background:var(--pine);color:white;border-color:var(--pine);border-radius:5px}
+body.lecture-app #jump-label{color:var(--muted)}
+body.lecture-app #jump-submit:disabled{opacity:.55}
+body.lecture-app :is(#folio-focus,#folio-search,a.folio-setup){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:6px;min-height:36px;padding:6px 10px;border:1px solid var(--fine);border-radius:6px;background:transparent;color:var(--pine);text-decoration:none;font:500 13px/1.3 var(--sans);white-space:nowrap}
+body.lecture-app :is(#folio-focus,#folio-search,a.folio-setup):hover{background:var(--leaf);border-color:#adbbaa}
+body.lecture-app #folio-search{margin-left:auto}
+body.lecture-app #folio-search kbd{font:12px/1.25 var(--mono);color:var(--muted);padding-inline-start:8px;border-left:1px solid var(--fine)}
+body.lecture-app #folio-focus[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+body.lecture-app:not(.mt-workspace-active) #folio-focus,body.lecture-app:not(.on-home) #folio-search{display:none}
+body.lecture-app:not(.on-home) .chapter-jump{margin-left:auto}
+body.lecture-app .main{container:folio / inline-size;padding:92px var(--outer) 76px;min-width:0}
+body.lecture-app .main :is(.location,#reader,.folio-cover,#folio-lesson-nav,#class-homework){max-width:var(--sheet-max);margin-inline:auto;width:100%;box-sizing:border-box}
+body.lecture-app.folio-mounted .resource-home :is(.eyebrow,h1,#home-resources,[data-resume]){display:none}
+body.lecture-app .folio-cover{display:grid;grid-template-columns:minmax(0,1fr) clamp(146px,30%,250px);grid-template-rows:1fr auto;align-items:center;position:relative;isolation:isolate;margin:0 auto 22px;padding:5px 0 19px;border-bottom:2px solid var(--ink);gap:10px 18px}
+.folio-plate{grid-column:2;grid-row:1/3;display:block;width:100%;height:auto;max-height:150px;color:var(--pine);align-self:center;pointer-events:none}
+.folio-edition{font-size:13px;font-weight:500;color:var(--muted);line-height:1.6;letter-spacing:.05em;margin:0}
+.folio-title{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:7px 0 0}
+.folio-cover .folio-title h1{font:700 clamp(35px,5.7cqi,51px)/1.2 var(--title);letter-spacing:.075em;margin:0;color:var(--ink);border:0;padding:0}
+.folio-title span{color:var(--bronze);font:600 13px/1.55 var(--mono),var(--sans);white-space:pre}
+body.lecture-app button.folio-resume{background:transparent;border:0;color:var(--bronze);border-radius:2px;font-size:14px;padding:1px;margin:6px 0 0;font-weight:600}
+body.lecture-app button.folio-resume:after{content:" ↗"}
+body.lecture-app button.folio-resume:hover{text-decoration:underline;text-underline-offset:4px}
+body.lecture-app .main #reading-resources{display:flex;align-items:center;gap:5px 15px;flex-wrap:wrap;margin:0;padding:0;border:0;background:none}
+body.lecture-app .folio-cover #reading-resources{grid-column:1;justify-content:flex-start}
+body.lecture-app .main #reading-resources .study-resource{display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;padding:3px 0;color:var(--pine);border:0;border-radius:0;background:none;min-height:36px;min-width:0;font:500 13px/1.5 var(--sans);text-decoration:none;box-shadow:none}
+body.lecture-app .main #reading-resources .study-resource:hover{text-decoration:underline}
+body.lecture-app .main #reading-resources .study-resource strong{font:inherit}
+body.lecture-app .main #reading-resources .book-open{background:var(--pine);color:#fffef8;padding:7px 14px;border-radius:5px}
+body.lecture-app .main #reading-resources .book-open:hover{background:#163f38;text-decoration:none}
+body.lecture-app .main #reading-resources .book-open small{color:inherit}
+body.lecture-app .main #reading-resources .give-feedback{color:var(--muted)}
+body.lecture-app.folio-mounted:not(.on-home) #class-homework{display:none}
+body.lecture-app .main #class-homework{padding:0 22px 0;margin:0 auto 30px;border:1px solid #d5d5c5;background:var(--sheet);border-radius:9px;box-shadow:0 3px 0 rgba(53,63,47,.045);color:var(--ink)}
+body.lecture-app #class-homework .hw-head{display:flex;align-items:center;gap:12px;padding:17px 0 14px;margin:0;border-bottom:1px solid var(--fine)}
+body.lecture-app #class-homework .hw-head>div{display:flex;align-items:baseline;gap:5px 13px;flex-wrap:wrap;flex:1 1 auto}
+body.lecture-app #class-homework .hw-icon{display:none}
+body.lecture-app #class-homework .hw-head #class-homework-title,body.lecture-app .resource-home .exercise-directory h2{padding:0;margin:0;border:0;color:var(--ink);font:700 23px/1.4 var(--title);letter-spacing:.04em}
+body.lecture-app #class-homework #class-homework-status{padding:0;color:var(--bronze);font:500 13px/1.5 var(--sans);margin:0}
+body.lecture-app #class-homework #class-homework-source{font:400 12px/1.55 var(--sans);color:var(--muted);margin:0}
+body.lecture-app #class-homework .hw-site-settings{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;border:0;border-top:1px solid var(--fine);padding:11px 0;background:none;color:var(--muted);font:400 12px/1.6 var(--sans)}
+body.lecture-app #class-homework input{accent-color:var(--pine)}
+body.lecture-app #class-homework button{color:var(--pine);font-size:13px;background:var(--sheet);border-radius:5px;border:1px solid var(--fine);padding:6px 10px}
+body.lecture-app #class-homework button:hover{background:var(--leaf)}
+body.lecture-app #class-homework #class-homework-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;gap:0 24px}
+body.lecture-app #class-homework #class-homework-items li{margin:0;padding:0;list-style:none;border:0}
+body.lecture-app #class-homework #class-homework-items a{display:flex;align-items:center;gap:9px;height:100%;min-height:53px;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:1px solid var(--fine);padding:12px 0;font:500 14px/1.62 var(--sans);color:var(--ink);text-decoration:none}
+body.lecture-app #class-homework #class-homework-items a:after{content:"↗";color:#6f8578;font:17px/1 var(--sans);margin-left:auto}
+body.lecture-app #class-homework #class-homework-items a:hover{background:#f1f4ed;color:#143e35}
+.folio-num{min-width:42px;color:var(--bronze);font:600 15px/1.5 var(--mono)}
+.folio-label{min-width:0}
+body.lecture-app #class-homework #class-homework-archive{margin:0;padding:0;border:0;background:none}
+body.lecture-app #class-homework #class-homework-archive>summary{display:flex;align-items:center;padding:12px 0;gap:7px;font:600 14px/1.6 var(--sans);color:var(--pine);min-height:46px}
+body.lecture-app #class-homework #class-homework-count{font:400 13px/1.6 var(--sans);color:var(--muted);margin-left:3px}
+body.lecture-app #class-homework #class-homework-history{margin-bottom:18px}
+body.lecture-app #class-homework .hw-archive-item{border-radius:5px;border-color:var(--fine);background:#faf9f3}
+body.lecture-app #class-homework .hw-archive-item summary{color:var(--pine);font-size:14px}
+body.lecture-app #reader.resource-home{padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:0 auto}
+body.lecture-app #reader.resource-home .exercise-directory{margin:0;padding:0 0 13px;border-bottom:1px solid #7b8b7d}
+body.lecture-app #reader.resource-home .chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:0;padding:0}
+body.lecture-app #reader.resource-home .chapter-tile{display:flex;align-items:baseline;gap:12px;padding:15px 1px;min-width:0;border-bottom:1px solid var(--fine);border-radius:0}
+body.lecture-app #reader.resource-home .chapter-tile:hover{background:var(--leaf)}
+body.lecture-app #reader.resource-home .chapter-tile .ch{font:500 13px/1.6 var(--sans);color:var(--bronze)}
+body.lecture-app #reader.resource-home .chapter-tile .name{font:600 15px/1.6 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.folio-total{font:400 12px/1.45 var(--sans);color:var(--muted);margin-left:auto;white-space:nowrap}
+body.lecture-app #reader.resource-home .home-support{color:var(--muted);background:transparent;border:0}
+body.lecture-app .main .location{padding:0;margin:0 auto 14px;gap:8px;align-items:center;justify-content:space-between;color:var(--muted);font:500 14px/1.5 var(--sans)}
+body.lecture-app .main .location[hidden]{display:none}
+body.lecture-app #folio-lesson-nav{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin:0 auto 15px}
+body.lecture-app #folio-lesson-nav button{padding:4px 10px;background:none;color:var(--muted);border:1px solid #c8cec2;border-radius:4px;min-height:34px;font:500 14px/1.3 var(--mono),var(--sans)}
+body.lecture-app #folio-lesson-nav button:first-child{border:0;padding:0 4px 0 0;color:var(--pine);font:600 13px/1.5 var(--sans)}
+body.lecture-app #folio-lesson-nav button:hover{background:var(--leaf)}
+body.lecture-app #folio-lesson-nav button[aria-current]{color:#fff;background:var(--pine);border-color:var(--pine)}
+body.lecture-app .main #reader:not(.resource-home){padding:clamp(20px,4.9cqi,48px);border:1px solid #d6d8ca;border-radius:7px;background:var(--sheet);box-shadow:0 3px 0 rgba(53,63,47,.045);color:var(--ink)}
+body.lecture-app #reader article>h1{font:700 clamp(23px,4cqi,33px)/1.45 var(--title);color:var(--ink);text-wrap:pretty;margin:0 0 9px;letter-spacing:.015em}
+body.lecture-app #reader article>.source{font:400 14px/1.75 var(--sans);color:var(--muted);margin:0 0 1.2em;padding-bottom:1.2em;border-bottom:1px solid var(--fine)}
+body.lecture-app #reader :is(.statement,.stage-body){line-height:1.95;color:var(--ink)}
+body.lecture-app #reader .learning-step{border-color:var(--fine);border-radius:6px;background:var(--sheet);box-shadow:none}
+body.lecture-app #reader .learning-step>summary{background:#f2f4ec;color:var(--pine);border-radius:5px}
+body.lecture-app #reader .learning-step[open]>summary{background:#edf1e9;border-bottom:1px solid var(--fine);border-radius:5px 5px 0 0}
+body.lecture-app #reader .learning-step>summary:hover{background:#e8eee2}
+body.lecture-app #reader .stage-number{background:var(--pine);color:var(--sheet);border-radius:4px;line-height:1.65}
+body.lecture-app #reader :is(.stage-label strong,.stage-toggle){color:var(--pine)}
+body.lecture-app #reader :is(.stage-label small,.source){color:var(--muted)}
+body.lecture-app #reader .answer{border-color:var(--bronze);background:#faf2e4;color:#4c3324;border-radius:4px}
+body.lecture-app #reader :is(.ch5-study,.learning-guide,.section-review-index){background:#f5f5ed;border-color:var(--fine);border-radius:6px}
+body.lecture-app #reader :is(.equation,.math-row){scrollbar-color:#adb9ac transparent}
+body.lecture-app #reader :is(.equation,.statement) img{max-width:100%;height:auto}
+/* 助教作为书边笔记栏 */
+html[data-folio] #mechanics-tutor{--mt-line:#d6dbce;--mt-ink:var(--ink);--mt-muted:#59685f;--mt-pale:#eaf0e8;--mt-accent:var(--pine);font-family:var(--sans)}
+html[data-folio] #mechanics-tutor #mt-panel{background:#f3f6f0;border-color:#c9d2c4;color:var(--ink)}
+html[data-folio] #mechanics-tutor .mt-panel-body{background:#f3f6f0}
+html[data-folio] #mechanics-tutor .mt-head{padding-inline:19px;border-color:#d2d9cd;background:#f9fbf6;color:var(--ink)}
+html[data-folio] #mechanics-tutor .mt-head strong{font:700 19px/1.5 var(--title);letter-spacing:.07em}
+html[data-folio] #mechanics-tutor .mt-head img{width:32px;height:36px}
+html[data-folio] #mechanics-tutor .mt-scroll{padding-inline:clamp(14px,4cqi,23px)}
+html[data-folio] #mechanics-tutor .mt-model{border-color:#c3cebe;background-color:#fffefa;border-radius:6px;color:var(--ink);min-height:38px}
+html[data-folio] #mechanics-tutor :is(.mt-help,.mt-reset,.mt-retry){background:transparent;color:var(--pine);border-color:#c6cfc0;border-radius:5px}
+html[data-folio] #mechanics-tutor #mt-panel .mt-empty-tip{margin:16px auto 25px;font-size:13px;text-align:left;line-height:1.75;padding:0;color:var(--muted);max-width:390px}
+html[data-folio] #mt-panel .folio-prompts{margin:clamp(24px,7.5vh,84px) auto 0;width:100%;max-width:390px}
+html[data-folio] #mt-panel :is(.mt-scroll:has(.mt-message,.mt-help-content:not([hidden]),.mt-context:not([hidden])),.mt-panel-body:has(.mt-photo:not([hidden]))) .folio-prompts{display:none}
+html[data-folio] #mt-panel .folio-prompts h3{margin:0 0 6px;padding:0;border:0;color:var(--ink);font:700 24px/1.5 var(--title);letter-spacing:.02em}
+html[data-folio] #mt-panel .folio-prompts p{color:var(--muted);margin:0 0 18px;font:400 13px/1.7 var(--sans)}
+html[data-folio] #mt-panel .folio-prompts button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 0;min-height:46px;color:var(--pine);width:100%;font:500 14px/1.6 var(--sans);border:0;border-top:1px solid #cdd6c9;border-radius:0;background:none}
+html[data-folio] #mt-panel .folio-prompts button:last-child{border-bottom:1px solid #cdd6c9}
+html[data-folio] #mt-panel .folio-prompts button:hover{background:#e5eee2}
+html[data-folio] #mt-panel .folio-prompts button svg{flex:none;color:#678473}
+html[data-folio] #mt-panel .mt-composer{background:#fffefb;border-color:#b6c5b3;border-radius:10px}
+html[data-folio] #mt-panel #mt-question{background:transparent;color:var(--ink);font:400 15px/1.65 var(--sans)}
+html[data-folio] #mt-panel form{border-color:#d2dbce;background:#f3f6f0}
+html[data-folio] #mt-panel .mt-send{background:var(--pine);color:white;border-radius:6px}
+html[data-folio] #mechanics-tutor .mt-view-switch{background:#f0f2ea;border-color:var(--fine)}
+html[data-folio] #mechanics-tutor .mt-view-switch button[aria-pressed=true]{color:#fff;border-color:var(--pine);background:var(--pine);box-shadow:none}
+@media(min-width:1000px){
+  body.lecture-app.mt-workspace-active .main{padding-inline:clamp(17px,2.4vw,37px);padding-top:89px}
+  body.lecture-app.folio-focused.mt-workspace-active{margin-right:0!important}
+  body.lecture-app.folio-focused.mt-workspace-active>header{right:0!important}
+  body.lecture-app.folio-focused #mechanics-tutor :is(#mt-panel,.mt-divider){display:none!important}
+  body.lecture-app.mt-workspace-active>header:has(.folio-setup){gap:7px;padding-inline:12px}
+  body.lecture-app.mt-workspace-active>header:has(.folio-setup) .folio-setup{font-size:0;gap:0}
+}
+@media(max-width:1220px){
+  body.lecture-app>header{gap:7px;padding-inline:12px}
+  body.lecture-app #brand{font-size:16px}
+  body.lecture-app #folio-search kbd,body.lecture-app #folio-focus span,body.lecture-app:not(.on-home) #brand svg{display:none}
+}
+@media(max-width:999.98px){
+  body.lecture-app #folio-focus{display:none}
+  body.lecture-app>header:has(.folio-setup) .folio-setup{font-size:0;gap:0}
+}
+@media(max-width:800px){
+  body.lecture-app{--outer:18px}
+  body.lecture-app>header{padding-inline:10px;gap:7px}
+  body.lecture-app #brand{font-size:16px;letter-spacing:.02em}
+  body.lecture-app #brand svg,body.lecture-app #menu .menu-caption{display:none!important}
+  body.lecture-app #menu{color:var(--pine);font-size:20px;padding:3px 5px;min-width:32px}
+  body.lecture-app .main{padding-top:78px;padding-bottom:54px}
+  body.lecture-app #folio-search{min-height:35px;padding-inline:9px}
+  body.lecture-app :is(#jump-number,#jump-submit){min-height:35px}
+  body.lecture-app .main .location{display:flex;flex-wrap:wrap;margin-bottom:10px}
+  body.lecture-app .main #reading-resources{gap:6px 13px}
+}
+@media(max-width:450px){
+  body.lecture-app>header{gap:4px;padding-inline:7px}
+  body.lecture-app:not(.on-home) #brand{font-size:14px}
+  body.lecture-app #jump-label{font-size:11px}
+  body.lecture-app .chapter-jump{gap:3px}
+  body.lecture-app :is(.folio-setup,#folio-search){padding-inline:6px}
+  body.lecture-app>header:has(.folio-setup) #jump-label{display:none}
+  body.lecture-app .main #reader:not(.resource-home){padding:19px 16px}
+  body.lecture-app #reader article>.source{font-size:13px}
+  body.lecture-app #folio-lesson-nav{gap:5px}
+  body.lecture-app #folio-lesson-nav button{min-height:35px;padding:5px 8px}
+  body.lecture-app #folio-lesson-nav button:first-child{padding-right:2px}
+  body.lecture-app .main .location #reading-resources .study-resource{font-size:12px}
+  body.lecture-app .main .location #reading-resources .book-open{padding-inline:9px}
+}
+@media(max-width:359px){
+  body.lecture-app{--outer:12px}
+  body.lecture-app #jump-label{display:none}
+  body.lecture-app>header{padding-inline:4px}
+  body.lecture-app:not(.on-home) #brand{font-size:13px}
+  body.lecture-app #folio-lesson-nav button{padding-inline:6px;font-size:13px}
+}
+@container folio (max-width:705px){
+  body.lecture-app #class-homework #class-homework-items,body.lecture-app #reader.resource-home .chapter-grid{grid-template-columns:minmax(0,1fr)}
+  body.lecture-app .main #class-homework{padding-inline:17px}
+  body.lecture-app #class-homework #class-homework-items a{min-height:47px;padding:11px 0}
+  body.lecture-app .main .folio-cover{grid-template-columns:minmax(0,1fr) 160px;gap:11px 0}
+  body.lecture-app .main #reading-resources .book-open{padding-inline:10px}
+  body.lecture-app .main #reading-resources{gap:5px 12px}
+  body.lecture-app .folio-cover #reading-resources .book-short{display:inline}
+  body.lecture-app .folio-cover #reading-resources .book-full{display:none}
+}
+@container folio (max-width:533px){
+  body.lecture-app .main .folio-cover{grid-template-columns:minmax(0,1fr) min(34%,140px);padding-top:0;padding-bottom:14px;margin-bottom:18px;gap:8px 0}
+  .folio-title{gap:4px 10px}
+  .folio-edition{font-size:12px;letter-spacing:0}
+  .folio-title span{font-size:12px}
+  .folio-plate{grid-row:1}
+  body.lecture-app .folio-cover #reading-resources{grid-column:1/-1;gap:7px 20px}
+  body.lecture-app .main #class-homework{padding-inline:14px;margin-bottom:24px}
+  body.lecture-app #class-homework .hw-head{padding-block:14px 11px;gap:6px;flex-wrap:wrap}
+  body.lecture-app #class-homework .hw-head>div{gap:3px 10px}
+  body.lecture-app #class-homework .hw-head #class-homework-title,body.lecture-app .resource-home .exercise-directory h2{font-size:21px}
+  body.lecture-app #class-homework #class-homework-items a{font-size:14px;gap:6px}
+  .folio-num{min-width:37px;font-size:14px}
+  body.lecture-app #class-homework #class-homework-items a:after{font-size:14px}
+  body.lecture-app #reader.resource-home .chapter-tile{padding-block:13px;gap:10px}
+  body.lecture-app #reader.resource-home .chapter-tile .name{font-size:14px}
+}
+@container folio (max-width:365px){
+  .folio-cover .folio-title h1{font-size:32px}
+  .folio-title span{font-size:11px;white-space:normal}
+  body.lecture-app #class-homework #class-homework-items a:after{display:none}
+}
+@container folio (max-width:316px){
+  .folio-cover .folio-title h1{font-size:29px}
+  .folio-edition{font-size:11px}
+  .folio-title span{font-size:11px}
+  body.lecture-app .main .folio-cover{grid-template-columns:minmax(0,1fr) 90px}
+  body.lecture-app .folio-cover #reading-resources{gap:4px 14px}
+}
+@media(max-height:720px){
+  html[data-folio] #mt-panel .folio-prompts{margin-top:15px}
+  html[data-folio] #mt-panel .folio-prompts h3{font-size:20px}
+  html[data-folio] #mt-panel .folio-prompts p{margin-bottom:10px}
+  html[data-folio] #mt-panel .folio-prompts button{padding-block:8px;min-height:38px}
+}
+html[data-surface=textbook] body :is(.book-header,.book-controls,.page-bar){background:var(--sheet);color:var(--ink);border-color:var(--fine);box-shadow:none}
+html[data-surface=textbook] .book :is(h1,h2,strong){color:var(--ink);font-family:var(--title)}
+html[data-surface=textbook] .book :is(input,button){border-color:#c0c8b9;border-radius:5px}
+html[data-surface=textbook] .book :is(button[aria-pressed=true],button.primary){background:var(--pine);color:white;border-color:var(--pine)}
+html[data-surface=textbook] .book #sheet{background:#efede4;border-color:var(--fine);box-shadow:none}
+html[data-surface=textbook] .book #transcript{background:var(--sheet);border-color:var(--fine);color:var(--ink)}
+html[data-surface=docs] :is(.ui-mast,.ui-nav,header,.hero){background:var(--sheet);border-color:var(--fine);box-shadow:none;color:var(--ink)}
+html[data-surface=docs] :is(.ui-wordmark,h1,h2,h3,.utility-title h1){font-family:var(--title);color:var(--ink);line-height:1.45}
+html[data-surface=docs] :is(.ui-chapters,.ui-row,#class-edition,section,article){background:var(--sheet);border-color:var(--fine);box-shadow:none;color:var(--ink);border-radius:6px}
+html[data-surface=docs] :is(.ui-action,.ui-formats a,button){border-color:#aebaaa;color:var(--pine);border-radius:5px}
+html[data-surface=docs] :is(.ui-action.primary,.ui-action:hover,button.primary){color:#fff;background:var(--pine)}
+html[data-surface=docs] :is(.ui-kicker,.ui-eyebrow,.eyebrow){color:var(--bronze)}
+}
+@media print{.folio-cover,.folio-prompts,#folio-lesson-nav{display:none!important}}
+
+@media screen{
+  body.lecture-app:not(.on-home) .main{background:var(--paper)}
+  body.lecture-app .main{container-name:folio lecture-reading}
+  body.lecture-app #reader .study-card{--card-rule:var(--fine);--card-green:var(--pine);--card-ink:var(--ink);--card-muted:var(--muted)}
+  body.lecture-app #reader .study-card :is(.learning-step,.independent-check){margin:0 0 8px;border-radius:6px;border:1px solid var(--fine)}
+  body.lecture-app #reader .study-card :is(.learning-step,.independent-check)>summary{padding:10px 15px;min-height:50px;font:600 16px/1.6 var(--sans);border-radius:5px}
+  body.lecture-app #reader .study-card :is(.learning-step,.independent-check)[open]>summary{border-radius:5px 5px 0 0}
+  body.lecture-app #reader .study-card :is(.learning-step,.independent-check)>.stage-body{padding:12px 15px}
+  body.lecture-app #reader .study-card .study-footer{border:0}
+  body.lecture-app .main #class-homework .hw-site-settings{border-radius:0;margin:0;padding:12px 0}
+  body.lecture-app .main #class-homework #class-homework-source{margin:9px 0 4px}
+  body.lecture-app .main #class-homework .hw-site-settings + #class-homework-archive{border-top:1px solid var(--fine)}
+  html[data-folio] #mt-panel .folio-prompts button:focus-visible{outline-offset:0}
+  html[data-surface="textbook"] #folio-read-text{padding:8px 13px;min-height:40px;border-color:var(--pine);background:var(--pine);color:white;margin:0 9px 8px 0}
+  html[data-surface="textbook"] #folio-read-text[hidden]{display:none}
+  html[data-surface="textbook"] .book :is(.book-header,.book-controls,.page-bar){background:transparent}
+  html[data-surface="textbook"] .book #location{font-family:var(--title);color:var(--ink)}
+  html[data-surface="textbook"] .book #notice{color:var(--muted)}
+  html[data-surface="docs"] :is(.utility-title,main>header,main>.hero,main>.ui-section){background:transparent}
+  html[data-surface="docs"] body.downloads :is(.ui-section,#class-edition){background:transparent;border-radius:0}
+  html[data-surface="docs"] body.downloads .ui-chapters{border:1px solid var(--fine);border-radius:8px;padding:0 clamp(14px,2.3vw,24px)}
+  html[data-surface="docs"] body.downloads .ui-chapters .ui-row{padding-block:18px;border:0;border-radius:0}
+  html[data-surface="docs"] body.downloads .ui-chapters .ui-row+.ui-row{border-top:1px solid var(--fine)}
+  html[data-surface="docs"] body.downloads #class-edition>.ui-chapters>.ui-row .ui-action:first-child{background:var(--pine);color:#fff;border-color:var(--pine)}
+  html[data-surface="docs"] body.downloads #class-edition>.ui-chapters>.ui-row .ui-action:first-child:hover{background:#143d36}
+  html[data-surface="docs"] body.downloads :is(.ui-fine,small){color:var(--muted)}
+  html[data-surface="docs"] body.downloads .ui-formats{gap:8px}
+  html[data-surface="docs"] body.downloads .ui-action{padding:8px 13px}
+  html[data-surface="docs"] body:not(.downloads) main>header{background:transparent;padding-bottom:18px;border-bottom:2px solid var(--pine)}
+  html[data-surface="docs"] body:not(.downloads) main>section>h2{margin-bottom:12px}
+  @media(max-width:800px){
+    body.lecture-app:not(.on-home) .main :is(.location,#folio-lesson-nav){padding-inline:var(--outer)}
+    body.lecture-app:not(.on-home) .main #reader:not(.resource-home){border:0;border-block:1px solid var(--fine);box-shadow:none;border-radius:0}
+    body.lecture-app #reader .study-card :is(.learning-step,.independent-check)>.stage-body{padding:9px 11px}
+    body.lecture-app #reader .study-card :is(.learning-step,.independent-check)>summary{padding:10px 11px}
+  }
+  @media(min-width:801px) and (max-width:999px){
+    body.lecture-app:not(.on-home) .main{padding-inline:var(--outer)}
+  }
+  @media(min-width:1000px){
+    body.lecture-app.mt-workspace-active .main{container-name:folio lecture-reading}
+    body.lecture-app.mt-workspace-active>header{container:folio-header / inline-size}
+    @container folio-header (max-width:640px){
+      body.lecture-app.mt-workspace-active>header .folio-setup{font-size:0;gap:0}
+      body.lecture-app.mt-workspace-active>header :is(#brand svg,#folio-search kbd,#folio-focus span){display:none}
+      body.lecture-app.mt-workspace-active>header #brand{font-size:16px;gap:2px}
+    }
+    @container folio-header (max-width:494px){
+      body.lecture-app.mt-workspace-active>header #jump-label{display:none}
+      body.lecture-app.mt-workspace-active>header #brand{font-size:14px}
+    }
+  }
+}
+@media print{#folio-read-text{display:none!important}}
+@media screen{
+  html[data-surface="docs"] :is(.ui-prose .ui-section,.chapter-study .layout .study-section){background:transparent;border-radius:0}
+  html[data-surface="docs"] .chapter-study .toc{border-color:var(--fine);color:var(--ink);background:var(--sheet)}
+  html[data-surface="docs"] .chapter-study .section-id{color:var(--bronze)}
+  html[data-surface="docs"] header .kicker{color:var(--bronze)}
+  html[data-surface="docs"] .action.primary{color:#fff;background:var(--pine);border-color:var(--pine);border-radius:5px}
+  html[data-surface="docs"] .action.primary:hover{background:#173d36}
+  html[data-surface="docs"] .ui-row+.ui-row{border-top-left-radius:0;border-top-right-radius:0}
+  html[data-surface="docs"] .ui-mast .ui-nav a[aria-current="page"]{background:#e1ebdf;color:var(--pine)}
+}
+</style></head>
 <body class="lecture-app">
 <header>
   <button class="menu" id="menu" aria-label="章节目录和习题搜索" aria-controls="sidebar" aria-expanded="false">☰<span class="menu-caption">目录</span></button>
@@ -1170,5 +1485,161 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
-</body>
+<script>/* 力学讲义 | 只增强已有界面。所有路由、资源地址与习题数据均由原阅读器维护。 */
+(() => {
+'use strict';
+const $=(s,within=document)=>within.querySelector(s);
+const $$=(s,within=document)=>Array.from(within.querySelectorAll(s));
+const icon=path=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+path+'</svg>';
+const search=icon('<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>');
+const spread=icon('<path d="M3 4.5h18v15H3zM14 5v14m-7-9 3 2-3 2"/>');
+const book=icon('<path d="M12 6.5C9.3 4.9 6.2 4.6 2.5 5v13c3.8-.6 6.9-.3 9.5 1.4 2.6-1.7 5.7-2 9.5-1.4V5c-3.5-.4-6.7-.1-9.5 1.5Zm0 0v13"/>');
+function pendulum(){
+  let ticks='';
+  for(let a=-65;a<=65;a+=2.5){
+    const major=a%10===0;
+    ticks+='<path transform="rotate('+a+' 135 20)" d="M135 152v'+(major?6:3)+'" opacity="'+(major?.75:.35)+'"/>';
+  }
+  return '<svg class="folio-plate" aria-hidden="true" viewBox="0 0 270 178" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs><pattern id="folio-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0h14" stroke="currentColor" stroke-width=".65" opacity=".22"/></pattern><pattern id="folio-hatch" width="4" height="4" patternTransform="rotate(37)" patternUnits="userSpaceOnUse"><path d="M0 0v4" stroke="#fff8df" stroke-width="1"/></pattern></defs>'+
+    '<path fill="url(#folio-grid)" d="M16 5h238v162H16z"/><g stroke="currentColor" stroke-width="1.1">'+ticks+
+    '<path d="M18.1 74.4a129 129 0 0 0 233.8 0" opacity=".65"/><path d="M135 20v144m0-144L54.8 114" stroke-dasharray="4 4" opacity=".62"/>'+
+    '<circle cx="54.8" cy="114" r="10" fill="#fcfaf2" stroke-dasharray="3 3"/><circle cx="135" cy="143.5" r="10" fill="#fffdf7"/><path d="M107 14h56m-51-1 6-6m2 6 6-6m2 6 6-6m2 6 6-6m2 6 6-6m2 6 6-6M135 14v6"/>'+
+    '<path d="m135 20 80.2 94" stroke-width="2.15"/><circle cx="135" cy="20" r="3.1" fill="#fcfaf3" stroke-width="2"/><path d="M135 61a41 41 0 0 0 26.6-9.8m-1.8 5.2 2.4-5.8-6.2.6" stroke="#ac4c2d"/>'+
+    '<path d="M79 135a117 117 0 0 0 30 10m-5-5.5 5.5 5.5-7.5 2" stroke-width="1.3"/></g>'+
+    '<circle cx="215.2" cy="114" r="13" stroke="#83371e" stroke-width="1.6" fill="#b95830"/><circle cx="215.2" cy="114" r="12" fill="url(#folio-hatch)"/><circle cx="211" cy="109" r="2" fill="#fff3de"/>'+
+    '<g fill="currentColor" font-family="Georgia,serif" font-style="italic" font-size="16"><text x="116" y="33">O</text><text x="185" y="68">ℓ</text><text x="149" y="77" fill="#a74728">θ</text><text x="233" y="111">m</text></g></svg>';
+}
+function button(id,html){
+  const b=document.createElement('button');b.type='button';if(id)b.id=id;b.innerHTML=html;return b;
+}
+function init(){
+  const retry=$('main.book #retry'),txt=$('#view-text'),scan=$('#view-scan');
+  if(retry&&txt&&scan){
+    const continued=button('folio-read-text','切到本页文字');
+    continued.onclick=()=>{txt.click();txt.focus();};
+    retry.before(continued);
+    function fallback(){continued.hidden=retry.hidden||scan.getAttribute('aria-pressed')!=='true';}
+    const observer=new MutationObserver(fallback);
+    observer.observe(retry,{attributes:true,attributeFilter:['hidden']});
+    observer.observe(scan,{attributes:true,attributeFilter:['aria-pressed']});
+    fallback();return;
+  }
+  const reader=$('#reader'),body=document.body,header=$('body>header'),items=$('#class-homework-items'),resources=$('#reading-resources');
+  if(!reader||!header||!body.classList.contains('lecture-app')||$('#folio-search'))return;
+  const cover=document.createElement('section');cover.className='folio-cover';cover.setAttribute('aria-label','讲义扉页');
+  cover.innerHTML='<div class="folio-caption"><p class="folio-edition"></p><div class="folio-title"><h1>习题解析</h1><span></span></div></div>'+pendulum();
+  const nav=document.createElement('nav');nav.id='folio-lesson-nav';nav.setAttribute('aria-label','本次作业题目');nav.hidden=true;
+  const homework=$('#class-homework');
+  (homework||reader).before(cover);reader.before(nav);
+  const searchBtn=button('folio-search',search+'<span>找题</span><kbd>Ctrl K</kbd>');
+  searchBtn.setAttribute('aria-label','搜索题号或关键词');searchBtn.title='搜索题号或关键词（Ctrl / ⌘ + K）';
+  searchBtn.onclick=()=>{
+    const toggle=$('#directory-toggle'),menu=$('#menu');
+    const target=toggle&&toggle.getClientRects().length?toggle:menu;
+    if(target&&target.getAttribute('aria-expanded')!=='true')target.click();
+    const field=$('#search');if(field){field.focus({preventScroll:true});field.select();}
+  };
+  const focus=button('folio-focus',spread+'<span>专注</span>');
+  function setFocus(on){
+    body.classList.toggle('folio-focused',on);
+    focus.setAttribute('aria-pressed',String(on));
+    $('span',focus).textContent=on?'展开助教':'专注';
+    focus.title=on?'恢复助教分栏':'收起助教，专注阅读';
+  }
+  setFocus(false);focus.onclick=()=>setFocus(!body.classList.contains('folio-focused'));
+  header.append(searchBtn,focus);
+  document.addEventListener('click',e=>{if(e.target.closest('.mt-pick,.mt-show-tutor'))setFocus(false);},true);
+  const brand=$('#brand');
+  if(brand){brand.insertAdjacentHTML('afterbegin',book);brand.title='回到全书目录';}
+  const cfg=$('a[href="/setup"]',header);
+  if(cfg){cfg.setAttribute('aria-label',cfg.textContent);cfg.title=cfg.textContent;cfg.classList.add('folio-setup');cfg.insertAdjacentHTML('afterbegin',icon('<path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/>'));}
+  const number=()=>$('#reader article[id^="card-"]')?.id.slice(5)||'';
+  let prompts;
+  function tutor(){
+    const tip=$('#mt-panel .mt-empty-tip'),field=$('#mt-question');
+    if(!tip||!field||prompts)return;
+    prompts=document.createElement('section');prompts.className='folio-prompts';
+    prompts.setAttribute('aria-label','把提问草稿填入输入框');
+    prompts.innerHTML='<h3>想从哪一步开始？</h3><p>点一下填入草稿，修改后再发送。</p>';
+    const tips=[
+      ['先画图，再列方程','请先画出示意图，说明各个量的方向，再解释第一条方程是怎么列出来的。'],
+      ['给我一点提示，先别说答案','请先给我一个提示，让我自己继续算。不要直接告诉我最后的答案。'],
+      ['帮我检查推导','请沿用我的方法，找出推导里第一处不成立的地方，并说明原因。我的推导是：']
+    ];
+    for(const [title,text] of tips){
+      const row=button('',title+icon('<path d="M4 12h15m-6-6 6 6-6 6"/>'));
+      row.onclick=()=>{
+        const id=number();
+        if(field.value||field.disabled||field.readOnly){field.focus();return;}
+        field.value=(/^\d+-\d+$/.test(id)?'关于习题 '+id+'，':'')+text;
+        field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();
+      };prompts.append(row);
+    }
+    tip.before(prompts);
+    const update=()=>{prompts.hidden=!!field.value||field.disabled||field.readOnly||tip.hidden;};
+    field.addEventListener('input',update);
+    new MutationObserver(update).observe(field,{attributes:true,attributeFilter:['disabled','readonly']});
+    new MutationObserver(update).observe(tip,{attributes:true,attributeFilter:['hidden']});
+    update();
+  }
+  function lesson(){
+    const current=number();
+    const links=items?$$('a',items).map(a=>({id:a.dataset.card||(a.hash||'').slice(1),title:a.textContent.trim()})).filter(i=>/^\d+-\d+$/.test(i.id)):[];
+    nav.hidden=!links.some(i=>i.id===current);
+    if(nav.hidden)return;
+    const back=button('','今日作业');back.dataset.card='home';nav.replaceChildren(back);
+    for(const item of links){
+      const b=button('',item.id);b.title=item.title;b.setAttribute('aria-label',item.title);
+      b.dataset.card=item.id;if(item.id===current)b.setAttribute('aria-current','page');
+      nav.append(b);
+    }
+  }
+  function folder(){
+    if(!items)return;
+    for(const a of $$('a',items)){
+      if($('.folio-num',a))continue;
+      const id=a.dataset.card||(a.hash||'').slice(1),title=a.textContent.trim();
+      if(!/^\d+-\d+$/.test(id)||!title.startsWith(id))continue;
+      const n=document.createElement('span'),t=document.createElement('span');n.className='folio-num';n.textContent=id;t.className='folio-label';t.textContent=title.slice(id.length).trim();
+      a.replaceChildren(n,' ',t);
+    }
+    lesson();
+  }
+  function page(){
+    const home=reader.classList.contains('resource-home');
+    cover.hidden=!home;
+    if(home){
+      const title=$('h1',reader),edition=$('.eyebrow',reader);
+      $('.folio-edition',cover).textContent=edition?.textContent||'舒幼生《力学（物理类）》第二版';
+      $('.folio-title h1',cover).textContent=title?.textContent||'习题解析';
+      const chapters=window.mechanicsBook?.chapters||[];
+      const count=chapters.reduce((sum,ch)=>sum+Number(ch.count||0),0);
+      $('.folio-title span',cover).textContent=count?chapters.length+' 章   /   '+count+' 题':'';
+      if(resources&&resources.parentElement!==cover)cover.append(resources);
+      const resume=$('[data-resume]',reader);
+      $('.folio-resume',cover)?.remove();
+      if(resume){
+        const jump=resume.cloneNode(true);jump.className='folio-resume';$('.folio-caption',cover).append(jump);
+        resume.hidden=true;
+      }
+      for(const tile of $$('.chapter-tile',reader)){
+        const ch=chapters.find(c=>c.n==tile.dataset.card.split('-')[0]);
+        if(!ch||$('.folio-total',tile))continue;
+        const total=document.createElement('span');total.className='folio-total';total.textContent=ch.count?ch.count+' 题':'导引';tile.append(total);
+      }
+    }
+    lesson();tutor();
+  }
+  new MutationObserver(page).observe(reader,{childList:true,attributes:true,attributeFilter:['class']});
+  if(items)new MutationObserver(folder).observe(items,{childList:true});
+  if(!$('#mt-panel')){
+    const observer=new MutationObserver(()=>{if($('#mt-panel')){observer.disconnect();tutor();}});
+    observer.observe(body,{childList:true});
+  }
+  body.classList.add('folio-mounted');
+  folder();page();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();</script></body>
 </html>
