@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-label="逐层内接的三角形线框示意图"><title>逐层内接的三角形线框示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M257 35L128 258L386 258Z" stroke="#203b47" stroke-width="3.5" fill="#f1f5f3"/>
+<path d="M257 35L257 258" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M192.5 146.5L321.5 146.5L257 258Z" stroke="#087765" stroke-width="3" fill="#d6eee7"/>
+<path d="M224.75 90.75L289.25 90.75L257 146.5Z" stroke="#087765" stroke-width="2" fill="#f2faf7"/>
+<path d="M240.88 62.88L273.13 62.88L257 90.75Z" stroke="#087765" stroke-width="2" fill="#d6eee7"/>
+<path d="M248.94 48.94L265.06 48.94L257 62.88Z" stroke="#087765" stroke-width="2" fill="#f2faf7"/>
+<path d="M252.97 41.97L261.03 41.97L257 48.94Z" stroke="#087765" stroke-width="2" fill="#d6eee7"/>
+<path d="M254.98 38.48L259.02 38.48L257 41.97Z" stroke="#087765" stroke-width="2" fill="#f2faf7"/>
+<ellipse cx="257" cy="35" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="128" cy="258" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="386" cy="258" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M128 281L386 281" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M128 288L128 274" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M386 288L386 274" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M128 281L136.28 277.48L136.28 284.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M386 281L377.72 284.52L377.72 277.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M304 146L395 105L416 105" stroke="#087765" stroke-width="1.8" fill="none"/>
+<ellipse cx="304" cy="146" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#087765"/>
+<path d="M257 158.89L395 194L416 194" stroke="#be4b24" stroke-width="1.8" fill="none"/>
+<ellipse cx="257" cy="158.88" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="257" cy="158.88" rx="6" ry="6" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/><text x="257" y="23.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="110" y="269.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="403" y="270.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="257" y="288.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">a</text>
+<text x="423" y="111.83" text-anchor="start" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">第一层</text>
+<text x="423" y="200.82" text-anchor="start" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">线框质心</text></g></svg>

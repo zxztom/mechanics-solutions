@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-18　喷高 H 从上口量起，喷嘴自身高度为 h。"><title>6-18　喷高 H 从上口量起，喷嘴自身高度为 h。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M156 244L247 135L313 135L404 244Z" stroke="#203b47" stroke-width="3" fill="#d9edf9"/>
+<path d="M156 272L404 272" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M156 279L156 265" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M404 279L404 265" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M156 272L164.28 268.48L164.28 275.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M404 272L395.72 275.52L395.72 268.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M247 154L313 154" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M247 161L247 147" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M313 161L313 147" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M247 154L255.28 150.48L255.28 157.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M313 154L304.72 157.52L304.72 150.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M247 134Q252 33 280 27Q308 33 313 134" stroke="#226ba0" stroke-width="2" fill="#d9edf9"/>
+<path d="M280 120L280 50.6" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M280 45L285.55 58.07L274.45 58.07Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M280 235L280 189.6" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M280 184L285.55 197.07L274.45 197.07Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M313 135L463 135" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M280 27L463 27" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M455 27L455 135" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M448 27L462 27" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M448 135L462 135" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M455 27L458.52 35.28L451.48 35.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M455 135L451.48 126.72L458.52 126.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M455 135L455 244" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M448 135L462 135" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M448 244L462 244" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M455 135L458.52 143.28L451.48 143.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M455 244L451.48 235.72L458.52 235.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="280" y="279.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">D</text>
+<text x="280" y="161.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">d</text>
+<text x="316" y="77.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="477" y="88.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">H</text>
+<text x="477" y="196.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">h</text>
+<text x="114" y="250.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">p<tspan dy="5" font-size="73%">D</tspan><tspan dy="-5">​</tspan></text>
+<text x="201" y="105.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">p₀</text></g></svg>

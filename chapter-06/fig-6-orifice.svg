@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-19　隔片缩口附近示意；局部复杂流动只用雷诺数作估算判别。"><title>6-19　隔片缩口附近示意；局部复杂流动只用雷诺数作估算判别。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="68" width="450" height="164" rx="0" stroke="none" stroke-width="0" fill="url(#water)"/>
+<path d="M86 68L536 68" stroke="#226ba0" stroke-width="2.5" fill="none"/>
+<path d="M86 68L536 68" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M86 232L536 232" stroke="#203b47" stroke-width="4" fill="none"/>
+<rect x="278" y="68" width="18" height="45.32" rx="0" stroke="#203b47" stroke-width="2.8" fill="url(#hatch)"/>
+<path d="M88 87C256 87 235 125 310 125S430 99 535 99" stroke="#226ba0" stroke-width="2" fill="none"/>
+<rect x="278" y="186.67" width="18" height="45.32" rx="0" stroke="#203b47" stroke-width="2.8" fill="url(#hatch)"/>
+<path d="M88 213C256 213 235 175 310 175S430 201 535 201" stroke="#226ba0" stroke-width="2" fill="none"/>
+<path d="M58 68L58 232" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M51 68L65 68" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M51 232L65 232" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M58 68L61.52 76.28L54.48 76.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M58 232L54.48 223.72L61.52 223.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M98 150L218.4 150" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M224 150L210.93 155.55L210.93 144.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M280 150L491.4 150" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M497 150L483.93 155.55L483.93 144.45Z" stroke="#087765" stroke-width="1" fill="#087765"/><text x="34" y="157.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">D</text>
+<text x="224" y="139.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₁</text>
+<text x="497" y="139.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₂</text>
+<text x="286" y="40.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">隔片</text>
+<text x="287" y="274.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">开孔面积为管截面的 1/5</text></g></svg>

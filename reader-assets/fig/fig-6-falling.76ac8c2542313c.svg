@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-24　加速度不为零时仍须保留浮力，惯性质量用玻璃球质量。"><title>6-24　加速度不为零时仍须保留浮力，惯性质量用玻璃球质量。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="59" y="27" width="327" height="243" rx="0" stroke="none" stroke-width="0" fill="url(#water)"/>
+<path d="M59 27L386 27" stroke="#226ba0" stroke-width="2.5" fill="none"/>
+<ellipse cx="230" cy="152" rx="43" ry="43" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<path d="M230 152L230 264.4" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M230 270L224.45 256.93L235.55 256.93Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M216 146L216 99.6" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M216 94L221.55 107.07L210.45 107.07Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M247 146L247 75.6" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M247 70L252.55 83.07L241.45 83.07Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<ellipse cx="230" cy="152" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M448 71L448 210.4" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M448 216L442.45 202.93L453.55 202.93Z" stroke="#087765" stroke-width="1" fill="#087765"/><text x="266" y="275.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">mg</text>
+<text x="174" y="105.8" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">浮力</text>
+<text x="307" y="81.8" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">黏滞阻力</text>
+<text x="473" y="223.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="486" y="259.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">匀速下落</text>
+<text x="124" y="235.5" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">甘油</text></g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-12　动滑轮中心下移 x，两弹簧伸长的增量之和为 2x。"><title>7-12　动滑轮中心下移 x，两弹簧伸长的增量之和为 2x。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M462 27L138 27L138 15L462 15Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M462 27L138 27" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M240 27L240 39.6L251 41.91L229 46.54L251 51.17L229 55.8L251 60.43L229 65.06L251 69.69L229 74.31L251 78.94L229 83.57L251 88.2L229 92.83L251 97.46L229 102.09L240 104.4L240 117" stroke="#087765" stroke-width="2.8" fill="none"/>
+<path d="M240 117L240 149" stroke="#203b47" stroke-width="3" fill="none"/>
+<ellipse cx="240" cy="117" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M360 27L360 39.6L371 41.91L349 46.54L371 51.17L349 55.8L371 60.43L349 65.06L371 69.69L349 74.31L371 78.94L349 83.57L371 88.2L349 92.83L371 97.46L349 102.09L360 104.4L360 117" stroke="#087765" stroke-width="2.8" fill="none"/>
+<path d="M360 117L360 149" stroke="#203b47" stroke-width="3" fill="none"/>
+<ellipse cx="360" cy="117" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="300" cy="149" rx="60" ry="60" stroke="#203b47" stroke-width="3.5" fill="#d6eee7"/>
+<ellipse cx="300" cy="149" rx="53" ry="53" stroke="#087765" stroke-width="1.4" fill="none"/>
+<ellipse cx="300" cy="149" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="300" cy="149" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M361 149A61 61 0 0 1 239 149" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M300 149L300 225" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="258" y="225" width="84" height="50" rx="4" stroke="#203b47" stroke-width="2.8" fill="#d6eee7"/>
+<path d="M264 230L336 230" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M403 141L403 234.4" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M403 240L397.45 226.93L408.55 226.93Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M372 149L450 149" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/><text x="200" y="76.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k₁</text>
+<text x="400" y="76.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k₂</text>
+<text x="300" y="258.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m</text>
+<text x="427" y="244.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x</text></g></svg>

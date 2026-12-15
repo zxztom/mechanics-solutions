@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-14　滑轮平动与绳的差动共同决定悬物速度，不能直接相加质量。"><title>7-14　滑轮平动与绳的差动共同决定悬物速度，不能直接相加质量。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M419 24L181 24L181 12L419 12Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M419 24L181 24" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M300 24L300 34.36L310 36.58L290 41.02L310 45.46L290 49.9L310 54.34L290 58.78L310 63.22L290 67.66L310 72.1L290 76.54L310 80.98L290 85.42L300 87.64L300 98" stroke="#087765" stroke-width="2.8" fill="none"/>
+<ellipse cx="300" cy="149" rx="51" ry="51" stroke="#203b47" stroke-width="3.5" fill="#d6eee7"/>
+<ellipse cx="300" cy="149" rx="44" ry="44" stroke="#087765" stroke-width="1.4" fill="none"/>
+<ellipse cx="300" cy="149" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="300" cy="149" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M300 98L300 149" stroke="#203b47" stroke-width="3" fill="none"/>
+<ellipse cx="300" cy="149" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="300" cy="149" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M249 149L249 233" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="217" y="233" width="64" height="45" rx="4" stroke="#203b47" stroke-width="2.8" fill="#fbe1c6"/>
+<path d="M223 238L275 238" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M351 149L351 209" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="319" y="209" width="64" height="45" rx="4" stroke="#203b47" stroke-width="2.8" fill="#fbe1c6"/>
+<path d="M325 214L377 214" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M159 150L159 243.4" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M159 249L153.45 235.93L164.55 235.93Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M441 129L441 222.4" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M441 228L435.45 214.93L446.55 214.93Z" stroke="#087765" stroke-width="1" fill="#087765"/><text x="343" y="69.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k</text>
+<text x="274" y="168.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">M</text>
+<text x="249" y="264.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m₁</text>
+<text x="351" y="240.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m₂</text>
+<text x="131" y="252.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x₁</text>
+<text x="469" y="231.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x₂</text>
+<text x="463" y="77.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">轮心可升降</text></g></svg>

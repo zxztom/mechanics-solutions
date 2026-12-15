@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="自转实心球沿斜面上升示意图"><title>自转实心球沿斜面上升示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M49 260L540.67 90.7L544.58 102.05L52.91 271.35Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M49 260L540.66 90.70" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M49 260L540.66 260" stroke="#a9bfc2" stroke-width="2" fill="none"/>
+<path d="M108.56 239.48A63 63 0 0 1 112 260" stroke="#5a717c" stroke-width="2" fill="none"/>
+<ellipse cx="229.10" cy="116.54" rx="77" ry="77" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<path d="M229.10 116.54L254.17 189.35" stroke="#5a717c" stroke-width="2" fill="none"/>
+<ellipse cx="229.10" cy="116.54" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M141.66 79.42A95 95 0 0 1 315.88 77.88" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M317.8 82.5L307.7 73.09L317.55 68.7Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/>
+<path d="M251.57 181.78L146.24 218.05" stroke="#226ba0" stroke-width="3.6" fill="none"/>
+<path d="M140.95 219.88L151.5 210.38L155.11 220.87Z" stroke="#226ba0" stroke-width="1" fill="#226ba0"/>
+<path d="M254.17 189.35L367.07 150.47" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M372.37 148.66L361.81 158.16L358.2 147.67Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<ellipse cx="254.17" cy="189.35" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/><text x="144" y="251.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">θ</text>
+<text x="237.11" y="94.35" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₀ = 0</text>
+<text x="335.11" y="67.35" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ω₀</text>
+<text x="118.95" y="202.68" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">滑动</text>
+<text x="389.37" y="144.46" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">f</text>
+<text x="429" y="225.5" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">摩擦力沿斜面向上</text></g></svg>

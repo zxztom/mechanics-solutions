@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-6　子午线示意：露出体积比例为 (h/H)³，而不是 h/H。"><title>6-6　子午线示意：露出体积比例为 (h/H)³，而不是 h/H。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="43" y="117" width="513" height="152" rx="0" stroke="none" stroke-width="0" fill="url(#water)"/>
+<path d="M43 117L556 117" stroke="#226ba0" stroke-width="2.5" fill="none"/>
+<path d="M287 30L126 236L448 236Z" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M287 30L219 117L355 117Z" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<path d="M219 117L355 117" stroke="#226ba0" stroke-width="2.5" fill="none"/>
+<path d="M287 30L484 30" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M287 30L287 236" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M420 30L420 117" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M413 30L427 30" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M413 117L427 117" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M420 30L423.52 38.28L416.48 38.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M420 117L416.48 108.72L423.52 108.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M495 30L495 236" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M488 30L502 30" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M488 236L502 236" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M495 30L498.52 38.28L491.48 38.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M495 236L491.48 227.72L498.52 227.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="442" y="80.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">h</text>
+<text x="517" y="140.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">H</text>
+<text x="250" y="194.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ρ₁</text>
+<text x="108" y="173.8" text-anchor="middle" fill="#226ba0" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ρ₂</text>
+<text x="123" y="93.5" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">海平面</text></g></svg>

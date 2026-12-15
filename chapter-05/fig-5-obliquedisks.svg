@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="两个圆盘的斜碰示意图"><title>两个圆盘的斜碰示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="193" cy="169" rx="88" ry="88" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="369" cy="169" rx="88" ry="88" stroke="#203b47" stroke-width="3" fill="#fbe1c6"/>
+<path d="M64 169L491 169" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M193 260L193 30" stroke="#5a717c" stroke-width="2" fill="none"/>
+<path d="M193 26L197.3 36.13L188.7 36.13Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M469 169L531 169" stroke="#5a717c" stroke-width="2" fill="none"/>
+<path d="M535 169L524.87 173.3L524.87 164.7Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M193 169L303.59 58.40" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M307.55 54.45L302.23 67.61L294.39 59.77Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M229.06 132.93A51 51 0 0 1 244 169" stroke="#5254a1" stroke-width="2" fill="none"/>
+<ellipse cx="193" cy="169" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="369" cy="169" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="281" cy="169" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/><text x="168" y="35.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">y</text>
+<text x="533" y="200.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x</text>
+<text x="307.55" y="44.25" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="263" y="148.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">45°</text>
+<text x="168" y="200.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="369" y="203.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="375" y="137.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">静止</text>
+<text x="307" y="284.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">碰撞前一瞬</text></g></svg>

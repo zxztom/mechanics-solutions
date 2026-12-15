@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="斜面上的滑板、小滑块和三次碰撞示意图"><title>斜面上的滑板、小滑块和三次碰撞示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M53 264L538.46 77.65L542.76 88.85L57.3 275.2Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M53 264L538.46 77.64" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M53 264L538.46 264" stroke="#a9bfc2" stroke-width="2" fill="none"/>
+<path d="M111.81 241.42A63 63 0 0 1 116 264" stroke="#5a717c" stroke-width="2" fill="none"/>
+<path d="M155.69 224.58L478.71 100.58L471.19 80.98L148.17 204.97Z" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M148.17 204.97L163.11 199.24L138.74 135.76L123.8 141.49Z" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M270.47 158.03L348.89 127.93L328.46 74.71L250.04 104.81Z" stroke="#203b47" stroke-width="3" fill="#fbe1c6"/>
+<path d="M170.82 258.40L491.97 135.12" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M173.32 264.94L168.31 251.87" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M494.48 141.66L489.46 128.59" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M170.82 258.41L177.29 252.15L179.82 258.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M491.97 135.13L485.5 141.38L482.98 134.81Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M261.61 73.59L160.41 112.43" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M155.19 114.44L165.41 104.58L169.38 114.94Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M252.78 187.30L352.11 149.17" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M357.35 147.17L347.13 157.04L343.16 146.68Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="144" y="255.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">φ</text>
+<text x="299.28" y="123.7" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="422.49" y="118.18" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="337.4" y="222.92" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="138.19" y="99.24" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">相对下滑</text>
+<text x="378.35" y="168.97" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">f</text></g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="沿圆形轨道纯滚的硬币示意图"><title>沿圆形轨道纯滚的硬币示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M300 25L300 275" stroke="#cedbda" stroke-width="1.7" fill="none"/>
+<path d="M41 232L258 232L258 244L41 244Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M41 232L258 232" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M102.13 23.76L165.86 232.23" stroke="#203b47" stroke-width="13" fill="none"/>
+<path d="M102.13 23.76L165.86 232.23" stroke="#d6eee7" stroke-width="8" fill="none"/>
+<path d="M165.86 232.23L165.86 22" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M145.11 164.33A71 71 0 0 1 165.86 161.23" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M134 128L233.45 97.59" stroke="#087765" stroke-width="2.5" fill="none"/>
+<ellipse cx="134" cy="128" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="165.86" cy="232.23" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="447" cy="131" rx="98" ry="98" stroke="#a9bfc2" stroke-width="2.6" fill="none" stroke-dasharray="6 5"/>
+<ellipse cx="447" cy="131" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M447 131L545 131" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M447 138L447 124" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M545 138L545 124" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M447 131L455.28 127.48L455.28 134.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M545 131L536.72 134.52L536.72 127.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M545 131L545 33.6" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M545 28L550.55 41.07L539.45 41.07Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<ellipse cx="545" cy="131" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/><text x="153" y="139.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">φ</text>
+<text x="110" y="137.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="91" y="198.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">向内倾</text>
+<text x="148" y="278.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">正视</text>
+<text x="427" y="142.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="490" y="119.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R</text>
+<text x="567" y="39.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="568" y="141.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="449" y="278.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">俯视 · 圆心轨迹</text></g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-17　杆的下端接在圆盘中心，盘心距悬点 l；盘自身惯量不可遗漏。"><title>7-17　杆的下端接在圆盘中心，盘心距悬点 l；盘自身惯量不可遗漏。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M328 28L131 28L131 16L328 16Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M328 28L131 28" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M231 28L231 270" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="343.27" cy="214.86" rx="53" ry="53" stroke="#203b47" stroke-width="3.5" fill="#d6eee7"/>
+<path d="M231 28L343.27 214.86" stroke="#203b47" stroke-width="12" fill="none"/>
+<path d="M231 28L343.27 214.86" stroke="#d6eee7" stroke-width="7" fill="none"/>
+<ellipse cx="231" cy="28" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="231" cy="28" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M343.27 214.86L396.27 214.86" stroke="#087765" stroke-width="2" fill="none"/>
+<ellipse cx="343.27" cy="214.86" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M267.05 88.00A70 70 0 0 1 231 98" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M278.14 -0.32L390.42 186.53" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M272.14 3.27L284.14 -3.93" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M384.42 190.14L396.42 182.93" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M278.14 -0.33L285.43 4.96L279.4 8.59Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M390.42 186.54L383.14 181.25L389.17 177.62Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="200" y="57.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="370.28" y="208.66" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R</text>
+<text x="343.28" y="249.66" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m₀</text>
+<text x="258" y="164.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">m</text>
+<text x="261" y="125.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">θ</text>
+<text x="353.28" y="84.25" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text>
+<text x="464" y="242.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">杆接到盘心</text></g></svg>

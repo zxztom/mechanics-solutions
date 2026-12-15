@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-8　水流向右下偏转；简化动量模型中的管壁反力指向右上。"><title>6-8　水流向右下偏转；简化动量模型中的管壁反力指向右上。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><g stroke-linecap="butt">
+<path d="M82 72H305A81 81 0 0 1 383.24 132.04L410.67 234.42" stroke="#203b47" stroke-width="65" fill="none"/>
+<path d="M82 72H305A81 81 0 0 1 383.24 132.04L410.67 234.42" stroke="#d9edf9" stroke-width="59" fill="none"/>
+</g>
+<path d="M305 72L545 72" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M367 72L410.67 234.42" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M443 72A76 76 0 0 1 386.67 145.41" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M104 72L229.4 72" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M235 72L221.93 77.55L221.93 66.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M385 137L417.45 258.12" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M418.91 263.54L410.16 252.35L420.88 249.47Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M96 217L208.4 217" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M214 217L200.93 222.55L200.93 211.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M214 217L184.90 108.42" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M183.46 103.02L192.2 114.21L181.48 117.08Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M96 217L180.05 107.46" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M183.46 103.02L179.9 116.77L171.1 110.01Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="463" y="138.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">75°</text>
+<text x="207" y="34.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₁</text>
+<text x="452.91" y="268.34" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₂</text>
+<text x="202" y="248.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₁</text>
+<text x="151.46" y="108.82" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">−v₂</text>
+<text x="94" y="146.5" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">水对管</text>
+<text x="161" y="283.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">速度差方向</text></g></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="不等质量的哑铃绕桌棱转动示意图"><title>不等质量的哑铃绕桌棱转动示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M33 146L299 146L299 158L33 158Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M33 146L299 146" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M299 146L299 254L287 254L287 146Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M299 146L299 254" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M78 146L531 146" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M108.54 72.89L489.45 219.10" stroke="#203b47" stroke-width="12" fill="none"/>
+<path d="M108.54 72.89L489.45 219.10" stroke="#d6eee7" stroke-width="7" fill="none"/>
+<ellipse cx="108.54" cy="72.89" rx="17" ry="17" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="489.45" cy="219.10" rx="20" ry="20" stroke="#be4b24" stroke-width="2.6" fill="url(#amber)"/>
+<ellipse cx="299" cy="146" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="299" cy="146" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M389 146A90 90 0 0 1 383.02 178.25" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M258.82 79.14A78 78 0 0 1 355.41 92.13" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M358.75 95.86L346.08 90.4L353.88 82.95Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/><text x="282" y="185.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="108.55" y="47.69" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A  (m)</text>
+<text x="482.45" y="266.91" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B  (αm)</text>
+<text x="422" y="175.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">φ₀</text>
+<text x="308" y="49.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ω</text></g></svg>

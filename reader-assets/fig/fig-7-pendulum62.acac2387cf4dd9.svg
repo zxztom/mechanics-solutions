@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-62　幅角 θ₀ 有限时周期大于小角周期，θ₀→π 时严格周期发散。"><title>7-62　幅角 θ₀ 有限时周期大于小角周期，θ₀→π 时严格周期发散。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M398 31L190 31L190 19L398 19Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M398 31L190 31" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M462.27 153.25A208 208 0 0 1 125.72 153.25" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M294 31L294 261" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M294 31L462.27 153.25" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="462.27" cy="153.25" rx="13" ry="13" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+<path d="M294 31L125.72 153.25" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="125.72" cy="153.25" rx="13" ry="13" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+<path d="M294 31L385.18 217.94" stroke="#203b47" stroke-width="3" fill="none"/>
+<ellipse cx="385.18" cy="217.94" rx="17" ry="17" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="294" cy="31" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="294" cy="31" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M294 107A76 76 0 0 1 232.51 75.67" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M339.59 124.47A104 104 0 0 1 294 135" stroke="#087765" stroke-width="2" fill="none"/><text x="243" y="129.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">θ₀</text>
+<text x="325" y="172.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">θ</text>
+<text x="388" y="161.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text>
+<text x="121" y="117.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">极限</text>
+<text x="461" y="117.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">极限</text>
+<text x="294" y="284.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">最低点</text></g></svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="丁字尺上移动的转轴示意图"><title>丁字尺上移动的转轴示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M167 48L383 48" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M167 48L383 48" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<path d="M275 48L275 264" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M275 48L275 264" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<path d="M167 20L383 20" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M167 27L167 13" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M383 27L383 13" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M167 20L175.28 16.48L175.28 23.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M383 20L374.72 23.52L374.72 16.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M126 48L126 264" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M119 48L133 48" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M119 264L133 264" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M126 48L129.52 56.28L122.48 56.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M126 264L122.48 255.72L129.52 255.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M230 48L230 102" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M223 48L237 48" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M223 102L237 102" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M230 48L233.52 56.28L226.48 56.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M230 102L226.48 93.72L233.52 93.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M275 102L348 114L369 114" stroke="#087765" stroke-width="1.8" fill="none"/>
+<ellipse cx="275" cy="102" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#087765"/>
+<path d="M275 264L348 236L369 236" stroke="#be4b24" stroke-width="1.8" fill="none"/>
+<ellipse cx="275" cy="264" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="275" cy="102" rx="7" ry="7" stroke="#fefefa" stroke-width="1.5" fill="#087765"/>
+<ellipse cx="275" cy="264" rx="7" ry="7" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/><text x="275" y="27.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text>
+<text x="104" y="163.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text>
+<text x="196" y="82.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ/4</text>
+<text x="376" y="120.83" text-anchor="start" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">质心 C</text>
+<text x="377" y="152.5" text-anchor="start" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">惯量最小</text>
+<text x="376" y="242.82" text-anchor="start" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">惯量最大</text></g></svg>

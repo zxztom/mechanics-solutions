@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-7　重心在全杆中点；浮心在浸没段中点。二者不可混同。"><title>6-7　重心在全杆中点；浮心在浸没段中点。二者不可混同。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="129" width="522" height="142" rx="0" stroke="none" stroke-width="0" fill="url(#water)"/>
+<path d="M35 129L557 129" stroke="#226ba0" stroke-width="2.5" fill="none"/>
+<path d="M422 61L114 238" stroke="#203b47" stroke-width="18" fill="none"/>
+<path d="M422 61L114 238" stroke="#d6eee7" stroke-width="13" fill="none"/>
+<path d="M303.67 129L114 238" stroke="#087765" stroke-width="7" fill="none"/>
+<path d="M422 61L422 14.6" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M422 9L427.55 22.07L416.45 22.07Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M268 149.5L268 243.9" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M268 249.5L262.45 236.43L273.55 236.43Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M208.83 183.5L208.83 67.1" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M208.84 61.5L214.38 74.57L203.29 74.57Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<ellipse cx="268" cy="149.5" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="208.83" cy="183.5" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="422" cy="61" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M422 61L502 61" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M503 61L503 129" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M496 61L510 61" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M496 129L510 129" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M503 61L506.52 69.28L499.48 69.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M503 129L499.48 120.72L506.52 120.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M362.56 95A68 68 0 0 1 371.67 129" stroke="#5254a1" stroke-width="2" fill="none"/><text x="445" y="26.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">T</text>
+<text x="303" y="257.3" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">mg</text>
+<text x="201.84" y="51.3" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">浮力</text>
+<text x="294" y="164.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">G</text>
+<text x="200.84" y="216.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="525" y="102.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">d</text>
+<text x="398" y="113.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">θ</text>
+<text x="424" y="199.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">G   全杆重心</text>
+<text x="424" y="233.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">B   浸没段中点</text></g></svg>

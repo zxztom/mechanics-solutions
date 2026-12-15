@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="圆木从地面滚上台阶示意图"><title>圆木从地面滚上台阶示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M41 251L559 251L559 263L41 263Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M41 251L559 251" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="320.16" y="190.37" width="238.83" height="60.62" rx="0" stroke="#203b47" stroke-width="2.8" fill="#f1f5f3"/>
+<ellipse cx="225" cy="146" rx="105" ry="105" stroke="#203b47" stroke-width="3.5" fill="#d6eee7"/>
+<ellipse cx="225" cy="146" rx="98" ry="98" stroke="#087765" stroke-width="1.4" fill="none"/>
+<ellipse cx="225" cy="146" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="225" cy="146" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M225 146L320.16 190.37" stroke="#203b47" stroke-width="2.6" fill="none"/>
+<ellipse cx="320.16" cy="190.37" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M495 190.37L495 251" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M488 190.37L502 190.37" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M488 251L502 251" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M495 190.37L498.52 198.66L491.48 198.66Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M495 251L491.48 242.72L498.52 242.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M225 146L375.4 146" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M381 146L367.93 151.55L367.93 140.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M116.29 90.61A122 122 0 0 1 247.55 26.10" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M252.44 27.13L238.96 30.08L240.96 19.48Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/>
+<path d="M320.16 190.37L320.16 40" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/><text x="337.16" y="180.17" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="263" y="192.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R</text>
+<text x="206" y="176.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="517" y="227.84" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">h</text>
+<text x="381" y="135.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₀</text>
+<text x="109" y="65.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ω₀</text></g></svg>

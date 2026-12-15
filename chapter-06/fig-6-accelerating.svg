@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-3　随容器看，液面向右降低；不溢出时体积保持不变。"><title>6-3　随容器看，液面向右降低；不溢出时体积保持不变。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M185 36.48L360 137.52L360 262L185 262Z" stroke="none" stroke-width="0" fill="#d9edf9"/>
+<path d="M185 17L185 262L360 262L360 17" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M185 87L360 87" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M185 36.48L360 137.51" stroke="#226ba0" stroke-width="3" fill="none"/>
+<path d="M131 87L131 262" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M124 87L138 87" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M124 262L138 262" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M131 87L134.52 95.28L127.48 95.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M131 262L127.48 253.72L134.52 253.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M185 284L360 284" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M185 291L185 277" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M360 291L360 277" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M185 284L193.28 280.48L193.28 287.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M360 284L351.72 287.52L351.72 280.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M375 51L506.4 51" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M512 51L498.93 56.55L498.93 45.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M437 130L437 229.4" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M437 235L431.45 221.93L442.55 221.93Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M437 130L379.17 230.15" stroke="#5254a1" stroke-width="3.6" fill="none"/>
+<path d="M376.38 235L378.11 220.91L387.72 226.45Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/>
+<path d="M233 36.48A48 48 0 0 1 226.56 60.48" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M185 36.48L293 36.48" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M185 262L118 208L97 208" stroke="#be4b24" stroke-width="1.8" fill="none"/>
+<ellipse cx="185" cy="262" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/><text x="109" y="181.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="272.5" y="290.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="457" y="38.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">a</text>
+<text x="460" y="234.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">g</text>
+<text x="400.38" y="267.8" text-anchor="middle" fill="#5254a1" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">g<tspan dy="5" font-size="73%">效</tspan><tspan dy="-5">​</tspan></text>
+<text x="263" y="64.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">30°</text>
+<text x="90" y="214.18" text-anchor="end" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">压强最大</text>
+<text x="323" y="85.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">p₀</text></g></svg>

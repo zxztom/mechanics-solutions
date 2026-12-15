@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="细杆和圆盘组成的钟摆示意图"><title>细杆和圆盘组成的钟摆示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M334 29L167 29L167 17L334 17Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M334 29L167 29" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M250 29L250 145" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M250 29L250 145" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<ellipse cx="250" cy="208" rx="63" ry="63" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M250 29L250 208" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="250" cy="29" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="250" cy="29" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<ellipse cx="250" cy="208" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M250 208L313 208" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M331 29L331 145" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M324 29L338 29" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M324 145L338 145" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M331 29L334.52 37.28L327.48 37.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M331 145L327.48 136.72L334.52 136.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M250 145L335 145" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M419 29L419 208" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M412 29L426 29" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M412 208L426 208" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M419 29L422.52 37.28L415.48 37.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M419 208L415.48 199.72L422.52 199.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M342 29L423 29" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M320 208L423 208" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/><text x="220" y="51.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="250" y="240.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >M</text>
+<text x="225" y="98.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">m</text>
+<text x="226" y="215.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="283" y="198.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R</text>
+<text x="353" y="94.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text>
+<text x="461" y="125.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ + R</text></g></svg>

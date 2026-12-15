@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="杆端释放的小球与另一端相遇示意图"><title>杆端释放的小球与另一端相遇示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M108 196L462 196" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M108 196L462 196" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<ellipse cx="108" cy="196" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="462" cy="196" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="285" cy="196" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M462 196L452.62 189.7L445.7 193.49L447.48 177.81L433.64 185.39L435.42 169.71L421.58 177.29L423.36 161.61L409.52 169.19L411.3 153.51L404.38 157.3L395 151" stroke="#5a717c" stroke-width="2.8" fill="none"/>
+<ellipse cx="379" cy="140" rx="14" ry="14" stroke="#be4b24" stroke-width="2.6" fill="url(#amber)"/>
+<path d="M366 131L237.99 44.66" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M233.35 41.53L247.29 44.24L241.09 53.44Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M341 196.00A121 121 0 0 1 361.68 128.33" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M108 254L462 254" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M108 261L108 247" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M462 261L462 247" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M108 254L116.28 250.48L116.28 257.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M462 254L453.72 257.52L453.72 250.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="108" y="227.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="462" y="227.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="285" y="227.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="248.35" y="29.33" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="307" y="163.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">φ</text>
+<text x="117" y="123.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">小球飞向 A 侧</text>
+<text x="285" y="279.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ</text></g></svg>

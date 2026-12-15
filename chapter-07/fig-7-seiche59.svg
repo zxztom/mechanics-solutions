@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-59　平均水深 h，水面右端高出均值 ξ；线性平面模型用于估算湖震。"><title>7-59　平均水深 h，水面右端高出均值 ξ；线性平面模型用于估算湖震。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M102 146L510 72L510 224L102 224Z" stroke="#226ba0" stroke-width="2.8" fill="#d9edf9"/>
+<path d="M102 39L102 224L510 224L510 39" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M45 109L556 109" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M102 72L510 146" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="306" cy="109" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M554 72L554 109" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M547 72L561 72" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M547 109L561 109" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M554 72L557.52 80.28L550.48 80.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M554 109L550.48 100.72L557.52 100.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M57 109L57 224" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M50 109L64 109" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M50 224L64 224" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M57 109L60.52 117.28L53.48 117.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M57 224L53.48 215.72L60.52 215.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M102 264L510 264" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M102 271L102 257" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M510 271L510 257" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M102 264L110.28 260.48L110.28 267.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M510 264L501.72 267.52L501.72 260.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="306" y="96.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="576" y="97.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ξ</text>
+<text x="34" y="173.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">h</text>
+<text x="306" y="271.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="196" y="55.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">对侧极限位置</text>
+<text x="302" y="187.5" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">水面绕中点倾斜</text></g></svg>

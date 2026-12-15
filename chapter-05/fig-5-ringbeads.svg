@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="水平拉动内有两球的圆环示意图"><title>水平拉动内有两球的圆环示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="263" cy="147" rx="112" ry="112" stroke="#203b47" stroke-width="5" fill="#f1f5f3"/>
+<ellipse cx="263" cy="147" rx="101" ry="101" stroke="#a9bfc2" stroke-width="2" fill="none"/>
+<path d="M263 36L263 259" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M151 147L416 147" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M239.15 43.71A106 106 0 0 0 160.95 118.31" stroke="#087765" stroke-width="3.4" fill="none"/>
+<path d="M159.72 123.16L157.96 109.47L168.35 112.39Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M239.15 250.28A106 106 0 0 1 160.95 175.68" stroke="#087765" stroke-width="3.4" fill="none"/>
+<path d="M159.72 170.84L168.35 181.61L157.96 184.53Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<ellipse cx="263" cy="147" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="263" cy="41" rx="13" ry="13" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="263" cy="253" rx="13" ry="13" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<path d="M157 147L133 147L112 147" stroke="#be4b24" stroke-width="1.8" fill="none"/>
+<ellipse cx="157" cy="147" rx="3.8" ry="3.8" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="157" cy="147" rx="7" ry="7" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M375 147L499.4 147" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M505 147L491.93 152.55L491.93 141.45Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="281" y="175.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="292" y="48.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">m</text>
+<text x="292" y="260.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">m</text>
+<text x="105" y="153.82" text-anchor="end" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="21" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">相碰</text>
+<text x="511" y="131.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">F</text>
+<text x="395" y="92.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">M</text></g></svg>

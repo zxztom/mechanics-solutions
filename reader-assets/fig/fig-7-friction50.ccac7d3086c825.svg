@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-50　每半段的摩擦方向改变，振动中心分别在 +δ 和 −δ。位置图不按比例。"><title>7-50　每半段的摩擦方向改变，振动中心分别在 +δ 和 −δ。位置图不按比例。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M50 127L557 127L557 139L50 139Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M50 127L557 127" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M64 43L64 127L52 127L52 43Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M64 43L64 127" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M64 96L114.68 96L118.75 86L126.9 106L135.04 86L143.19 106L151.33 86L159.48 106L167.62 86L175.77 106L183.91 86L192.06 106L200.2 86L208.35 106L216.49 86L224.64 106L232.78 86L240.93 106L249.07 86L257.22 106L265.36 86L273.51 106L281.65 86L289.8 106L297.94 86L306.09 106L314.23 86L322.38 106L330.52 86L338.67 106L346.81 86L354.96 106L363.1 86L371.25 106L375.32 96L426 96" stroke="#203b47" stroke-width="2.8" fill="none"/>
+<rect x="426" y="65" width="85" height="62" rx="4" stroke="#203b47" stroke-width="2.8" fill="#d6eee7"/>
+<path d="M432 70L505 70" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M298 48L298 226" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M298 31L468 31" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M298 38L298 24" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M468 38L468 24" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M298 31L306.28 27.48L306.28 34.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M468 31L459.72 34.52L459.72 27.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M468 158L205.6 158" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M200 158L213.07 152.45L213.07 163.55Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M200 210L318.4 210" stroke="#5254a1" stroke-width="3.6" fill="none"/>
+<path d="M324 210L310.93 215.55L310.93 204.45Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/>
+<path d="M200 158L200 222" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M468 127L468 158" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/><text x="468.5" y="104.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m</text>
+<text x="383" y="37.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="348" y="184.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">向左</text>
+<text x="148" y="165.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">第一次停</text>
+<text x="411" y="215.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">第二次停</text>
+<text x="299" y="263.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">原长位置</text></g></svg>

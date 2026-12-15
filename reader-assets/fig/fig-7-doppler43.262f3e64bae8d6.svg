@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-43　向左直达声的源在远离 B；向右发出的波先到墙再反射回来。"><title>7-43　向左直达声的源在远离 B；向右发出的波先到墙再反射回来。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M535 253L535 27L547 27L547 253Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M535 253L535 27" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M58 219L535 219L535 231L58 231Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M58 219L535 219" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="265" y="167" width="110" height="34" rx="4" stroke="#203b47" stroke-width="2.8" fill="#d6eee7"/>
+<path d="M271 172L369 172" stroke="#fefefa" stroke-width="2" fill="none"/>
+<ellipse cx="281" cy="210" rx="9" ry="9" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="359" cy="210" rx="9" ry="9" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="97" cy="210" rx="9" ry="9" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="149" cy="210" rx="9" ry="9" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M97 210L116 177L149 210L97 210" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M389 190L491.4 190" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M497 190L483.93 195.55L483.93 184.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M140 132L49.6 132" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M44 132L57.07 126.45L57.07 137.55Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M296 143L163 143" stroke="#226ba0" stroke-width="3" fill="none"/>
+<path d="M158 143L169.97 137.92L169.97 148.08Z" stroke="#226ba0" stroke-width="1" fill="#226ba0"/>
+<path d="M328 145L529.33 66.81" stroke="#be4b24" stroke-width="3" fill="none"/>
+<path d="M534 65L524.68 74.07L521.01 64.6Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M534 65L115 65" stroke="#be4b24" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<path d="M110 65L121.97 59.92L121.97 70.08Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="320" y="192.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >S</text>
+<text x="99" y="181.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="470" y="174.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">vₛ</text>
+<text x="62" y="116.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v<tspan dy="5" font-size="73%">B</tspan><tspan dy="-5">​</tspan></text>
+<text x="229" y="125.5" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">直达声</text>
+<text x="300" y="41.5" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">墙面反射</text>
+<text x="291" y="268.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">地面参考系</text></g></svg>

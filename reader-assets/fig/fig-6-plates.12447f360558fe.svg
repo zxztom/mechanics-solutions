@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-30　横向坐标 x 与流向垂直；壁面速度为零，中心最大。"><title>6-30　横向坐标 x 与流向垂直；壁面速度为零，中心最大。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="75" y="71" width="448" height="153" rx="0" stroke="none" stroke-width="2.8" fill="#d9edf9"/>
+<path d="M75 224L523 224L523 236L75 236Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M75 224L523 224" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M523 71L75 71L75 59L523 59Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M523 71L75 71" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M75 147.5L534 147.5" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M75 264L523 264" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M75 271L75 257" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M523 271L523 257" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M75 264L83.28 260.48L83.28 267.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M523 264L514.72 267.52L514.72 260.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M550 71L550 224" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M543 71L557 71" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M543 224L557 224" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M550 71L553.52 79.28L546.48 79.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M550 224L546.48 215.72L553.52 215.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M190 71L196.26 71.96L202.44 72.91L208.55 73.87L214.57 74.83L220.52 75.78L226.38 76.74L232.17 77.69L237.88 78.65L243.51 79.61L249.06 80.56L254.54 81.52L259.93 82.48L265.25 83.43L270.48 84.39L275.64 85.34L280.72 86.3L285.72 87.26L290.64 88.21L295.49 89.17L300.25 90.13L304.94 91.08L309.54 92.04L314.07 92.99L318.52 93.95L322.89 94.91L327.18 95.86L331.4 96.82L335.53 97.78L339.59 98.73L343.56 99.69L347.46 100.64L351.28 101.6L355.02 102.56L358.68 103.51L362.27 104.47L365.77 105.42L369.2 106.38L372.54 107.34L375.81 108.29L379 109.25L382.11 110.21L385.14 111.16L388.1 112.12L390.97 113.08L393.77 114.03L396.48 114.99L399.12 115.94L401.68 116.9L404.16 117.86L406.56 118.81L408.89 119.77L411.13 120.72L413.3 121.68L415.38 122.64L417.39 123.59L419.32 124.55L421.17 125.51L422.94 126.46L424.64 127.42L426.25 128.38L427.79 129.33L429.24 130.29L430.62 131.24L431.92 132.2L433.14 133.16L434.28 134.11L435.35 135.07L436.33 136.03L437.24 136.98L438.06 137.94L438.81 138.89L439.48 139.85L440.07 140.81L440.58 141.76L441.02 142.72L441.37 143.67L441.65 144.63L441.84 145.59L441.96 146.54L442 147.5L441.96 148.46L441.84 149.41L441.65 150.37L441.37 151.33L441.02 152.28L440.58 153.24L440.07 154.19L439.48 155.15L438.81 156.11L438.06 157.06L437.24 158.02L436.33 158.97L435.35 159.93L434.28 160.89L433.14 161.84L431.92 162.8L430.62 163.76L429.24 164.71L427.79 165.67L426.25 166.63L424.64 167.58L422.94 168.54L421.17 169.49L419.32 170.45L417.39 171.41L415.38 172.36L413.3 173.32L411.13 174.28L408.89 175.23L406.56 176.19L404.16 177.14L401.68 178.1L399.12 179.06L396.48 180.01L393.77 180.97L390.97 181.93L388.1 182.88L385.14 183.84L382.11 184.79L379 185.75L375.81 186.71L372.54 187.66L369.2 188.62L365.77 189.57L362.27 190.53L358.68 191.49L355.02 192.44L351.28 193.4L347.46 194.36L343.56 195.31L339.59 196.27L335.53 197.22L331.4 198.18L327.18 199.14L322.89 200.09L318.52 201.05L314.07 202.01L309.54 202.96L304.94 203.92L300.25 204.88L295.49 205.83L290.64 206.79L285.72 207.74L280.72 208.7L275.64 209.66L270.48 210.61L265.25 211.57L259.93 212.53L254.54 213.48L249.06 214.44L243.51 215.39L237.88 216.35L232.17 217.31L226.38 218.26L220.52 219.22L214.57 220.18L208.55 221.13L202.44 222.09L196.26 223.04L190 224" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M190 86.3L275.71 86.3" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M280.72 86.3L268.75 91.38L268.75 81.22Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 101.6L346.28 101.6" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M351.28 101.6L339.31 106.68L339.31 96.52Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 116.9L396.67 116.9" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M401.68 116.9L389.71 121.98L389.71 111.82Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 132.2L426.91 132.2" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M431.92 132.2L419.95 137.28L419.95 127.12Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 147.5L437 147.5" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M442 147.5L430.03 152.58L430.03 142.42Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 162.8L426.91 162.8" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M431.92 162.8L419.95 167.88L419.95 157.72Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 178.1L396.67 178.1" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M401.68 178.1L389.71 183.18L389.71 173.02Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 193.4L346.28 193.4" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M351.28 193.4L339.31 198.48L339.31 188.32Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M190 208.7L275.71 208.7" stroke="#087765" stroke-width="3" fill="none"/>
+<path d="M280.72 208.7L268.75 213.78L268.75 203.62Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M131 207L131 28" stroke="#5a717c" stroke-width="2" fill="none"/>
+<path d="M131 24L135.3 34.13L126.7 34.13Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="299" y="271.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="577" y="154.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">2H</text>
+<text x="109" y="32.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x</text>
+<text x="41" y="155.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">p₁</text>
+<text x="484" y="131.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">p₂</text>
+<text x="375" y="40.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v(x)</text></g></svg>

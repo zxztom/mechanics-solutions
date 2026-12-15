@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="轻皮带连接的两个圆盘示意图"><title>轻皮带连接的两个圆盘示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="169" cy="148" rx="91" ry="91" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="432" cy="148" rx="58" ry="58" stroke="#203b47" stroke-width="3" fill="#fbe1c6"/>
+<path d="M180.79 241.25A94 94 0 1 1 180.79 54.74" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M439.65 87.48A61 61 0 0 1 439.65 208.51" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M180.79 241.25L439.65 208.51" stroke="#203b47" stroke-width="4" fill="none"/>
+<path d="M180.79 54.74L439.65 87.48" stroke="#203b47" stroke-width="4" fill="none"/>
+<ellipse cx="169" cy="148" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="169" cy="148" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<ellipse cx="432" cy="148" rx="8" ry="8" stroke="#203b47" stroke-width="2.5" fill="#fefefa"/>
+<ellipse cx="432" cy="148" rx="3" ry="3" stroke="#203b47" stroke-width="0" fill="#203b47"/>
+<path d="M169 148L169 239" stroke="#087765" stroke-width="2.5" fill="none"/>
+<path d="M432 148L432 206" stroke="#087765" stroke-width="2.5" fill="none"/>
+<path d="M85.55 228.58A116 116 0 0 1 96.83 57.17" stroke="#be4b24" stroke-width="3.4" fill="none"/>
+<path d="M100.82 54.15L94.23 66.28L87.52 57.83Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/>
+<path d="M492.70 91.39A83 83 0 0 1 496.00 200.84" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M492.7 204.61L496.63 191.38L504.95 198.24Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/>
+<path d="M267 61L345.44 71.27" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M351 72L337.32 75.8L338.76 64.8Z" stroke="#087765" stroke-width="1" fill="#087765"/><text x="146" y="201.82" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="21" font-style="italic" font-weight="normal" >R₁</text>
+<text x="453" y="183.82" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="21" font-style="italic" font-weight="normal" >R₂</text>
+<text x="169" y="118.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m₁</text>
+<text x="432" y="126.83" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="21" font-style="italic" font-weight="normal" >m₂</text>
+<text x="39" y="131.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">M</text>
+<text x="534" y="155.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">β₂</text>
+<text x="300" y="273.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">无滑动，轮缘切向加速度相同</text></g></svg>

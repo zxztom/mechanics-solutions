@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="7-64　同相模式不拉伸中间弹簧；反相模式受到中间弹簧的双倍位移差。"><title>7-64　同相模式不拉伸中间弹簧；反相模式受到中间弹簧的双倍位移差。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M40 207L561 207L561 219L40 219Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M40 207L561 207" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M50 82L50 207L38 207L38 82Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M50 82L50 207" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M550 207L550 82L562 82L562 207Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M550 207L550 82" stroke="#203b47" stroke-width="3" fill="none"/>
+<rect x="160" y="134" width="74" height="73" rx="4" stroke="#203b47" stroke-width="2.8" fill="#d6eee7"/>
+<path d="M166 139L228 139" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M196 93L276.4 93" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M282 93L268.93 98.55L268.93 87.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<rect x="366" y="134" width="74" height="73" rx="4" stroke="#203b47" stroke-width="2.8" fill="#d6eee7"/>
+<path d="M372 139L434 139" stroke="#fefefa" stroke-width="2" fill="none"/>
+<path d="M402 93L482.4 93" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M488 93L474.93 98.55L474.93 87.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M50 170L65.4 170L68.23 159L73.89 181L79.54 159L85.2 181L90.86 159L96.51 181L102.17 159L107.83 181L113.49 159L119.14 181L124.8 159L130.46 181L136.11 159L141.77 181L144.6 170L160 170" stroke="#203b47" stroke-width="2.8" fill="none"/>
+<path d="M234 170L252.48 170L255.87 159L262.66 181L269.45 159L276.24 181L283.03 159L289.82 181L296.61 159L303.39 181L310.18 159L316.97 181L323.76 159L330.55 181L337.34 159L344.13 181L347.52 170L366 170" stroke="#5254a1" stroke-width="2.8" fill="none"/>
+<path d="M440 170L455.4 170L458.23 159L463.89 181L469.54 159L475.2 181L480.86 159L486.51 181L492.17 159L497.83 181L503.49 159L509.14 181L514.8 159L520.46 181L526.11 159L531.77 181L534.6 170L550 170" stroke="#203b47" stroke-width="2.8" fill="none"/><text x="197" y="179.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m</text>
+<text x="245" y="73.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x₁</text>
+<text x="403" y="179.3" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" >m</text>
+<text x="451" y="73.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x₂</text>
+<text x="105" y="144.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k</text>
+<text x="300" y="144.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k′</text>
+<text x="495" y="144.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">k</text>
+<text x="300" y="265.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">两物块的位移均以向右为正</text></g></svg>

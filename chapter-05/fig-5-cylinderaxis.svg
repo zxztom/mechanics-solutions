@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="穿过圆柱中心的斜轴示意图"><title>穿过圆柱中心的斜轴示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="198" y="48" width="204" height="204" rx="0" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<ellipse cx="300" cy="48" rx="102" ry="26" stroke="#203b47" stroke-width="3" fill="#f1f5f3"/>
+<path d="M198 252a102 26 0 0 0 204 0" stroke="#203b47" stroke-width="3" fill="#d6eee7"/>
+<path d="M198 252a102 26 0 0 1 204 0" stroke="#5a717c" stroke-width="1.8" fill="none" stroke-dasharray="6 5"/>
+<path d="M300 13L300 289" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M175 275L425 25" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M300 100A50 50 0 0 1 335.35 114.64" stroke="#5254a1" stroke-width="2" fill="none"/>
+<ellipse cx="300" cy="150" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="198" cy="252" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="402" cy="48" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M139 48L139 252" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M132 48L146 48" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M132 252L146 252" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M139 48L142.52 56.28L135.48 56.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M139 252L135.48 243.72L142.52 243.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M198 150L300 150" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M198 157L198 143" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M300 157L300 143" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M198 150L206.28 146.48L206.28 153.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M300 150L291.72 153.52L291.72 146.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/><text x="329" y="87.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">45°</text>
+<text x="279" y="157.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">O</text>
+<text x="110" y="157.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">2R</text>
+<text x="249" y="140.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R</text>
+<text x="461" y="47.8" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">斜轴</text></g></svg>

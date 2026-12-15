@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="水平桌面上同时平动和转动的细杆示意图"><title>水平桌面上同时平动和转动的细杆示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M250 43L250 253" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M250 43L250 253" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<path d="M250 93L496 93" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M205 43L205 253" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M154 43L154 253" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M147 43L161 43" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M147 253L161 253" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M154 43L157.52 51.28L150.48 51.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M154 253L150.48 244.72L157.52 244.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M250 43L183.1 43.00" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M177.5 43L190.57 37.45L190.57 48.55Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 68L219.35 68" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M213.75 68L226.82 62.45L226.82 73.55Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 118L280.65 118" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M286.25 118L273.18 123.55L273.18 112.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 148L324.15 148" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M329.75 148L316.68 153.55L316.68 142.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 175L363.29 175" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M368.9 175L355.83 180.55L355.83 169.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 201L401 201" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M406.6 201L393.53 206.55L393.53 195.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 227L438.69 227" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M444.3 227L431.23 232.55L431.23 221.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M250 253L476.4 253" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M482 253L468.93 258.55L468.93 247.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<path d="M177.5 43L482 253" stroke="#087765" stroke-width="1.7" fill="none" stroke-dasharray="5 5"/>
+<ellipse cx="250" cy="93" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#5254a1"/>
+<ellipse cx="250" cy="43" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="250" cy="253" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<ellipse cx="250" cy="148" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M189.78 177.37A67 67 0 0 1 188.20 122.11" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M190.3 117.58L190.37 131.38L180.42 127.22Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/><text x="134" y="155.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">L</text>
+<text x="305" y="84.8" text-anchor="middle" fill="#5254a1" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="24" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">瞬心</text>
+<text x="250" y="28.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="250" y="282.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="226" y="155.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="334" y="137.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v<tspan dy="5" font-size="73%">C</tspan><tspan dy="-5">​</tspan></text>
+<text x="158" y="169.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ω</text>
+<text x="456" y="58.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">上端反向时</text>
+<text x="462" y="286.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">各点速度</text></g></svg>

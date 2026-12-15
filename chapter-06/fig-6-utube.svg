@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="6-1　同截面两臂：左升 h、右降 h，最终水银面差为 2h。"><title>6-1　同截面两臂：左升 h、右降 h，最终水银面差为 2h。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><g stroke-linecap="butt">
+<path d="M184 40V167A96 96 0 0 0 376 167V40" stroke="#203b47" stroke-width="60" fill="none"/>
+<path d="M184 40V167A96 96 0 0 0 376 167V40" stroke="#d9edf9" stroke-width="54" fill="none"/>
+</g>
+<g stroke-linecap="butt">
+<path d="M184 40V167A96 96 0 0 0 376 167V40" stroke="#fefefa" stroke-width="54" fill="none"/>
+<path d="M184 120V167A96 96 0 0 0 376 167V158" stroke="#5a717c" stroke-width="54" fill="none"/>
+</g>
+<rect x="349" y="44" width="54" height="114" rx="0" stroke="#226ba0" stroke-width="1" fill="#d9edf9"/>
+<path d="M157 120L211 120" stroke="#203b47" stroke-width="2" fill="none"/>
+<path d="M98 139L293 139" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M184 158L443 158" stroke="#5254a1" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M117 120L155 120" stroke="#5a717c" stroke-width="2" fill="none"/>
+<path d="M119 120L119 139" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M112 120L126 120" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M112 139L126 139" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M293 120L293 158" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M286 120L300 120" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M286 158L300 158" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M293 120L296.52 128.28L289.48 128.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M293 158L289.48 149.72L296.52 149.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M458 44L458 158" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M451 44L465 44" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M451 158L465 158" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M458 44L461.52 52.28L454.48 52.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M458 158L454.48 149.72L461.52 149.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M95 106L95 139L118 139" stroke="#5a717c" stroke-width="1.8" fill="none"/><text x="97" y="136.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">h</text>
+<text x="262" y="146.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">2h</text>
+<text x="480" y="108.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">H</text>
+<text x="113" y="93.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">原液面</text>
+<text x="376" y="99.5" text-anchor="middle" fill="#226ba0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">水</text>
+<text x="280" y="269.5" text-anchor="middle" fill="#fefefa" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" >水银</text>
+<text x="467" y="228.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">液位差放大</text></g></svg>

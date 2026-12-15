@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="小球与自由杆上接触部位的速度示意图"><title>小球与自由杆上接触部位的速度示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M350 38L350 262" stroke="#203b47" stroke-width="15" fill="none"/>
+<path d="M350 38L350 262" stroke="#d6eee7" stroke-width="10" fill="none"/>
+<ellipse cx="350" cy="150" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M76 89L520 89" stroke="#a9bfc2" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<ellipse cx="117" cy="89" rx="21" ry="21" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<path d="M138 89L276.4 89" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M282 89L268.93 94.55L268.93 83.45Z" stroke="#087765" stroke-width="1" fill="#087765"/>
+<ellipse cx="329" cy="89" rx="21" ry="21" stroke="#087765" stroke-width="2.2" fill="none" stroke-dasharray="5 4"/>
+<ellipse cx="350" cy="89" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M427 89L427 150" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M420 89L434 89" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M420 150L434 150" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M427 89L430.52 97.28L423.48 97.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M427 150L423.48 141.72L430.52 141.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M423.95 187.68A83 83 0 0 1 370.71 230.37" stroke="#5254a1" stroke-width="3.4" fill="none"/>
+<path d="M365.84 231.48L376.79 223.08L379.48 233.53Z" stroke="#5254a1" stroke-width="1" fill="#5254a1"/><text x="324" y="157.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="227" y="76.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="372" y="76.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">P</text>
+<text x="459" y="126.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">CP</text>
+<text x="430" y="239.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ω</text>
+<text x="162" y="219.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">沿碰撞法线</text>
+<text x="162" y="253.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">比较接触点的速度</text></g></svg>

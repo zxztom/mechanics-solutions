@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="286" viewBox="0 0 600 286" role="img" aria-label="桌边用轻绳相连的两个球示意图"><title>桌边用轻绳相连的两个球示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="54" y="131" width="234" height="125" rx="0" stroke="none" stroke-width="0" fill="#f1f5f3"/>
+<path d="M54 131L288 131L288 143L54 143Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M54 131L288 131" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M288 131L288 256L276 256L276 131Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M288 131L288 256" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M288 30L288 274" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M150 56L288 56" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M150 63L150 49" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M288 63L288 49" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M150 56L158.28 52.48L158.28 59.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M288 56L279.72 59.52L279.72 52.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M288 56L426 56" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M288 63L288 49" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M426 63L426 49" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M288 56L296.28 52.48L296.28 59.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M426 56L417.72 59.52L417.72 52.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M150 114L426 114" stroke="#203b47" stroke-width="3" fill="none"/>
+<ellipse cx="150" cy="114" rx="17" ry="17" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="426" cy="114" rx="17" ry="17" stroke="#be4b24" stroke-width="2.6" fill="url(#amber)"/>
+<ellipse cx="288" cy="114" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#5254a1"/>
+<path d="M426 139L426 220.4" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M426 226L420.45 212.93L431.55 212.93Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="219" y="46.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ/2</text>
+<text x="357" y="46.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ/2</text>
+<text x="150" y="88.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="426" y="88.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="308" y="98.8" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">C</text>
+<text x="451" y="194.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">g</text>
+<text x="152" y="206.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">光滑桌面</text>
+<text x="320" y="267.5" text-anchor="start" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">桌边</text></g></svg>

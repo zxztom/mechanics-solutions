@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="筒系中屏幕向左退行；光线能否通过筒口由相似三角形给出第二条半径限制。"><title>筒系中屏幕向左退行；光线能否通过筒口由相似三角形给出第二条半径限制。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="236" y="83" width="278" height="134" rx="0" stroke="none" stroke-width="2.8" fill="#f1f5f3"/>
+<path d="M236 83L514 83L514 217L236 217" stroke="#203b47" stroke-width="6" fill="none"/>
+<path d="M101 19L101 280L89 280L89 19Z" stroke="none" stroke-width="0" fill="url(#hatch)"/>
+<path d="M101 19L101 280" stroke="#203b47" stroke-width="3" fill="none"/>
+<path d="M101 50.46L101 249.53" stroke="#087765" stroke-width="6" fill="none"/>
+<path d="M514 150L101 50.46" stroke="#be4b24" stroke-width="2.8" fill="none"/>
+<ellipse cx="236" cy="83" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M514 150L101 249.53" stroke="#be4b24" stroke-width="2.8" fill="none"/>
+<ellipse cx="236" cy="217" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M101 150L567 150" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M236 83L236 217" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M236 43L514 43" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M236 50L236 36" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M514 50L514 36" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M236 43L244.28 39.48L244.28 46.52Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M514 43L505.72 46.52L505.72 39.48Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M556 83L556 150" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M549 83L563 83" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M549 150L563 150" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M556 83L559.52 91.28L552.48 91.28Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M556 150L552.48 141.72L559.52 141.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<ellipse cx="514" cy="150" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<ellipse cx="236" cy="150" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#203b47"/>
+<path d="M196 264L112.6 264" stroke="#087765" stroke-width="3.6" fill="none"/>
+<path d="M107 264L120.07 258.45L120.07 269.55Z" stroke="#087765" stroke-width="1" fill="#087765"/><text x="375" y="50.15" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">ℓ₀</text>
+<text x="578" y="123.65" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">R₀</text>
+<text x="540" y="176.8" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">P</text>
+<text x="514" y="249.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="236" y="249.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="61" y="156.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">屏幕</text>
+<text x="151" y="250.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v</text>
+<text x="390" y="270.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">筒系中观察</text></g></svg>

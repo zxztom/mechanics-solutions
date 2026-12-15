@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="两小球间的松绳被拉直示意图"><title>两小球间的松绳被拉直示意图</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M148 137.5L322.07 137.5" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M148 238L406 238" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M148 137.5 C 30 132 62 254 148 238" stroke="#a9bfc2" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M148 238L322.07 137.5" stroke="#087765" stroke-width="4" fill="none"/>
+<ellipse cx="322.07" cy="137.5" rx="12" ry="12" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="148" cy="238" rx="12" ry="12" stroke="#087765" stroke-width="2.6" fill="url(#jade)"/>
+<ellipse cx="148" cy="137.5" rx="12" ry="12" stroke="#5a717c" stroke-width="2.5" fill="#fefefa" stroke-dasharray="5 4"/>
+<path d="M182 137.5L182 238" stroke="#5a717c" stroke-width="1.6" fill="none"/>
+<path d="M175 137.5L189 137.5" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M175 238L189 238" stroke="#5a717c" stroke-width="1.8" fill="none"/>
+<path d="M182 137.5L185.52 145.78L178.48 145.78Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M182 238L178.48 229.72L185.52 229.72Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M220.74 196A84 84 0 0 1 232 238" stroke="#5254a1" stroke-width="2" fill="none"/>
+<path d="M336.07 137.5L459.47 137.5" stroke="#be4b24" stroke-width="3.6" fill="none"/>
+<path d="M465.07 137.5L452 143.05L452 131.95Z" stroke="#be4b24" stroke-width="1" fill="#be4b24"/><text x="146" y="116.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A₀</text>
+<text x="150" y="273.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">B</text>
+<text x="322.07" y="116.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">A</text>
+<text x="201" y="194.9" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">a</text>
+<text x="255" y="218.15" text-anchor="middle" fill="#5254a1" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="22" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">30°</text>
+<text x="234" y="167.8" text-anchor="middle" fill="#087765" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">2a</text>
+<text x="465.07" y="122.3" text-anchor="middle" fill="#be4b24" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">v₀</text>
+<text x="300" y="49.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">随自由下落的参考系观察</text></g></svg>

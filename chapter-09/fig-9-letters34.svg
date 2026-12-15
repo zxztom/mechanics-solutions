@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="地球贺电光线与飞船世界线的交点；回程接收间隔变短。只画部分信号以保持清楚。"><title>地球贺电光线与飞船世界线的交点；回程接收间隔变短。只画部分信号以保持清楚。</title><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3ecea"/><path d="M0 9L9 0M-1 1L1 -1M8 10L10 8" stroke="#9db2b2" stroke-width="1.5"/></pattern><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e4f4fb"/><stop offset="1" stop-color="#b7d9ef"/></linearGradient><radialGradient id="jade" cx=".31" cy=".23" r=".88"><stop stop-color="#effdf8"/><stop offset=".6" stop-color="#93d5c4"/><stop offset="1" stop-color="#54b7a5"/></radialGradient><radialGradient id="amber" cx=".31" cy=".23" r=".88"><stop stop-color="#fff2da"/><stop offset=".6" stop-color="#ffbc83"/><stop offset="1" stop-color="#e7804d"/></radialGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M101 268L296.9 268" stroke="#5a717c" stroke-width="2.1" fill="none"/>
+<path d="M301 268L290.69 272.38L290.69 263.62Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M113 278L113 18.1" stroke="#5a717c" stroke-width="2.1" fill="none"/>
+<path d="M113 14L117.38 24.31L108.62 24.31Z" stroke="#5a717c" stroke-width="1" fill="#5a717c"/>
+<path d="M113 256L161 208" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 244L209 148" stroke="#be4b24" stroke-width="3" fill="none"/>
+<path d="M113 232L182.33 114.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 220L177 108" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 208L171.66 101.33" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 196L166.33 94.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 184L161 88" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 172L155.66 81.33" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 160L150.33 74.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 148L144.99 68" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 136L139.66 61.33" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 124L134.33 54.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 112L129 48" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 100L123.66 41.33" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 88L118.33 34.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 76L113 28" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 64L107.66 21.33" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 52L102.33 14.66" stroke="#a9bfc2" stroke-width="1.5" fill="none"/>
+<path d="M113 268L209 148L113 28" stroke="#087765" stroke-width="4" fill="none"/>
+<ellipse cx="209" cy="148" rx="5" ry="5" stroke="#fefefa" stroke-width="1.5" fill="#be4b24"/>
+<path d="M209 148L209 268" stroke="#5a717c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+<path d="M339 136L389 136" stroke="#087765" stroke-width="4" fill="none"/>
+<path d="M339 183L389 183" stroke="#be4b24" stroke-width="3" fill="none"/><text x="92" y="24.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">t</text>
+<text x="307" y="258.8" text-anchor="middle" fill="#203b47" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="24" font-style="italic" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">x</text>
+<text x="71" y="33.5" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="20" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">20</text>
+<text x="71" y="154.5" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="20" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">10</text>
+<text x="89" y="282.5" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="20" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">0</text>
+<text x="209" y="290.5" text-anchor="middle" fill="#5a717c" font-family="Cambria, Cambria Math, Times New Roman, Noto Sans Math, serif" font-size="20" font-style="normal" font-weight="normal" stroke="#fefefa" stroke-width="4" paint-order="stroke">8</text>
+<text x="263" y="153.5" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">折返</text>
+<text x="423" y="60.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">地球发出的贺电</text>
+<text x="423" y="99.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">每年发出一封</text>
+<text x="464" y="142.5" text-anchor="middle" fill="#087765" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">飞船世界线</text>
+<text x="457" y="189.5" text-anchor="middle" fill="#be4b24" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">第二封信</text>
+<text x="423" y="253.5" text-anchor="middle" fill="#5a717c" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20" font-style="normal" font-weight="500" stroke="#fefefa" stroke-width="4" paint-order="stroke">时间用年，距离用光年</text></g></svg>

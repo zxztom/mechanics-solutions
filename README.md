@@ -4,9 +4,11 @@
 
 [打开在线讲义](https://zxztom.github.io/mechanics-solutions/) · [下载资料](https://zxztom.github.io/mechanics-solutions/downloads.html)
 
-## Windows 独立离线阅读器 v2.0.2 · Folio 版
+## Windows 独立离线阅读器 v2.0.3 · Folio 版
 
-[官网班级入口](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [GitHub 下载新版](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.2/mechanics-study-reader-ai-win64-v2.0.2.zip) · [SHA-256](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.2/mechanics-study-reader-ai-win64-v2.0.2.zip.sha256) · [单文件 HTML](https://zxztom.github.io/mechanics-solutions/offline.html?v=202)
+[官网班级入口](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [GitHub 下载新版](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.3/mechanics-study-reader-ai-win64-v2.0.3.zip) · [SHA-256](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.3/mechanics-study-reader-ai-win64-v2.0.3.zip.sha256) · [单文件 HTML](https://zxztom.github.io/mechanics-solutions/offline.html?v=203)
+
+[全书 PDF · 349 题书签](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.3/mechanics-349-illustrated-v2.0.3.pdf) · [全书 Markdown 与配图](https://zxztom.github.io/mechanics-solutions/mechanics-349-markdown.zip) · 第五章起重绘 111 张习题图和 1 张速度瞬心讲义图，分章 PDF 也已更新。第八章为理论导读，原无配图。
 
 [试读 5-17](https://zxztom.github.io/mechanics-solutions/#5-17)　前四章保留原有分层展开。从第五章开始，提示、各小问推导、方法比较、最终答案和自检参考连续显示。第八章导读与第五章学习、复习讲义也可直接阅读。
 
