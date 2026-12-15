@@ -184,6 +184,55 @@
 #reader .study-intro .knowledge-toc {margin: 1.2em 0; padding: .7em 1em; border-color: var(--card-rule)}
 #reader .study-intro .section-review-index {margin: 1.25em 0}
 #reader .study-intro :is(.layered-note,.ch5-study) + .section-review-index {margin-top: 1.3em}
+
+/* Chapters 5–9 use a single column of headings and body text. */
+body.lecture-app #reader .study-card.study-continuous :is(.learning-step,.independent-check,.check-answer) {
+  margin: 1.65em 0 0;
+  border: 0;
+  border-top: 1px solid var(--card-rule);
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+body.lecture-app #reader .study-card.study-continuous .stage-body {padding: 0}
+#reader .study-card.study-continuous .reading-heading {
+  margin: 0 0 .55em;
+  padding: 1em 0 0;
+  color: var(--card-green);
+  font-size: 1.14em;
+  font-weight: 700;
+  line-height: 1.55;
+  text-wrap: pretty;
+  break-after: avoid;
+}
+#reader .study-continuous :is(.section-review,.check-answer) > .reading-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .6em;
+  align-items: baseline;
+}
+#reader .study-continuous .reading-heading .section-pages {
+  color: var(--card-muted);
+  font-size: .78em;
+  font-weight: 400;
+}
+#reader .study-card.study-continuous h3.reading-heading {font-size: 1em; margin-bottom: .25em}
+#reader .study-continuous :is(.statement,.stage-body) .study-extension {
+  margin-top: .9em;
+  border: 0;
+}
+#reader .study-continuous .stage-body [data-study-section^="hint-"] > .reading-heading {
+  padding-top: 0;
+  font-size: .93em;
+}
+#reader .study-continuous .stage-body .reading-heading + p {margin-top: .2em}
+#reader .study-continuous .study-footer {margin-top: 1.35em}
+#reader .study-continuous .inline-check-content {border-color: var(--card-rule)}
+#reader .study-continuous [data-learning-level="4"] > .reading-heading {color: var(--bronze, #873b1f)}
+#reader .study-continuous [data-learning-level="4"] .answer {
+  background: #faf4e8;
+  border-color: var(--bronze, #873b1f);
+}
 @container (max-width: 540px) {
   #reader .study-card > h1 {font-size: 1.42rem}
   #reader .study-card .stage-body .answer {padding: .55em .72em}

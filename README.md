@@ -4,15 +4,21 @@
 
 [打开在线讲义](https://zxztom.github.io/mechanics-solutions/) · [下载资料](https://zxztom.github.io/mechanics-solutions/downloads.html)
 
-## Windows 独立离线阅读器 v2.0.0
+## Windows 独立离线阅读器 v2.0.2 · Folio 版
 
-[官网班级入口](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [GitHub 下载新版](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip) · [蓝奏云备选镜像](https://wwauq.lanzoub.com/iiXpw4irdfzi)（提取码 `aywi`） · [SHA-256](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-win64-v2-final.zip.sha256)
+[官网班级入口](https://zxztom.github.io/mechanics-solutions/downloads.html#class-edition) · [GitHub 下载新版](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.2/mechanics-study-reader-ai-win64-v2.0.2.zip) · [SHA-256](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.2/mechanics-study-reader-ai-win64-v2.0.2.zip.sha256) · [单文件 HTML](https://zxztom.github.io/mechanics-solutions/offline.html?v=202)
+
+[试读 5-17](https://zxztom.github.io/mechanics-solutions/#5-17)　前四章保留原有分层展开。从第五章开始，提示、各小问推导、方法比较、最终答案和自检参考连续显示。第八章导读与第五章学习、复习讲义也可直接阅读。
 
 解压后运行 `Start-Reader.cmd` 或 `MechanicsStudyReader.exe`。讲义免 Key、可断网阅读。华师大 ChatECNU 快捷入口只需填自己的校园 Key，自定义可接入 OpenAI Chat Completions 兼容平台或本机服务。云端答疑要联网。实测使用的是模拟模型接口，没有调用真实校园账号的模型额度。
 
+点「加密保存设置」后，同一 Windows 账户再次打开可直接使用。可在设置中更换或删除密钥。更改自定义接口地址时请填写该服务的密钥。
+
 新版默认只从班级网站同步公开作业，可关闭，也可手动点「立即同步」。不读取本机课讯清单，不接学习通。
 
-[新版上手图文](https://zxztom.github.io/mechanics-solutions/offline-reader-ai-guide.html) · [新版宣传片（52 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-promo.mp4) · [新版使用教程（2 分 10 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-tutorial.mp4)
+[新版上手图文](https://zxztom.github.io/mechanics-solutions/offline-reader-ai-guide.html) · [原版宣传片（52 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-promo.mp4) · [原版使用教程（2 分 10 秒）](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0/mechanics-study-reader-ai-v2-tutorial.mp4)
+
+历史下载　[Folio v2.0.0](https://github.com/zxztom/mechanics-solutions/releases/download/offline-reader-ai-v2.0.0-folio.1/Mechanics-Class-UI-63.zip) · [Folio v2.0.0 蓝奏云](https://wwauq.lanzoub.com/imtlc4jfi6ud)（提取码 `4kvb`） · [原版 v2.0.0](https://github.com/zxztom/mechanics-solutions/releases/tag/offline-reader-ai-v2.0.0) · [原版蓝奏云](https://wwauq.lanzoub.com/iiXpw4irdfzi)（提取码 `aywi`）
 
 ## 班级版 · Windows RC3
 
@@ -66,9 +72,9 @@
 
 每章新增依据教材目录与正文整理的知识点，九章共 63 个知识点条目，标明教材小节与印刷页码，说明概念、公式条件、解题方法、易错点，并链接相关习题。第八章也有独立整理。在线目录可进入“知识点整理与学习路线”，每题上方及推导末尾可返回本章知识点，复习后可一键返回原题，保留展开步骤与阅读位置；刷新可恢复本题阅读状态。
 
-每题包含：题目条件与教材联系、解题思路、关键步骤与完整推导、方法复盘、独立自检、单独标明的最终答案。每题的自检参考可在题下展开，阅读时可以搭配原教材。
+每题包含：题目条件与教材联系、解题思路、关键步骤与完整推导、方法复盘、独立自检、单独标明的最终答案。每题的自检参考都在题下，阅读时可以搭配原教材。
 
-全部 349 题均提供两层按需展开的提示，完整推导和最终答案分别展开。第一、二章保留已有详解并补充易跳步之处；第三章沿用已审阅的逐步讲解；第四章并入完整重写稿，第五至九章提供逐题分层提示、完整推导和独立自检。第八章按教材四节组织独立理论讲义，配有算例、公式表和自检。
+全部 349 题均提供两层提示、完整推导和最终答案。第一、二章保留已有详解并补充易跳步之处；第三章沿用已审阅的逐步讲解；第四章并入完整重写稿，第五至九章提供逐题分层提示、完整推导和独立自检。第八章按教材四节组织独立理论讲义，配有算例、公式表和自检。
 
 - [在线阅读](https://zxztom.github.io/mechanics-solutions/)
 - [所有格式下载](https://zxztom.github.io/mechanics-solutions/downloads.html)
@@ -93,7 +99,7 @@
 
 - 九章各有公式表，共 93 条公式关系，含用途、符号、条件与教材定位。
 - 根据题目内容选择 24 题补充：19 处求解路线比较、2 处明确标为辅助核对的分析，以及典型错解和条件变化说明。其余题保留原讲解，不强加第二种方法。
-- 未新增变式练习；原有独立自检保留。补充在“完整思路与推导”内按需展开，也参与续读、重新尝试与打印。
+- 未新增变式练习；原有独立自检保留。补充内容放在推导中，前四章可按需展开，第五章起直接显示。
 - 可搜索“多解”找到有方法比较的题，搜索“典型错解”找到错误分析。
 
 ## 多问习题提示
@@ -102,7 +108,7 @@
 
 ## 阅读方法
 
-先独立尝试，卡住时只展开一层提示；完整解答与最终答案均可单独查看。“重新尝试”收起本题所有提示。先点章节，再在顶部输入这一章的题号即可跳转；题目链接也可直接分享，例如 `#2-13`。题后点「查看自检参考」即可在原地展开。左侧目录可全文搜索，电脑上鼠标移到左边即可展开，也可按 Ctrl + K 搜索。手机点「目录」。重新打开会记住阅读位置。
+前四章可以先做题，再逐层展开提示。第五章起向下滚动即可看到完整解析。先点章节，再在顶部输入这一章的题号即可跳转；题目链接也可直接分享，例如 `#2-13`。前四章可在题后点「查看自检参考」。左侧目录可全文搜索，电脑上鼠标移到左边即可展开，也可按 Ctrl + K 搜索。手机点「目录」。重新打开会记住阅读位置。
 
 离线使用请下载 HTML，双击用较新的浏览器打开。公式、字体和配图均已内置。Markdown 保留可编辑的数学源文与图示说明，完整配图请看 HTML 或 PDF。
 

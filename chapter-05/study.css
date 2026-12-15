@@ -47,9 +47,9 @@ html{scroll-padding-top:14px;background:#fff}
 .study-section .check,.study-section .deep{margin:1.35em 0;padding:.8em 1em .9em;border:0;border-left:3px solid #8db29c;border-radius:0;background:#f2f6f3}
 .study-section .check-title{margin:0;font-weight:675;color:#294b39}
 .study-section .prompt{margin:.45em 0}
-.study-section summary{cursor:pointer;font-weight:625;color:#285344;line-height:1.6}
+.study-section .lesson-heading{display:block;font-weight:650;color:#285344;line-height:1.6;break-after:avoid}
 .study-section .reveal{background:transparent;padding:0;margin:.45em 0 0;border:0}
-.study-section summary{padding:.25em 0}
+.study-section .lesson-heading{padding:.25em 0}
 .study-section .answer{background:transparent;border-top:1px solid #cbd9cf;margin:.4em 0 0;padding:.35em 0 0}
 .study-section .deep{border-color:#c1ae85;background:#f7f5ee}
 .study-section .formulas{font-size:.94em;line-height:1.65;border-collapse:collapse;text-align:left;width:100%;margin:.9em 0 1.3em}

@@ -536,6 +536,55 @@ p{line-height:1.85}
 #reader .study-intro .knowledge-toc {margin: 1.2em 0; padding: .7em 1em; border-color: var(--card-rule)}
 #reader .study-intro .section-review-index {margin: 1.25em 0}
 #reader .study-intro :is(.layered-note,.ch5-study) + .section-review-index {margin-top: 1.3em}
+
+/* Chapters 5–9 use a single column of headings and body text. */
+body.lecture-app #reader .study-card.study-continuous :is(.learning-step,.independent-check,.check-answer) {
+  margin: 1.65em 0 0;
+  border: 0;
+  border-top: 1px solid var(--card-rule);
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+body.lecture-app #reader .study-card.study-continuous .stage-body {padding: 0}
+#reader .study-card.study-continuous .reading-heading {
+  margin: 0 0 .55em;
+  padding: 1em 0 0;
+  color: var(--card-green);
+  font-size: 1.14em;
+  font-weight: 700;
+  line-height: 1.55;
+  text-wrap: pretty;
+  break-after: avoid;
+}
+#reader .study-continuous :is(.section-review,.check-answer) > .reading-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .6em;
+  align-items: baseline;
+}
+#reader .study-continuous .reading-heading .section-pages {
+  color: var(--card-muted);
+  font-size: .78em;
+  font-weight: 400;
+}
+#reader .study-card.study-continuous h3.reading-heading {font-size: 1em; margin-bottom: .25em}
+#reader .study-continuous :is(.statement,.stage-body) .study-extension {
+  margin-top: .9em;
+  border: 0;
+}
+#reader .study-continuous .stage-body [data-study-section^="hint-"] > .reading-heading {
+  padding-top: 0;
+  font-size: .93em;
+}
+#reader .study-continuous .stage-body .reading-heading + p {margin-top: .2em}
+#reader .study-continuous .study-footer {margin-top: 1.35em}
+#reader .study-continuous .inline-check-content {border-color: var(--card-rule)}
+#reader .study-continuous [data-learning-level="4"] > .reading-heading {color: var(--bronze, #873b1f)}
+#reader .study-continuous [data-learning-level="4"] .answer {
+  background: #faf4e8;
+  border-color: var(--bronze, #873b1f);
+}
 @container (max-width: 540px) {
   #reader .study-card > h1 {font-size: 1.42rem}
   #reader .study-card .stage-body .answer {padding: .55em .72em}
@@ -550,8 +599,35 @@ p{line-height:1.85}
 }
 </style>
 <script id="study-card-presentation">
-/* Present the two generations of exercise markup without rewriting the book data. */
-function presentStudyCard(article, card, catalog, loadCheck) {
+/* Keep the original markup for chapters 1–4. Later chapters read like a
+   printed solution, with ordinary headings even for nested hints and diagrams.
+   Moving the existing nodes preserves formula markup, source IDs and links. */
+function presentStudyCard(article, card, catalog, loadCheck, onCheckReady) {
+  const continuous = card.ch >= 5;
+  formatStudyCard(article, card, catalog, loadCheck, continuous, onCheckReady);
+  if (!continuous) return;
+  article.classList.add('study-continuous');
+  for (const fold of article.querySelectorAll('details')) {
+    const section = document.createElement('section');
+    for (const attr of fold.attributes) {
+      if (attr.name !== 'open') section.setAttribute(attr.name, attr.value);
+    }
+    const summary = fold.querySelector(':scope > summary');
+    if (summary) {
+      const level = fold.parentElement === article ? 'h2' : 'h3';
+      const heading = summary.querySelector(':scope > h2') || document.createElement(level);
+      if (!heading.parentElement) heading.append(...summary.childNodes);
+      if (heading.textContent === '展开自检参考') heading.textContent = '自检参考';
+      if (fold.dataset.studySection === 'diagram') heading.textContent = '装置示意图（含分析标记）';
+      heading.classList.add('reading-heading');
+      summary.replaceWith(heading);
+    }
+    section.append(...fold.childNodes);
+    fold.replaceWith(section);
+  }
+}
+
+function formatStudyCard(article, card, catalog, loadCheck, continuous, onCheckReady) {
   article.classList.add('study-card', 'study-' + card.kind);
   // An inline-block formula can leave a Chinese comma or full stop on the next
   // line. Earlier chapters already keep such punctuation in the formula row.
@@ -617,6 +693,7 @@ function presentStudyCard(article, card, catalog, loadCheck) {
   statement.querySelector(':scope > h2')?.remove();
 
   const labels = ['提示一 · 解题方向', '提示二 · 怎样列式', '解题思路与推导', '最终答案'];
+  if (continuous) labels[2] = '解题思路与完整推导';
   for (const step of article.querySelectorAll(':scope > .learning-step')) {
     const heading = document.createElement('h2');
     heading.textContent = labels[Number(step.dataset.learningLevel) - 1];
@@ -657,9 +734,11 @@ function presentStudyCard(article, card, catalog, loadCheck) {
     }
   }
   const guide = article.querySelector('.learning-guide');
-  const reset = guide.querySelector('[data-reset-learning]');
-  reset.textContent = '收起全部';
-  footer.append(reset);
+  if (!continuous) {
+    const reset = guide.querySelector('[data-reset-learning]');
+    reset.textContent = '收起全部';
+    footer.append(reset);
+  }
   guide.remove();
 
   // Move the exercise, its targeted reference link and its original anchor
@@ -698,16 +777,23 @@ function presentStudyCard(article, card, catalog, loadCheck) {
     self.remove();
     const check = body.querySelector('a[data-target^="check-"]');
     if (check) {
-      const solution = document.createElement('details');
+      const solution = document.createElement(continuous ? 'section' : 'details');
       solution.className = 'inline-check';
-      const toggle = document.createElement('summary');
-      toggle.textContent = '查看自检参考';
+      const toggle = document.createElement(continuous ? 'h3' : 'summary');
+      toggle.textContent = continuous ? '自检参考' : '查看自检参考';
       const content = document.createElement('div');
       content.className = 'inline-check-content';
-      content.setAttribute('aria-live', 'polite');
+      if (!continuous) content.setAttribute('aria-live', 'polite');
       solution.append(toggle, content);
-      (check.closest('.self-link') || check).replaceWith(solution);
-      solution.addEventListener('toggle', () => {
+      const wrapper = check.closest('.self-link') || check;
+      const parent = wrapper.parentElement;
+      if (continuous && parent.matches('p') && parent.textContent.trim() === wrapper.textContent.trim()) {
+        parent.replaceWith(solution);
+      } else {
+        wrapper.replaceWith(solution);
+      }
+      if (continuous) showCheck();
+      else solution.addEventListener('toggle', () => {
         if (solution.open && !content.hasChildNodes()) showCheck();
         toggle.textContent = solution.open ? '收起自检参考' : '查看自检参考';
       });
@@ -716,6 +802,7 @@ function presentStudyCard(article, card, catalog, loadCheck) {
         try {
           const answer = await loadCheck(check.dataset.card, check.dataset.target);
           content.replaceChildren(...answer.childNodes);
+          if (continuous && content.isConnected) onCheckReady?.();
         } catch {
           const retry = document.createElement('button');
           retry.type = 'button';
@@ -1359,7 +1446,7 @@ function open(id,{restoreY=null,target=null,stages=null}={}){
       answer.querySelectorAll('img[data-image]').forEach(im=>{im.src=book.images[im.dataset.image]});
       return answer;
     };
-    if (typeof presentStudyCard === 'function') presentStudyCard(document.getElementById('card-' + id), c, byId, loadCheck);
+    if (typeof presentStudyCard === 'function') presentStudyCard(document.getElementById('card-' + id), c, byId, loadCheck, queueReadingMath);
     prepareReadingTables();
     if(c.kind==='problem')reviewReturn=null;
     if(c.kind==='intro'&&reviewReturn){

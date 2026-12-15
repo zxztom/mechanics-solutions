@@ -1,5 +1,32 @@
-/* Present the two generations of exercise markup without rewriting the book data. */
-function presentStudyCard(article, card, catalog, loadCheck) {
+/* Keep the original markup for chapters 1–4. Later chapters read like a
+   printed solution, with ordinary headings even for nested hints and diagrams.
+   Moving the existing nodes preserves formula markup, source IDs and links. */
+function presentStudyCard(article, card, catalog, loadCheck, onCheckReady) {
+  const continuous = card.ch >= 5;
+  formatStudyCard(article, card, catalog, loadCheck, continuous, onCheckReady);
+  if (!continuous) return;
+  article.classList.add('study-continuous');
+  for (const fold of article.querySelectorAll('details')) {
+    const section = document.createElement('section');
+    for (const attr of fold.attributes) {
+      if (attr.name !== 'open') section.setAttribute(attr.name, attr.value);
+    }
+    const summary = fold.querySelector(':scope > summary');
+    if (summary) {
+      const level = fold.parentElement === article ? 'h2' : 'h3';
+      const heading = summary.querySelector(':scope > h2') || document.createElement(level);
+      if (!heading.parentElement) heading.append(...summary.childNodes);
+      if (heading.textContent === '展开自检参考') heading.textContent = '自检参考';
+      if (fold.dataset.studySection === 'diagram') heading.textContent = '装置示意图（含分析标记）';
+      heading.classList.add('reading-heading');
+      summary.replaceWith(heading);
+    }
+    section.append(...fold.childNodes);
+    fold.replaceWith(section);
+  }
+}
+
+function formatStudyCard(article, card, catalog, loadCheck, continuous, onCheckReady) {
   article.classList.add('study-card', 'study-' + card.kind);
   // An inline-block formula can leave a Chinese comma or full stop on the next
   // line. Earlier chapters already keep such punctuation in the formula row.
@@ -65,6 +92,7 @@ function presentStudyCard(article, card, catalog, loadCheck) {
   statement.querySelector(':scope > h2')?.remove();
 
   const labels = ['提示一 · 解题方向', '提示二 · 怎样列式', '解题思路与推导', '最终答案'];
+  if (continuous) labels[2] = '解题思路与完整推导';
   for (const step of article.querySelectorAll(':scope > .learning-step')) {
     const heading = document.createElement('h2');
     heading.textContent = labels[Number(step.dataset.learningLevel) - 1];
@@ -105,9 +133,11 @@ function presentStudyCard(article, card, catalog, loadCheck) {
     }
   }
   const guide = article.querySelector('.learning-guide');
-  const reset = guide.querySelector('[data-reset-learning]');
-  reset.textContent = '收起全部';
-  footer.append(reset);
+  if (!continuous) {
+    const reset = guide.querySelector('[data-reset-learning]');
+    reset.textContent = '收起全部';
+    footer.append(reset);
+  }
   guide.remove();
 
   // Move the exercise, its targeted reference link and its original anchor
@@ -146,16 +176,23 @@ function presentStudyCard(article, card, catalog, loadCheck) {
     self.remove();
     const check = body.querySelector('a[data-target^="check-"]');
     if (check) {
-      const solution = document.createElement('details');
+      const solution = document.createElement(continuous ? 'section' : 'details');
       solution.className = 'inline-check';
-      const toggle = document.createElement('summary');
-      toggle.textContent = '查看自检参考';
+      const toggle = document.createElement(continuous ? 'h3' : 'summary');
+      toggle.textContent = continuous ? '自检参考' : '查看自检参考';
       const content = document.createElement('div');
       content.className = 'inline-check-content';
-      content.setAttribute('aria-live', 'polite');
+      if (!continuous) content.setAttribute('aria-live', 'polite');
       solution.append(toggle, content);
-      (check.closest('.self-link') || check).replaceWith(solution);
-      solution.addEventListener('toggle', () => {
+      const wrapper = check.closest('.self-link') || check;
+      const parent = wrapper.parentElement;
+      if (continuous && parent.matches('p') && parent.textContent.trim() === wrapper.textContent.trim()) {
+        parent.replaceWith(solution);
+      } else {
+        wrapper.replaceWith(solution);
+      }
+      if (continuous) showCheck();
+      else solution.addEventListener('toggle', () => {
         if (solution.open && !content.hasChildNodes()) showCheck();
         toggle.textContent = solution.open ? '收起自检参考' : '查看自检参考';
       });
@@ -164,6 +201,7 @@ function presentStudyCard(article, card, catalog, loadCheck) {
         try {
           const answer = await loadCheck(check.dataset.card, check.dataset.target);
           content.replaceChildren(...answer.childNodes);
+          if (continuous && content.isConnected) onCheckReady?.();
         } catch {
           const retry = document.createElement('button');
           retry.type = 'button';
